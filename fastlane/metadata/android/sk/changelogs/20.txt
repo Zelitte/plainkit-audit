@@ -1,0 +1,4 @@
+* Detail aplikácie: nová časť „Čo s tým" s konkrétnymi krokmi (napríklad odobrať prístup k polohe) a história zmien danej appky
+* Export do CSV v Nastaveniach — súbor uložíš, kam chceš, nič sa neodosiela
+* Rozpozná aj nové reklamné SDK od Google (AdMob Next-Gen)
+* Žiadne nové povolenia, stále bez prístupu na internet

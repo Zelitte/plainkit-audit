@@ -968,6 +968,62 @@ s("why_scale",
   "Orden: %1$s › %2$s › %3$s › %4$s. Decide el hallazgo más grave.",
   "Ordine: %1$s › %2$s › %3$s › %4$s. Decide il risultato più grave.")
 
+# ── v2.5: čo s tým, história zmien, export CSV ──
+s("todo_title", "ČO S TÝM", "WHAT YOU CAN DO", "WAS DU TUN KANNST", "CE QUE TU PEUX FAIRE", "QUÉ PUEDES HACER", "COSA PUOI FARE")
+s("todo_revoke",
+  "Ak appka prístup %1$s na svoju prácu nepotrebuje, odober ho: Otvoriť nastavenia aplikácie → Povolenia.",
+  "If the app doesn't need access to %1$s to do its job, take it away: Open app settings → Permissions.",
+  "Braucht die App diesen Zugriff (%1$s) nicht für ihre Aufgabe, entzieh ihn: App-Einstellungen öffnen → Berechtigungen.",
+  "Si l'app n'a pas besoin de cet accès (%1$s) pour fonctionner, retire-le : Ouvrir les paramètres de l'app → Autorisations.",
+  "Si la app no necesita este acceso (%1$s) para funcionar, quítaselo: Abrir ajustes de la app → Permisos.",
+  "Se l'app non ha bisogno di questo accesso (%1$s) per funzionare, toglilo: Apri impostazioni dell'app → Autorizzazioni.")
+s("todo_location",
+  "Pri polohe často stačí „len počas používania aplikácie“ a od Androidu 12 aj vypnutá presná poloha.",
+  "For location, “only while using the app” is often enough, and from Android 12 you can also turn off precise location.",
+  "Beim Standort reicht oft „nur während der Nutzung der App“, ab Android 12 kannst du auch den genauen Standort ausschalten.",
+  "Pour la localisation, « seulement pendant l'utilisation de l'app » suffit souvent, et depuis Android 12 tu peux aussi désactiver la position précise.",
+  "Para la ubicación, a menudo basta con «solo mientras se usa la app» y, desde Android 12, también puedes desactivar la ubicación precisa.",
+  "Per la posizione spesso basta «solo mentre usi l'app» e, da Android 12, puoi anche disattivare la posizione precisa.")
+s("todo_ad_id",
+  "Reklamnú knižnicu z appky odstrániť nevieš. Ak ti telefón ponúka zmazanie reklamného ID (Nastavenia → Google → Reklamy), appky ťa budú ťažšie prepájať medzi sebou.",
+  "You can't remove the ad library from the app. If your phone lets you delete the advertising ID (Settings → Google → Ads), it gets harder for apps to link your activity across apps.",
+  "Die Werbebibliothek kannst du nicht aus der App entfernen. Wenn dein Telefon das Löschen der Werbe-ID anbietet (Einstellungen → Google → Werbung), können Apps deine Aktivität schwerer appübergreifend verknüpfen.",
+  "Tu ne peux pas retirer la bibliothèque publicitaire de l'app. Si ton téléphone permet de supprimer l'identifiant publicitaire (Paramètres → Google → Annonces), les apps auront plus de mal à relier ton activité d'une app à l'autre.",
+  "No puedes quitar la biblioteca de anuncios de la app. Si tu teléfono permite eliminar el ID de publicidad (Ajustes → Google → Anuncios), a las apps les costará más relacionar tu actividad entre ellas.",
+  "Non puoi rimuovere la libreria pubblicitaria dall'app. Se il telefono permette di eliminare l'ID pubblicità (Impostazioni → Google → Annunci), per le app sarà più difficile collegare la tua attività tra un'app e l'altra.")
+s("todo_caps",
+  "Ak si appke dostupnosť alebo prístup k notifikáciám nezapol vedome a nepotrebuješ ich, vypni ich v nastaveniach telefónu. Ak máš podozrenie, že ťa niekto sleduje, prečítaj si najprv časť „Môže ma niekto sledovať?“ v Kontrole telefónu.",
+  "If you didn't knowingly turn on accessibility or notification access for this app and don't need it, turn it off in your phone's settings. If you suspect someone is watching you, first read “Could someone be spying on me?” in the phone check.",
+  "Wenn du Bedienungshilfe oder Benachrichtigungszugriff für diese App nicht bewusst eingeschaltet hast und sie nicht brauchst, schalte sie in den Telefoneinstellungen aus. Wenn du vermutest, dass dich jemand überwacht, lies zuerst „Kann mich jemand überwachen?“ im Telefon-Check.",
+  "Si tu n'as pas activé sciemment l'accessibilité ou l'accès aux notifications pour cette app et que tu n'en as pas besoin, désactive-les dans les paramètres du téléphone. Si tu soupçonnes qu'on te surveille, lis d'abord « Quelqu'un peut-il m'espionner ? » dans la vérification du téléphone.",
+  "Si no activaste a sabiendas la accesibilidad o el acceso a notificaciones para esta app y no los necesitas, desactívalos en los ajustes del teléfono. Si sospechas que alguien te vigila, lee primero «¿Alguien podría espiarme?» en la revisión del teléfono.",
+  "Se non hai attivato consapevolmente l'accessibilità o l'accesso alle notifiche per questa app e non ti servono, disattivali nelle impostazioni del telefono. Se sospetti che qualcuno ti sorvegli, leggi prima «Qualcuno potrebbe spiarmi?» nel controllo del telefono.")
+s("todo_too_many",
+  "Zváž, či appku naozaj potrebuješ, alebo či neexistuje podobná s menej knižnicami.",
+  "Consider whether you really need this app, or whether there is a similar one with fewer libraries.",
+  "Überleg, ob du die App wirklich brauchst oder ob es eine ähnliche mit weniger Bibliotheken gibt.",
+  "Demande-toi si tu as vraiment besoin de cette app, ou s'il en existe une similaire avec moins de bibliothèques.",
+  "Piensa si de verdad necesitas esta app o si hay otra parecida con menos bibliotecas.",
+  "Valuta se ti serve davvero questa app o se ne esiste una simile con meno librerie.")
+s("history_title", "HISTÓRIA ZMIEN", "CHANGE HISTORY", "ÄNDERUNGSVERLAUF", "HISTORIQUE DES CHANGEMENTS", "HISTORIAL DE CAMBIOS", "CRONOLOGIA DELLE MODIFICHE")
+s("history_none",
+  "Zatiaľ bez zmien. Zmena sa zapíše, keď appku po jej aktualizácii znova oskenuješ a pribudne alebo ubudne tracker či povolenie.",
+  "No changes yet. A change is recorded when you scan the app again after it updates and a tracker or permission was added or removed.",
+  "Noch keine Änderungen. Eine Änderung wird gespeichert, wenn du die App nach einem Update erneut scannst und ein Tracker oder eine Berechtigung hinzugekommen oder weggefallen ist.",
+  "Aucun changement pour l'instant. Un changement est enregistré quand tu analyses de nouveau l'app après une mise à jour et qu'un traceur ou une autorisation a été ajouté ou retiré.",
+  "Todavía no hay cambios. Se registra un cambio cuando vuelves a analizar la app tras una actualización y se ha añadido o quitado un rastreador o un permiso.",
+  "Ancora nessuna modifica. Una modifica viene registrata quando analizzi di nuovo l'app dopo un aggiornamento e un tracker o un permesso è stato aggiunto o rimosso.")
+s("export_csv", "Exportovať do CSV", "Export to CSV", "Als CSV exportieren", "Exporter en CSV", "Exportar a CSV", "Esporta in CSV")
+s("export_note",
+  "Uloží zoznam appiek s trackermi a povoleniami do súboru, ktorý si vyberieš. Nič sa neodosiela. Neoskenované appky budú bez výsledku.",
+  "Saves the list of apps with trackers and permissions to a file you choose. Nothing is sent anywhere. Apps you haven't scanned will have no result.",
+  "Speichert die Liste der Apps mit Trackern und Berechtigungen in einer Datei, die du auswählst. Es wird nichts gesendet. Nicht gescannte Apps haben kein Ergebnis.",
+  "Enregistre la liste des apps avec leurs traceurs et autorisations dans un fichier que tu choisis. Rien n'est envoyé. Les apps non analysées n'auront pas de résultat.",
+  "Guarda la lista de apps con rastreadores y permisos en un archivo que tú eliges. No se envía nada. Las apps sin analizar no tendrán resultado.",
+  "Salva l'elenco delle app con tracker e permessi in un file che scegli tu. Non viene inviato nulla. Le app non analizzate non avranno risultato.")
+s("export_done", "Uložené.", "Saved.", "Gespeichert.", "Enregistré.", "Guardado.", "Salvato.")
+s("export_failed", "Súbor sa nepodarilo uložiť.", "Could not save the file.", "Die Datei konnte nicht gespeichert werden.", "Impossible d'enregistrer le fichier.", "No se pudo guardar el archivo.", "Impossibile salvare il file.")
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL
 _miss = [k for k in S if k not in ZH]

@@ -48,7 +48,7 @@ over the existing app.
   location", not `ACCESS_FINE_LOCATION`)
 * Distinguishes **granted / not granted / automatic at install** — most apps get
   a pile of permissions without ever asking you
-* Scans APKs for 144 known tracking SDKs (148 signatures), grouped by purpose (ads, marketing,
+* Scans APKs for 144 known tracking SDKs (149 signatures), grouped by purpose (ads, marketing,
   attribution, analytics, fraud detection, crash reporting); for each one found, shows who owns
   it, which country it is from and what it does
 * Explains findings in one sentence, sorted by severity
@@ -76,7 +76,7 @@ signature list.
 
 ## Signatures
 
-The 148 tracker signatures were written from publicly known facts about each
+The 149 tracker signatures were written from publicly known facts about each
 SDK — package prefixes that anyone can read in the SDK's own documentation.
 They are not copied from another project's database, which means there is no
 licensing ambiguity attached to them: they are part of this repository under

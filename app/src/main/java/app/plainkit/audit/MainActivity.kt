@@ -117,7 +117,8 @@ import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.ZipFile
 
-private const val MAX_DEPTH = 6
+// v2.5: 7 — prefix nového AdMob SDK (com/google/android/libraries/ads/mobile/sdk/) má 7 úrovní
+private const val MAX_DEPTH = 7
 
 private val OkGreen = Color(0xFF3FBF7F)
 private val WarnAmber = Color(0xFFFFB020)
@@ -282,7 +283,8 @@ private suspend fun loadApps(ctx: Context): List<AppEntry> = coroutineScope {
     val caps = loadCaps(ctx)
     val t1 = System.nanoTime()
     AppCache.capsDebug = caps.debug
-    val pkgs = pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+    // v2.5: aj appky v stave „vypnutá, kým sa nepoužije" (systém ich inak vynechá)
+    val pkgs = pm.getInstalledPackages(PackageManager.GET_PERMISSIONS or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS)
     val t2 = System.nanoTime()
     // v1.8.1: 4 vlákna — každý záznam sú samostatné dotazy na systém (názov, AppOps,
     // zdieľaná identita), navzájom nezávislé. Poradie sa zachová (chunked + awaitAll).
@@ -309,7 +311,7 @@ private suspend fun loadApps(ctx: Context): List<AppEntry> = coroutineScope {
  * a aj zoznam povolení je starý.
  */
 private fun loadApp(ctx: Context, packageName: String): AppEntry? = runCatching {
-    toEntry(ctx.packageManager.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS), ctx, HashMap(), loadCaps(ctx))
+    toEntry(ctx.packageManager.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS), ctx, HashMap(), loadCaps(ctx))
 }.getOrNull()
 
 /**
@@ -984,6 +986,8 @@ fun AppListScreen(
     var expanded by rememberSaveable { mutableStateOf<String?>(null) }
     // v2.4: otvorená vysvetlivka k štítku (balík) a pulzovanie POZOR (nie pri vypnutých animáciách)
     var whyOpen by remember { mutableStateOf<String?>(null) }
+    // v2.5: história zmien rozbalenej appky (balík → záznamy)
+    var history by remember { mutableStateOf<Pair<String, List<ChangeRecord>>?>(null) }
     val animOff = remember { animationsOff(context) }
     var scanning by remember { mutableStateOf<String?>(null) }
     var progress by remember { mutableStateOf<Int?>(null) }
@@ -1068,6 +1072,25 @@ fun AppListScreen(
         LoadTiming.changes = System.nanoTime() - tc
     }
 
+    // v2.5: história zmien sa načíta pri rozbalení appky a po každom novom zázname v logu
+    LaunchedEffect(expanded, changes) {
+        val pkg = expanded
+        history = if (pkg == null) null else pkg to db.dao().changesFor(pkg)
+    }
+
+    // v2.5: export do CSV — súbor vyberie používateľ v systémovom okne (bez povolení, nič sa neodosiela)
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val ok = runCatching {
+            val csv = exportCsv(apps, scanned, noCode, jsCode, unwired, s)
+            context.contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray(Charsets.UTF_8)) }
+                ?: error("no stream")
+        }.isSuccess
+        android.widget.Toast.makeText(context, if (ok) s.exportDone else s.exportFailed, android.widget.Toast.LENGTH_SHORT).show()
+    }
+
     if (showSettings) {
         SettingsScreen(
             s = s,
@@ -1095,6 +1118,10 @@ fun AppListScreen(
                 }
             },
             onShowIntro = onShowIntro,
+            onExport = {
+                val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+                runCatching { exportLauncher.launch("plainkit-audit-$day.csv") }
+            },
             onBack = {
                 showSettings = false
                 justCleared = false
@@ -1870,6 +1897,45 @@ fun AppListScreen(
                                     modifier = Modifier.padding(top = 14.dp, bottom = 4.dp)
                                 )
                                 Text(origin, style = MaterialTheme.typography.bodyMedium)
+                            }
+
+                            // ── v2.5: história zmien tejto appky ──
+                            if (findings != null) {
+                                Text(
+                                    text = s.historyTitle,
+                                    fontFamily = FontFamily.Monospace,
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(top = 14.dp, bottom = 4.dp)
+                                )
+                                val own = history?.takeIf { it.first == app.packageName }?.second.orEmpty()
+                                    .mapNotNull { ch -> renderChange(ch.text, ch.packageName, s).takeIf { it.isNotEmpty() }?.let { ch to it } }
+                                if (own.isEmpty()) {
+                                    Text(s.historyNone, style = MaterialTheme.typography.bodySmall)
+                                } else own.forEach { (ch, text) ->
+                                    Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
+                                    Text(
+                                        text = dateFmt.format(Date(ch.at)),
+                                        fontFamily = FontFamily.Monospace,
+                                        fontSize = 10.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+
+                            // ── v2.5: čo s tým — praktické kroky k nálezom ──
+                            val todo = findings?.let { todoSteps(it, app.permissions, app.granted, app.isSystem, s) }.orEmpty()
+                            if (todo.isNotEmpty()) {
+                                Text(
+                                    text = s.todoTitle,
+                                    fontFamily = FontFamily.Monospace,
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(top = 14.dp, bottom = 4.dp)
+                                )
+                                todo.forEach { step ->
+                                    Text("• $step", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp))
+                                }
                             }
 
                             // ── čo s tým: nastavenia appky, pri systémových návod na odstránenie ──

@@ -1,0 +1,4 @@
+* App details: a new "What you can do" section with concrete steps (for example, take away location access) and the change history of that app
+* Export to CSV in Settings — save the file wherever you like, nothing is sent
+* Also detects Google's new ad SDK (AdMob Next-Gen)
+* No new permissions, still no internet access

@@ -55,6 +55,10 @@ interface AuditDao {
     @Query("SELECT * FROM changes ORDER BY at DESC LIMIT 50")
     suspend fun recentChanges(): List<ChangeRecord>
 
+    /** v2.5: história zmien jednej appky (detail). */
+    @Query("SELECT * FROM changes WHERE packageName = :pkg ORDER BY at DESC LIMIT 20")
+    suspend fun changesFor(pkg: String): List<ChangeRecord>
+
     @Query("DELETE FROM changes")
     suspend fun clearChanges()
 

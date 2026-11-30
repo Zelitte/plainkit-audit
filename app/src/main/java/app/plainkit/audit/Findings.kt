@@ -8,6 +8,10 @@ data class Tracker(val name: String, val prefix: String, val kind: TrackerKind)
 val TRACKERS = listOf(
     // ── Reklamné siete ────────────────────────────────────────────────
     Tracker("Google AdMob", "Lcom/google/android/gms/ads/", TrackerKind.ADS),
+    // v2.5: nové „Next-Gen" SDK (Google ho od 7/2026 odporúča; staré play-services-ads
+    // sa pri prechode odstraňuje, takže appka nemusí mať gms/ads/ vôbec). Musí byť ZA
+    // starým prefixom: distinctBy(name) si nechá prvý → pri oboch sa kontroluje manifest.
+    Tracker("Google AdMob", "Lcom/google/android/libraries/ads/mobile/sdk/", TrackerKind.ADS),
     Tracker("Meta Audience Network", "Lcom/facebook/ads/", TrackerKind.ADS),
     Tracker("Unity Ads", "Lcom/unity3d/ads/", TrackerKind.ADS),
     Tracker("Unity Mediation", "Lcom/unity3d/mediation/", TrackerKind.ADS),
@@ -201,8 +205,9 @@ val TRACKERS = listOf(
  * 4 = v1.3.2 (gms/ads/identifier/ a hms/ads/identifier/ sa už nepovažujú za AdMob / Huawei Ads)
  * 5 = v1.4 (firebase/analytics/connector/ sa už nepovažuje za Firebase Analytics)
  * 6 = v2.0 (zlúčené duplicity: Yandex Metrica→AppMetrica, Appboy→Braze, Piwik→Matomo, PerimeterX→HUMAN Security)
+ * 7 = v2.5 (nové AdMob SDK libraries/ads/mobile/sdk/, 149 signatúr; skener číta prefixy do hĺbky 7)
  */
-const val TRACKER_DB_VERSION = 6
+const val TRACKER_DB_VERSION = 7
 
 /** `res` = id textu v strings.xml. SK je v 3. páde, pretože veta znie „prístup k …". */
 data class PermGroup(val res: Int, val permissions: Set<String>) {
@@ -407,6 +412,24 @@ fun whyText(findings: List<Finding>, s: S): String {
     }
     val scale = s.whyScale(s.level(Level.ALERT), s.level(Level.WARN), s.level(Level.INFO), s.level(Level.OK))
     return "$head\n$body\n\n$scale"
+}
+
+/**
+ * v2.5: „Čo s tým" — praktické kroky k nálezom. Len to, čo človek naozaj vie urobiť
+ * a čo sa dá overiť; žiadne „zablokuj tracker". Prázdny zoznam = sekcia sa neukáže.
+ */
+fun todoSteps(findings: List<Finding>, permissions: List<String>, granted: Set<String>, isSystem: Boolean, s: S): List<String> {
+    val rules = findings.mapNotNull { it.rule }.toSet()
+    val grantedGroups = SENSITIVE.filter { g -> permissions.any { it in g.permissions && it in granted } }
+    val out = mutableListOf<String>()
+    if ((Rule.ADS_GRANTED in rules || Rule.ANALYTICS_GRANTED in rules) && grantedGroups.isNotEmpty()) {
+        out += s.todoRevoke(grantedGroups.joinToString(", ") { it.label(s) })
+        if (grantedGroups.any { it.res == R.string.group_location }) out += s.todoLocation
+    }
+    if (Rule.ADS in rules || Rule.ADS_GRANTED in rules) out += s.todoAdId
+    if (Rule.CAPS in rules) out += s.todoCaps
+    if (Rule.TOO_MANY in rules && !isSystem) out += s.todoTooMany
+    return out
 }
 
 fun worstLevel(findings: List<Finding>): Level =

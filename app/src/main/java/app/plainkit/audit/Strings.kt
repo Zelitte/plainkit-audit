@@ -699,6 +699,20 @@ class S(context: Context, val lang: Lang) {
         if (lang != Lang.SK) x else (if (x.firstOrNull()?.lowercaseChar() in setOf('k', 'g')) "ku " else "k ") + x
     val rtbNote = str(R.string.rtb_note)
 
+    // ── v2.5: čo s tým, história, export ──
+    val todoTitle = str(R.string.todo_title)
+    fun todoRevoke(groups: String) = f(R.string.todo_revoke, kTo(groups))
+    val todoLocation = str(R.string.todo_location)
+    val todoAdId = str(R.string.todo_ad_id)
+    val todoCaps = str(R.string.todo_caps)
+    val todoTooMany = str(R.string.todo_too_many)
+    val historyTitle = str(R.string.history_title)
+    val historyNone = str(R.string.history_none)
+    val exportCsv = str(R.string.export_csv)
+    val exportNote = str(R.string.export_note)
+    val exportDone = str(R.string.export_done)
+    val exportFailed = str(R.string.export_failed)
+
     // ── log zmien ──
     fun addedTrackers(list: String) = f(R.string.change_trackers_added, list)
     fun removedTrackers(list: String) = f(R.string.change_trackers_removed, list)

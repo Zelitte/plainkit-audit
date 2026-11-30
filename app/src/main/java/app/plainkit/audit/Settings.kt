@@ -52,6 +52,7 @@ fun SettingsScreen(
     onClearChanges: () -> Unit,
     onClearScans: () -> Unit,
     onShowIntro: () -> Unit,
+    onExport: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -125,6 +126,17 @@ fun SettingsScreen(
         ) { Text(s.clearScans) }
         Text(
             s.clearScansNote,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+
+        // v2.5: export do CSV
+        FxOutlinedButton(
+            onClick = onExport,
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+        ) { Text(s.exportCsv) }
+        Text(
+            s.exportNote,
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 4.dp)
         )
