@@ -1,0 +1,4 @@
+* Detalles de la app: nueva sección «Qué puedes hacer» con pasos concretos (por ejemplo, quitar el acceso a la ubicación) y el historial de cambios de la app
+* Exportar a CSV en Ajustes: guarda el archivo donde quieras, no se envía nada
+* También detecta el nuevo SDK de anuncios de Google (AdMob Next-Gen)
+* Sin permisos nuevos, sigue sin acceso a internet

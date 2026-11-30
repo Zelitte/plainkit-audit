@@ -1,0 +1,4 @@
+* Dettagli dell'app: nuova sezione «Cosa puoi fare» con passi concreti (ad esempio togliere l'accesso alla posizione) e la cronologia delle modifiche dell'app
+* Esporta in CSV nelle Impostazioni: salva il file dove vuoi, non viene inviato nulla
+* Rileva anche il nuovo SDK pubblicitario di Google (AdMob Next-Gen)
+* Nessun nuovo permesso, sempre senza accesso a internet

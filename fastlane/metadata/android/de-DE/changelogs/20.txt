@@ -1,0 +1,4 @@
+* App-Details: neuer Abschnitt „Was du tun kannst" mit konkreten Schritten (zum Beispiel den Standortzugriff entziehen) und der Änderungsverlauf der App
+* Export als CSV in den Einstellungen — speichere die Datei, wo du willst, es wird nichts gesendet
+* Erkennt auch Googles neues Werbe-SDK (AdMob Next-Gen)
+* Keine neuen Berechtigungen, weiterhin ohne Internetzugang
