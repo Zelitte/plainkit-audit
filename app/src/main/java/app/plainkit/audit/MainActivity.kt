@@ -1004,6 +1004,8 @@ fun AppListScreen(
     }
     var changes by remember { mutableStateOf<List<ChangeRecord>>(emptyList()) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
+    // v2.6: otvoriť Nastavenia rovno na sekcii Súkromné DNS (z „Čo s tým")
+    var settingsDns by remember { mutableStateOf(false) }
     // v1.8
     var showCheck by rememberSaveable { mutableStateOf(false) }
     var showByPerm by rememberSaveable { mutableStateOf(false) }
@@ -1122,8 +1124,10 @@ fun AppListScreen(
                 val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
                 runCatching { exportLauncher.launch("plainkit-audit-$day.csv") }
             },
+            focusDns = settingsDns,
             onBack = {
                 showSettings = false
+                settingsDns = false
                 justCleared = false
             },
             modifier = modifier
@@ -1925,7 +1929,11 @@ fun AppListScreen(
 
                             // ── v2.5: čo s tým — praktické kroky k nálezom ──
                             val todo = findings?.let { todoSteps(it, app.permissions, app.granted, app.isSystem, s) }.orEmpty()
-                            if (todo.isNotEmpty()) {
+                            // v2.6: pri reklamnej knižnici aj Súkromné DNS (Android 9+); stav sa číta pri rozbalení
+                            val adsDns = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+                                findings.orEmpty().any { it.rule == Rule.ADS || it.rule == Rule.ADS_GRANTED }
+                            val dnsOn = if (adsDns) remember(app.packageName) { privateDnsActive(context) } else null
+                            if (todo.isNotEmpty() || adsDns) {
                                 Text(
                                     text = s.todoTitle,
                                     fontFamily = FontFamily.Monospace,
@@ -1935,6 +1943,22 @@ fun AppListScreen(
                                 )
                                 todo.forEach { step ->
                                     Text("• $step", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp))
+                                }
+                                if (adsDns) {
+                                    if (dnsOn == true) {
+                                        Text("• " + s.todoDnsOn, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp))
+                                    } else {
+                                        Text("• " + s.todoDns, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp))
+                                        Text(
+                                            s.todoDnsOpen + " ▸",
+                                            fontFamily = FontFamily.Monospace,
+                                            fontSize = 12.sp,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier
+                                                .clickable { settingsDns = true; showSettings = true }
+                                                .padding(start = 12.dp, top = 4.dp, bottom = 4.dp)
+                                        )
+                                    }
                                 }
                             }
 

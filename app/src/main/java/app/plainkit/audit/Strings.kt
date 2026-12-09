@@ -713,6 +713,22 @@ class S(context: Context, val lang: Lang) {
     val exportDone = str(R.string.export_done)
     val exportFailed = str(R.string.export_failed)
 
+    // ── v2.6 ──
+    val checkCaNone = str(R.string.check_ca_none)
+    fun checkCaSome(n: Int) = f(R.string.check_ca_some, n)
+    val checkSysKeyOk = str(R.string.check_sys_key_ok)
+    val checkSysKeyTest = str(R.string.check_sys_key_test)
+    val checkSysKeyLeaked = str(R.string.check_sys_key_leaked)
+    fun checkKeyApps(names: String) = f(R.string.check_key_apps, names)
+    val checkKeyAppsNone = str(R.string.check_key_apps_none)
+    val spyCombo = str(R.string.spy_combo)
+    val todoDns = str(R.string.todo_dns)
+    val todoDnsOn = str(R.string.todo_dns_on)
+    val todoDnsOpen = str(R.string.todo_dns_open)
+    val dnsSearch = str(R.string.dns_search)
+    val certTitle = str(R.string.cert_title)
+    val certNote = str(R.string.cert_note)
+
     // ── log zmien ──
     fun addedTrackers(list: String) = f(R.string.change_trackers_added, list)
     fun removedTrackers(list: String) = f(R.string.change_trackers_removed, list)

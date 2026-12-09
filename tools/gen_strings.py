@@ -1024,6 +1024,94 @@ s("export_note",
 s("export_done", "Uložené.", "Saved.", "Gespeichert.", "Enregistré.", "Guardado.", "Salvato.")
 s("export_failed", "Súbor sa nepodarilo uložiť.", "Could not save the file.", "Die Datei konnte nicht gespeichert werden.", "Impossible d'enregistrer le fichier.", "No se pudo guardar el archivo.", "Impossibile salvare il file.")
 
+# ── v2.6: certifikáty CA, podpisové kľúče, nebezpečná kombinácia, Súkromné DNS, odtlačok ──
+s("check_ca_none",
+  "Do telefónu neboli pridané žiadne vlastné certifikáty (CA).",
+  "No custom certificates (CAs) have been added to the phone.",
+  "Es wurden keine eigenen Zertifikate (CAs) zum Telefon hinzugefügt.",
+  "Aucun certificat personnalisé (CA) n'a été ajouté au téléphone.",
+  "No se ha añadido ningún certificado propio (CA) al teléfono.",
+  "Non sono stati aggiunti certificati personalizzati (CA) al telefono.")
+s("check_ca_some",
+  "Do telefónu boli pridané vlastné certifikáty (CA): %1$d. Kto ich pridal, môže čítať šifrovanú komunikáciu appiek, ktoré im dôverujú (od Androidu 7 väčšina appiek nie). Ak nevieš, odkiaľ sú (napríklad z práce alebo školy), odstráň ich — v nastaveniach telefónu vyhľadaj „certifikát“.",
+  "Custom certificates (CAs) have been added to the phone: %1$d. Whoever added them can read the encrypted traffic of apps that trust them (since Android 7 most apps don't). If you don't know where they came from (for example work or school), remove them — search your phone's settings for “certificate”.",
+  "Eigene Zertifikate (CAs) wurden zum Telefon hinzugefügt: %1$d. Wer sie hinzugefügt hat, kann den verschlüsselten Verkehr von Apps lesen, die ihnen vertrauen (seit Android 7 tun das die meisten Apps nicht). Wenn du nicht weißt, woher sie stammen (z. B. Arbeit oder Schule), entferne sie — suche in den Telefoneinstellungen nach „Zertifikat“.",
+  "Des certificats personnalisés (CA) ont été ajoutés au téléphone : %1$d. Celui qui les a ajoutés peut lire le trafic chiffré des apps qui leur font confiance (depuis Android 7, la plupart des apps ne le font pas). Si tu ne sais pas d'où ils viennent (par exemple travail ou école), supprime-les — cherche « certificat » dans les paramètres du téléphone.",
+  "Se han añadido certificados propios (CA) al teléfono: %1$d. Quien los añadió puede leer el tráfico cifrado de las apps que confían en ellos (desde Android 7 la mayoría de las apps no lo hacen). Si no sabes de dónde vienen (por ejemplo, del trabajo o la escuela), elimínalos: busca «certificado» en los ajustes del teléfono.",
+  "Sono stati aggiunti certificati personalizzati (CA) al telefono: %1$d. Chi li ha aggiunti può leggere il traffico cifrato delle app che si fidano di loro (da Android 7 la maggior parte delle app non lo fa). Se non sai da dove vengono (per esempio lavoro o scuola), rimuovili — cerca «certificato» nelle impostazioni del telefono.")
+s("check_sys_key_ok",
+  "Systém nie je podpísaný žiadnym zo známych testovacích ani uniknutých kľúčov.",
+  "The system is not signed with any of the known test or leaked keys.",
+  "Das System ist mit keinem der bekannten Test- oder geleakten Schlüssel signiert.",
+  "Le système n'est signé avec aucune des clés de test ou divulguées connues.",
+  "El sistema no está firmado con ninguna de las claves de prueba o filtradas conocidas.",
+  "Il sistema non è firmato con nessuna delle chiavi di test o trapelate note.")
+s("check_sys_key_test",
+  "Systém telefónu je podpísaný verejným testovacím kľúčom Androidu. Ten má k dispozícii ktokoľvek, takže cudzia appka podpísaná rovnakým kľúčom môže v tomto telefóne dostať systémové právomoci.",
+  "The phone's system is signed with Android's public test key. Anyone has that key, so another app signed with it can get system powers on this phone.",
+  "Das System des Telefons ist mit dem öffentlichen Testschlüssel von Android signiert. Diesen Schlüssel hat jeder, daher kann eine fremde App, die damit signiert ist, auf diesem Telefon Systemrechte bekommen.",
+  "Le système du téléphone est signé avec la clé de test publique d'Android. N'importe qui possède cette clé, donc une autre app signée avec elle peut obtenir des pouvoirs système sur ce téléphone.",
+  "El sistema del teléfono está firmado con la clave de prueba pública de Android. Cualquiera tiene esa clave, así que otra app firmada con ella puede obtener poderes de sistema en este teléfono.",
+  "Il sistema del telefono è firmato con la chiave di test pubblica di Android. Chiunque ha quella chiave, quindi un'altra app firmata con essa può ottenere poteri di sistema su questo telefono.")
+s("check_sys_key_leaked",
+  "Systém telefónu je podpísaný kľúčom výrobcu, ktorým bol podľa Googlu (2022) podpísaný malvér, takže ho nemá v rukách len výrobca. Cudzia appka podpísaná týmto kľúčom môže v tomto telefóne dostať systémové právomoci. Inštaluj appky len z Google Play a aktualizuj systém.",
+  "The phone's system is signed with a manufacturer key that, according to Google (2022), was used to sign malware, so the manufacturer is not the only one who has it. Another app signed with that key can get system powers on this phone. Install apps only from Google Play and keep the system updated.",
+  "Das System des Telefons ist mit einem Herstellerschlüssel signiert, mit dem laut Google (2022) Malware signiert wurde, ihn hat also nicht nur der Hersteller. Eine fremde App mit diesem Schlüssel kann auf diesem Telefon Systemrechte bekommen. Installiere Apps nur aus Google Play und halte das System aktuell.",
+  "Le système du téléphone est signé avec une clé du fabricant qui, selon Google (2022), a servi à signer des logiciels malveillants : le fabricant n'est donc pas le seul à la détenir. Une autre app signée avec cette clé peut obtenir des pouvoirs système sur ce téléphone. Installe les apps uniquement depuis Google Play et garde le système à jour.",
+  "El sistema del teléfono está firmado con una clave del fabricante que, según Google (2022), se usó para firmar malware, así que no solo la tiene el fabricante. Otra app firmada con esa clave puede obtener poderes de sistema en este teléfono. Instala apps solo desde Google Play y mantén el sistema actualizado.",
+  "Il sistema del telefono è firmato con una chiave del produttore che, secondo Google (2022), è stata usata per firmare malware, quindi non ce l'ha solo il produttore. Un'altra app firmata con quella chiave può ottenere poteri di sistema su questo telefono. Installa app solo da Google Play e tieni aggiornato il sistema.")
+s("check_key_apps",
+  "Appky podpísané verejným alebo uniknutým kľúčom: %1$s. Takým kľúčom môže podpisovať ktokoľvek, takže podpis nezaručuje, kto appku alebo jej aktualizáciu vytvoril.",
+  "Apps signed with a public or leaked key: %1$s. Anyone can sign with such a key, so the signature doesn't prove who made the app or its update.",
+  "Apps, die mit einem öffentlichen oder geleakten Schlüssel signiert sind: %1$s. Mit so einem Schlüssel kann jeder signieren, die Signatur beweist also nicht, wer die App oder ihr Update erstellt hat.",
+  "Apps signées avec une clé publique ou divulguée : %1$s. N'importe qui peut signer avec une telle clé, la signature ne prouve donc pas qui a créé l'app ou sa mise à jour.",
+  "Apps firmadas con una clave pública o filtrada: %1$s. Cualquiera puede firmar con esa clave, así que la firma no garantiza quién creó la app o su actualización.",
+  "App firmate con una chiave pubblica o trapelata: %1$s. Chiunque può firmare con una chiave simile, quindi la firma non garantisce chi ha creato l'app o il suo aggiornamento.")
+s("check_key_apps_none",
+  "Žiadna nainštalovaná appka nie je podpísaná známym verejným ani uniknutým kľúčom.",
+  "No installed app is signed with a known public or leaked key.",
+  "Keine installierte App ist mit einem bekannten öffentlichen oder geleakten Schlüssel signiert.",
+  "Aucune app installée n'est signée avec une clé publique ou divulguée connue.",
+  "Ninguna app instalada está firmada con una clave pública o filtrada conocida.",
+  "Nessuna app installata è firmata con una chiave pubblica o trapelata nota.")
+s("spy_combo",
+  "dostupnosť + kreslenie cez appky alebo SMS: kombinácia, ktorú zneužíva bankový malvér (potrebujú ju aj niektorí správcovia hesiel)",
+  "accessibility + drawing over apps or SMS: a combination abused by banking malware (some password managers need it too)",
+  "Bedienungshilfe + Einblenden über Apps oder SMS: eine Kombination, die Banking-Malware missbraucht (manche Passwortmanager brauchen sie auch)",
+  "accessibilité + superposition aux apps ou SMS : une combinaison exploitée par les malwares bancaires (certains gestionnaires de mots de passe en ont aussi besoin)",
+  "accesibilidad + mostrar sobre otras apps o SMS: una combinación que usa el malware bancario (algunos gestores de contraseñas también la necesitan)",
+  "accessibilità + sovrapposizione ad altre app o SMS: una combinazione sfruttata dai malware bancari (anche alcuni gestori di password ne hanno bisogno)")
+s("todo_dns",
+  "Reklamy v appkách (aj videá) môžeš obmedziť pre celý telefón cez Súkromné DNS s blokovaním reklám. Nie všetky (napríklad YouTube) a niektoré appky potom môžu zlyhať.",
+  "You can limit ads in apps (videos too) for the whole phone with an ad-blocking Private DNS. Not all of them (for example YouTube), and some apps may then fail.",
+  "Werbung in Apps (auch Videos) kannst du für das ganze Telefon mit einem werbeblockierenden privaten DNS einschränken. Nicht jede (z. B. YouTube), und manche Apps können dann versagen.",
+  "Tu peux limiter les pubs dans les apps (vidéos comprises) pour tout le téléphone avec un DNS privé qui bloque les pubs. Pas toutes (par exemple YouTube), et certaines apps peuvent alors échouer.",
+  "Puedes limitar los anuncios en las apps (también los vídeos) en todo el teléfono con un DNS privado que bloquee anuncios. No todos (por ejemplo, YouTube), y algunas apps pueden fallar.",
+  "Puoi limitare gli annunci nelle app (anche i video) in tutto il telefono con un DNS privato che blocca gli annunci. Non tutti (per esempio YouTube), e alcune app potrebbero non funzionare.")
+s("todo_dns_on",
+  "Máš zapnuté Súkromné DNS. Či blokuje reklamy, závisí od služby, ktorú si zvolil.",
+  "You have Private DNS turned on. Whether it blocks ads depends on the service you chose.",
+  "Du hast privates DNS eingeschaltet. Ob es Werbung blockiert, hängt vom gewählten Dienst ab.",
+  "Tu as activé le DNS privé. Qu'il bloque les pubs dépend du service choisi.",
+  "Tienes activado el DNS privado. Que bloquee anuncios depende del servicio que elegiste.",
+  "Hai attivato il DNS privato. Se blocca gli annunci dipende dal servizio che hai scelto.")
+s("todo_dns_open", "Ako zapnúť Súkromné DNS", "How to turn on Private DNS", "Privates DNS einschalten", "Activer le DNS privé", "Cómo activar el DNS privado", "Come attivare il DNS privato")
+s("dns_search",
+  "Najrýchlejšie: otvor nastavenia telefónu a do vyhľadávania napíš DNS. Cesta v menu sa líši podľa výrobcu.",
+  "Quickest: open your phone's settings and type DNS into the search. The menu path differs by manufacturer.",
+  "Am schnellsten: Öffne die Telefoneinstellungen und gib DNS in die Suche ein. Der Menüpfad unterscheidet sich je nach Hersteller.",
+  "Le plus rapide : ouvre les paramètres du téléphone et tape DNS dans la recherche. Le chemin dans les menus varie selon le fabricant.",
+  "Lo más rápido: abre los ajustes del teléfono y escribe DNS en el buscador. La ruta del menú cambia según el fabricante.",
+  "Il modo più rapido: apri le impostazioni del telefono e scrivi DNS nella ricerca. Il percorso nel menu cambia in base al produttore.")
+s("cert_title", "PODPIS TEJTO KÓPIE", "SIGNATURE OF THIS COPY", "SIGNATUR DIESER KOPIE", "SIGNATURE DE CETTE COPIE", "FIRMA DE ESTA COPIA", "FIRMA DI QUESTA COPIA")
+s("cert_note",
+  "Odtlačok SHA-256 porovnaj s plainkit.app/audit. Ak sa nezhoduje, nemáš originál. Verzia z Google Play má iný odtlačok ako verzia z GitHubu, lebo ju podpisuje Google.",
+  "Compare the SHA-256 fingerprint with plainkit.app/audit. If it doesn't match, you don't have the original. The Google Play version has a different fingerprint than the GitHub version, because Google signs it.",
+  "Vergleiche den SHA-256-Fingerabdruck mit plainkit.app/audit. Stimmt er nicht überein, hast du nicht das Original. Die Version aus Google Play hat einen anderen Fingerabdruck als die von GitHub, weil Google sie signiert.",
+  "Compare l'empreinte SHA-256 avec plainkit.app/audit. Si elle ne correspond pas, tu n'as pas l'original. La version de Google Play a une autre empreinte que celle de GitHub, car c'est Google qui la signe.",
+  "Compara la huella SHA-256 con plainkit.app/audit. Si no coincide, no tienes el original. La versión de Google Play tiene otra huella que la de GitHub, porque la firma Google.",
+  "Confronta l'impronta SHA-256 con plainkit.app/audit. Se non corrisponde, non hai l'originale. La versione di Google Play ha un'impronta diversa da quella di GitHub, perché la firma Google.")
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL
 _miss = [k for k in S if k not in ZH]

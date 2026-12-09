@@ -43,6 +43,8 @@ import java.time.LocalDate
 
 private const val P = "android.permission."
 private const val INSTALL_PERM = "${P}REQUEST_INSTALL_PACKAGES"
+private const val OVERLAY_PERM = "${P}SYSTEM_ALERT_WINDOW"
+private val SMS_PERMS = setOf("${P}READ_SMS", "${P}RECEIVE_SMS")
 
 /** Jeden bod kontroly. `action` = čo otvoriť v nastaveniach (null = bez tlačidla). */
 class CheckItem(
@@ -127,6 +129,29 @@ fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit):
 
     // 5. služba dostupnosti / notifikácie — od v2.3 v časti „Môže ma niekto sledovať?"
 
+    // 7. v2.6: certifikáty CA pridané používateľom (odpočúvanie šifrovanej prevádzky)
+    val ca = userCaCount()
+    if (ca != null) {
+        out += if (ca == 0) CheckItem(Level.OK, s.checkCaNone)
+               else CheckItem(Level.WARN, s.checkCaSome(ca), action = { ctx.openFirst(Settings.ACTION_SECURITY_SETTINGS) })
+    }
+
+    // 8. v2.6: podpis systému (balík „android") — verejný testovací alebo uniknutý kľúč?
+    val pm = ctx.packageManager
+    val sysShas = signerShas(pm, "android")
+    if (sysShas.isNotEmpty()) {
+        out += when (sysShas.firstNotNullOfOrNull { keyKind(it) }) {
+            KeyKind.TEST -> CheckItem(Level.WARN, s.checkSysKeyTest)
+            KeyKind.LEAKED -> CheckItem(Level.WARN, s.checkSysKeyLeaked, openUpdate)
+            null -> CheckItem(Level.OK, s.checkSysKeyOk)
+        }
+    }
+
+    // 9. v2.6: nesystémové appky podpísané verejným alebo uniknutým kľúčom
+    val weak = apps.filter { a -> !a.isSystem && signerShas(pm, a.packageName).any { keyKind(it) != null } }
+    out += if (weak.isEmpty()) CheckItem(Level.OK, s.checkKeyAppsNone)
+           else CheckItem(Level.WARN, s.checkKeyApps(names(weak, s)))
+
     // 6. root — len známe znaky
     val root = rootSigns(apps)
     out += if (root.isEmpty()) CheckItem(Level.OK, s.checkRootNone)
@@ -141,8 +166,18 @@ fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit):
  * systémové (Redmi 10, vivo 29). Neznámy inštalátor (ADB, výrobca) sa za „mimo Play" nepočíta.
  * Žiadny menný zoznam stalkerware, žiadne tlačidlo Odinštalovať.
  */
-internal class SpyRow(val app: AppEntry, val powers: List<String>, val noIcon: Boolean, val nonPlay: Boolean) {
-    val flagged get() = noIcon || nonPlay
+internal class SpyRow(
+    val app: AppEntry,
+    val powers: List<String>,
+    val noIcon: Boolean,
+    val nonPlay: Boolean,
+    // v2.6: služba dostupnosti + kreslenie cez appky alebo SMS — kombinácia, ktorú
+    // potrebuje bankový malvér (aj správcovia hesiel; preto len upozornenie, nie verdikt)
+    val combo: Boolean = false
+) {
+    val flagged get() = noIcon || nonPlay || combo
+    /** Červená len pri kombinácii a zároveň appke mimo Play alebo bez ikony. */
+    val severe get() = combo && (noIcon || nonPlay)
 }
 
 internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
@@ -155,6 +190,9 @@ internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
             if (Cap.IME in a.caps) add(s.capImeShort)
             if (INSTALL_PERM in a.granted && INSTALL_PERM in a.specialKnown) add(permLabel(INSTALL_PERM, s) ?: INSTALL_PERM)
         }
+        val overlay = OVERLAY_PERM in a.granted && OVERLAY_PERM in a.specialKnown
+        val sms = a.granted.firstOrNull { it in SMS_PERMS }
+        val combo = !a.isSystem && !a.isWebApk && Cap.A11Y in a.caps && (overlay || sms != null)
         if (powers.isEmpty()) return@mapNotNull null
         val noIcon = !a.isSystem && !a.isWebApk && runCatching {
             pm.getLaunchIntentForPackage(a.packageName) == null &&
@@ -162,9 +200,13 @@ internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
         }.getOrDefault(false)
         val nonPlay = !a.isSystem && !a.isWebApk &&
             installerOfPkg(pm, a.packageName)?.let { it != "com.android.vending" } == true
-        SpyRow(a, powers, noIcon, nonPlay)
+        val shownPowers = if (!combo) powers else powers + listOfNotNull(
+            if (overlay) permLabel(OVERLAY_PERM, s) ?: OVERLAY_PERM else null,
+            sms?.let { permLabel(it, s) ?: it }
+        )
+        SpyRow(a, shownPowers, noIcon, nonPlay, combo)
     }.sortedWith(
-        compareByDescending<SpyRow> { (if (it.noIcon) 1 else 0) + (if (it.nonPlay) 1 else 0) }
+        compareByDescending<SpyRow> { (if (it.combo) 2 else 0) + (if (it.noIcon) 1 else 0) + (if (it.nonPlay) 1 else 0) }
             .thenBy { it.app.isSystem }
             .thenBy { it.app.label.lowercase() }
     )
@@ -265,19 +307,27 @@ fun CheckScreen(
                         .padding(vertical = 5.dp)
                 ) {
                     Row {
-                        if (r.flagged) Text("●  ", color = levelColor(Level.WARN), fontSize = 14.sp)
+                        if (r.flagged) Text("●  ", color = levelColor(if (r.severe) Level.ALERT else Level.WARN), fontSize = 14.sp)
                         Text(r.app.label, style = MaterialTheme.typography.bodyMedium)
                     }
                     Text(r.powers.joinToString(" · "), fontSize = 12.sp, color = muted)
                     if (r.flagged) {
-                        Text(
-                            listOfNotNull(
-                                s.spyNoIcon.takeIf { r.noIcon },
-                                s.spyNonPlay.takeIf { r.nonPlay }
-                            ).joinToString(" · "),
+                        val marks = listOfNotNull(
+                            s.spyNoIcon.takeIf { r.noIcon },
+                            s.spyNonPlay.takeIf { r.nonPlay }
+                        ).joinToString(" · ")
+                        if (marks.isNotEmpty()) Text(
+                            marks,
                             fontSize = 12.sp,
                             color = levelColor(Level.WARN)
                         )
+                        if (r.combo) {
+                            Text(
+                                s.spyCombo,
+                                fontSize = 12.sp,
+                                color = levelColor(if (r.severe) Level.ALERT else Level.WARN)
+                            )
+                        }
                     }
                 }
             }

@@ -1,0 +1,5 @@
+* Kontrola telefónu: odhalí certifikáty pridané na odpočúvanie šifrovanej komunikácie a systém či appky podpísané verejným alebo uniknutým kľúčom
+* „Môže ma niekto sledovať?": upozorní na kombináciu právomocí, ktorú zneužíva bankový malvér
+* Čo s tým: Súkromné DNS proti reklamám (aj videám), s návodom
+* V Nastaveniach odtlačok podpisu na overenie, že máš originál
+* Žiadne nové povolenia, stále bez internetu

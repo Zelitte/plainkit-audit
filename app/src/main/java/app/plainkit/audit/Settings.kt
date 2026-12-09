@@ -32,6 +32,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -54,9 +57,16 @@ fun SettingsScreen(
     onShowIntro: () -> Unit,
     onExport: () -> Unit,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    focusDns: Boolean = false
 ) {
     val context = LocalContext.current
+    // v2.6: z „Čo s tým" sa otvára rovno sekcia Súkromné DNS
+    val scroll = rememberScrollState()
+    var dnsY by remember { mutableIntStateOf(-1) }
+    LaunchedEffect(focusDns, dnsY) {
+        if (focusDns && dnsY >= 0) scroll.animateScrollTo(dnsY)
+    }
 
     fun open(url: String) {
         context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
@@ -76,7 +86,7 @@ fun SettingsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .padding(horizontal = 12.dp)
     ) {
         Row(
@@ -165,13 +175,20 @@ fun SettingsScreen(
             Text(
                 s.dnsTitle,
                 style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier.padding(top = 24.dp, bottom = 6.dp)
+                modifier = Modifier
+                    .padding(top = 24.dp, bottom = 6.dp)
+                    .onGloballyPositioned { dnsY = it.positionInParent().y.toInt() }
             )
             Text(dnsStatus, style = MaterialTheme.typography.bodyMedium)
             Text(
-                s.dnsGuide,
+                s.dnsSearch,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 8.dp)
+            )
+            Text(
+                s.dnsGuide,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 4.dp)
             )
             CommandLine("", DNS_HOST, s, copiedKey) { copiedKey = it }
             Text(
@@ -281,6 +298,26 @@ fun SettingsScreen(
             }
         }
 
+        // v2.6: odtlačok podpisu tejto kópie — na porovnanie s plainkit.app/audit
+        // (verzia z Google Play má iný podpis — Play App Signing; obe sú na webe)
+        val ownSha = remember { ownCertSha(context) }
+        if (ownSha != null) {
+            Text(
+                s.certTitle,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.padding(top = 24.dp, bottom = 6.dp)
+            )
+            Text(s.certNote, style = MaterialTheme.typography.bodySmall)
+            androidx.compose.foundation.text.selection.SelectionContainer {
+                Text(
+                    groupHex(ownSha),
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+            }
+        }
+
         if (version != null) {
             Text(
                 text = "v$version",
@@ -308,6 +345,16 @@ private fun LangChip(label: String, selected: Boolean, modifier: Modifier, onCli
 }
 
 private const val DNS_HOST = "dns.adguard-dns.com"
+
+/** v2.6: je Súkromné DNS práve aktívne? null = nedá sa zistiť (Android < 9, bez siete). */
+internal fun privateDnsActive(context: Context): Boolean? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
+    return runCatching {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return null
+        val net = cm.activeNetwork ?: return null
+        cm.getLinkProperties(net)?.isPrivateDnsActive
+    }.getOrNull()
+}
 
 /** Stav Súkromného DNS na aktívnej sieti (Android 9+). */
 private fun privateDnsText(context: Context, s: S): String {

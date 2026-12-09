@@ -493,6 +493,20 @@
     <string name="export_note">将应用列表及其跟踪器和权限保存到你选择的文件中。不会发送任何内容。未扫描的应用没有结果。</string>
     <string name="export_done">已保存。</string>
     <string name="export_failed">无法保存文件。</string>
+    <string name="check_ca_none">手机中没有添加任何自定义证书（CA）。</string>
+    <string name="check_ca_some">手机中添加了自定义证书（CA）：%1$d 个。添加它们的人可以读取信任这些证书的应用的加密通信（从 Android 7 起，大多数应用不信任它们）。如果你不知道它们来自哪里（例如工作或学校），请删除它们——在手机设置中搜索“证书”。</string>
+    <string name="check_sys_key_ok">系统未使用任何已知的测试密钥或泄露密钥签名。</string>
+    <string name="check_sys_key_test">手机系统使用 Android 的公开测试密钥签名。任何人都有这个密钥，因此用它签名的其他应用可以在这部手机上获得系统权限。</string>
+    <string name="check_sys_key_leaked">据 Google（2022 年）称，手机系统使用的厂商密钥曾被用来签名恶意软件，因此掌握它的不只是厂商。用这个密钥签名的其他应用可以在这部手机上获得系统权限。请只从 Google Play 安装应用，并保持系统更新。</string>
+    <string name="check_key_apps">使用公开或泄露密钥签名的应用：%1$s。任何人都可以用这样的密钥签名，所以签名无法证明应用或其更新是谁制作的。</string>
+    <string name="check_key_apps_none">没有已安装的应用使用已知的公开或泄露密钥签名。</string>
+    <string name="spy_combo">无障碍服务 + 显示在其他应用上层或短信：银行恶意软件会滥用的组合（一些密码管理器也需要）</string>
+    <string name="todo_dns">你可以通过能屏蔽广告的私人 DNS，为整部手机减少应用中的广告（包括视频广告）。并非全部（例如 YouTube），而且有些应用之后可能无法正常使用。</string>
+    <string name="todo_dns_on">你已开启私人 DNS。它是否屏蔽广告，取决于你选择的服务。</string>
+    <string name="todo_dns_open">如何开启私人 DNS</string>
+    <string name="dns_search">最快的方法：打开手机设置，在搜索框中输入 DNS。不同厂商的菜单路径不同。</string>
+    <string name="cert_title">此副本的签名</string>
+    <string name="cert_note">请将 SHA-256 指纹与 plainkit.app/audit 上的对比。如果不一致，你拿到的就不是原版。Google Play 版本的指纹与 GitHub 版本不同，因为它由 Google 签名。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

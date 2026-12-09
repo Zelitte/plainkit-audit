@@ -1,0 +1,5 @@
+* Vérification du téléphone : détecte les certificats ajoutés pour intercepter le trafic chiffré, et un système ou des apps signés avec une clé publique ou divulguée
+* « Quelqu'un peut-il m'espionner ? » : signale la combinaison de pouvoirs exploitée par les malwares bancaires
+* Ce que tu peux faire : DNS privé contre les pubs (vidéos comprises), avec un guide
+* Empreinte de signature dans les Paramètres pour vérifier l'original
+* Aucune nouvelle autorisation, toujours sans Internet

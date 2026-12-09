@@ -1,0 +1,5 @@
+* Phone check: finds certificates added to intercept encrypted traffic, and a system or apps signed with a public or leaked key
+* "Could someone be spying on me?": flags the combination of powers abused by banking malware
+* What you can do: Private DNS against ads (videos too), with a guide
+* Settings show the signing fingerprint so you can check you have the original
+* No new permissions, still no internet

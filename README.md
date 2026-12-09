@@ -54,6 +54,12 @@ over the existing app.
 * Explains findings in one sentence, sorted by severity
 * Remembers results and reports what changed after an app update
 * Lets you share the finding for a single app as text (no phone model, Android version or other apps)
+* Phone check: security patch, screen lock, USB debugging, root signs, user-added CA certificates,
+  and whether the system or any installed app is signed with a public AOSP test key or one of the
+  platform keys Google reported as leaked in 2022 (APVI); "Could someone be spying on me?" lists apps
+  with powers abused by stalkerware and flags the accessibility + overlay/SMS combination used by
+  banking malware
+* Shows the SHA-256 fingerprint of its own signing certificate in Settings, so you can check your copy
 * Seven languages: Slovak, English, German, French, Spanish, Italian and Simplified Chinese
   (the Chinese translation has not been reviewed by a native speaker — corrections welcome as issues)
 
