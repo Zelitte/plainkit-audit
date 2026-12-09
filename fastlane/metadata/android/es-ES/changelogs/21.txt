@@ -1,5 +1,7 @@
-* Revisión del teléfono: detecta certificados añadidos para interceptar tráfico cifrado, y un sistema o apps firmados con una clave pública o filtrada
-* «¿Alguien podría espiarme?»: avisa de la combinación de poderes que usa el malware bancario
-* Qué puedes hacer: DNS privado contra anuncios (también vídeos), con guía
-* En Ajustes, la huella de la firma para comprobar que tienes el original
-* Sin permisos nuevos, sigue sin internet
+🛡️ Nuevas comprobaciones contra el espionaje y las apps falsas
+* Certificados añadidos al teléfono con los que se puede leer el tráfico cifrado
+* Sistema o apps firmados con una clave pública o mal utilizada
+* Aviso sobre la combinación de poderes que usa el malware bancario
+* Qué puedes hacer: DNS privado contra anuncios (también vídeos)
+* Huella de la firma en Ajustes: comprueba que tienes el original
+Sigue sin internet y sin permisos nuevos

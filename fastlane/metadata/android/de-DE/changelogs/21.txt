@@ -1,5 +1,7 @@
-* Telefon-Check: findet Zertifikate zum Mitlesen verschlüsselten Verkehrs sowie System oder Apps mit öffentlichem oder geleaktem Schlüssel
-* „Kann mich jemand überwachen?": warnt vor der Rechte-Kombination, die Banking-Malware missbraucht
-* Was du tun kannst: privates DNS gegen Werbung (auch Videos), mit Anleitung
-* In den Einstellungen der Signatur-Fingerabdruck zum Prüfen des Originals
-* Keine neuen Berechtigungen, weiterhin ohne Internet
+🛡️ Neue Prüfungen gegen Mitlesen und gefälschte Apps
+* Hinzugefügte Zertifikate, mit denen sich verschlüsselter Verkehr mitlesen lässt
+* System oder Apps, die mit einem öffentlichen oder missbrauchten Schlüssel signiert sind
+* Warnung vor der Rechte-Kombination, die Banking-Malware nutzt
+* Was du tun kannst: privates DNS gegen Werbung (auch Videos)
+* Signatur-Fingerabdruck in den Einstellungen — prüfe, ob du das Original hast
+Weiterhin ohne Internet und ohne neue Berechtigungen

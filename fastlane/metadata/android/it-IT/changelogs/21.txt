@@ -1,5 +1,7 @@
-* Controllo del telefono: trova certificati aggiunti per intercettare il traffico cifrato, e sistema o app firmati con una chiave pubblica o trapelata
-* «Qualcuno potrebbe spiarmi?»: segnala la combinazione di poteri sfruttata dai malware bancari
-* Cosa puoi fare: DNS privato contro gli annunci (anche video), con guida
-* Nelle Impostazioni l'impronta della firma per verificare l'originale
-* Nessun nuovo permesso, sempre senza internet
+🛡️ Nuovi controlli contro intercettazioni e app false
+* Certificati aggiunti al telefono che permettono di leggere il traffico cifrato
+* Sistema o app firmati con una chiave pubblica o usata in modo illecito
+* Avviso sulla combinazione di poteri usata dai malware bancari
+* Cosa puoi fare: DNS privato contro gli annunci (anche video)
+* Impronta della firma nelle Impostazioni: verifica di avere l'originale
+Sempre senza internet e senza nuovi permessi
