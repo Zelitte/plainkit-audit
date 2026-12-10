@@ -1,0 +1,3 @@
+* Corrección: las apps del fabricante (por ejemplo, Samsung) y las apps de Google Play firmadas con una clave del fabricante ya no se marcan como sospechosas
+* Consejo más preciso sobre la firma del sistema
+* Sin permisos nuevos, sigue sin internet

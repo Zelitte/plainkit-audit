@@ -1,0 +1,3 @@
+* Correctif : les apps du fabricant (par exemple Samsung) et les apps de Google Play signées avec une clé du fabricant ne sont plus signalées comme suspectes
+* Conseil plus précis sur la signature du système
+* Aucune nouvelle autorisation, toujours sans Internet

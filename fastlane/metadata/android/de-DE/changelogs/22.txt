@@ -1,0 +1,3 @@
+* Korrektur: Hersteller-Apps (z. B. Samsung) und Apps aus Google Play mit einem Herstellerschlüssel werden nicht mehr als verdächtig gemeldet
+* Genauerer Hinweis zur Systemsignatur
+* Keine neuen Berechtigungen, weiterhin ohne Internet

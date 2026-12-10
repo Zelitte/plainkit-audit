@@ -142,13 +142,31 @@ fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit):
     if (sysShas.isNotEmpty()) {
         out += when (sysShas.firstNotNullOfOrNull { keyKind(it) }) {
             KeyKind.TEST -> CheckItem(Level.WARN, s.checkSysKeyTest)
-            KeyKind.LEAKED -> CheckItem(Level.WARN, s.checkSysKeyLeaked, openUpdate)
+            // v2.6.1: bez tlačidla na aktualizáciu — aktualizácia kľúč výrobcu nezmení
+            KeyKind.LEAKED -> CheckItem(Level.WARN, s.checkSysKeyLeaked)
             null -> CheckItem(Level.OK, s.checkSysKeyOk)
         }
     }
 
-    // 9. v2.6: nesystémové appky podpísané verejným alebo uniknutým kľúčom
-    val weak = apps.filter { a -> !a.isSystem && signerShas(pm, a.packageName).any { keyKind(it) != null } }
+    // 9. v2.6: nesystémové appky podpísané verejným alebo uniknutým kľúčom.
+    // v2.6.1: kľúč výrobcu z APVI (LEAKED) výrobca často používa ďalej legitímne (Samsung
+    // 34df… podpisuje svoje appky aj v 2026). Preto ho pri appke hlásime len ak (a) appka
+    // NIE JE z Google Play (Play overuje, kto appku vydal) a zároveň (b) NEMÁ rovnaký kľúč
+    // ako systém (= appky výrobcu vrátane odstrániteľných predinštalovaných bez FLAG_SYSTEM;
+    // riziko cudzej appky s kľúčom systému pokrýva riadok 8). Testovacie kľúče AOSP vždy.
+    // Overené 10. 12. 2026: Samsung (AR Zone, Galaxy Wearable… predinštalované) a Redmi
+    // (SmartThings z Google Play) boli vo v2.6 falošné poplachy.
+    val sysSet = sysShas.toSet()
+    val weak = apps.filter { a ->
+        if (a.isSystem) return@filter false
+        signerShas(pm, a.packageName).any { sha ->
+            when (keyKind(sha)) {
+                KeyKind.TEST -> true
+                KeyKind.LEAKED -> sha !in sysSet && installerOfPkg(pm, a.packageName) != "com.android.vending"
+                null -> false
+            }
+        }
+    }
     out += if (weak.isEmpty()) CheckItem(Level.OK, s.checkKeyAppsNone)
            else CheckItem(Level.WARN, s.checkKeyApps(names(weak, s)))
 

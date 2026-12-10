@@ -1,0 +1,3 @@
+* Oprava: appky výrobcu (napríklad Samsung) a appky z Google Play podpísané kľúčom výrobcu sa už nehlásia ako podozrivé
+* Presnejšia rada pri podpise systému
+* Žiadne nové povolenia, stále bez internetu

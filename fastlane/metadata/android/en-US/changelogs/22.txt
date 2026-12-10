@@ -1,0 +1,3 @@
+* Fix: manufacturer apps (for example Samsung) and Google Play apps signed with a manufacturer key are no longer reported as suspicious
+* More accurate advice about the system signature
+* No new permissions, still no internet

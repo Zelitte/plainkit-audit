@@ -1,0 +1,3 @@
+* Correzione: le app del produttore (per esempio Samsung) e le app di Google Play firmate con una chiave del produttore non vengono più segnalate come sospette
+* Consiglio più preciso sulla firma del sistema
+* Nessun nuovo permesso, sempre senza internet
