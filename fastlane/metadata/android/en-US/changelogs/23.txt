@@ -1,0 +1,5 @@
+📄 PDF report and a check for fake apps
+* PDF report: a readable summary of the phone check and the apps worth checking, with a QR code. Save it wherever you like; nothing is sent
+* Flags apps with the same name as a system app that didn't come from a store
+* The signature check now also recognizes developer test keys
+* No new permissions, still no internet

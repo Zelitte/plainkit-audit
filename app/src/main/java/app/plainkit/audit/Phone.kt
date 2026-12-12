@@ -3,6 +3,7 @@ package app.plainkit.audit
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.io.File
 import java.time.LocalDate
+import java.util.Locale
 
 /*
  * v1.8: „Kontrola telefónu" a „Kto čo smie".
@@ -85,6 +87,48 @@ private fun rootSigns(apps: List<AppEntry>): List<String> {
     )
     apps.filter { it.packageName in rootApps }.forEach { out.add(it.label) }
     return out
+}
+
+/**
+ * Obchody, z ktorých appka nie je „neznámeho pôvodu": Google Play, obchody výrobcov
+ * (Samsung, Xiaomi, vivo, Huawei, Honor, OPPO), Amazon, F-Droid a Aurora Store (sťahuje z Play).
+ */
+private val KNOWN_STORES = setOf(
+    "com.android.vending",
+    "com.sec.android.app.samsungapps",
+    "com.xiaomi.market", "com.xiaomi.mipicks",
+    "com.bbk.appstore",
+    "com.huawei.appmarket", "com.hihonor.appmarket",
+    "com.heytap.market", "com.oppo.market",
+    "com.amazon.venezia",
+    "org.fdroid.fdroid", "com.aurora.store"
+)
+
+/**
+ * v2.7: appky, ktoré sa volajú rovnako ako systémová appka v tomto telefóne a pritom
+ * neprišli z obchodu — častý trik malvéru („Nastavenia", „Aktualizácia systému").
+ * Porovnáva sa so skutočnými názvami v telefóne, nie so zoznamom slov (funguje v každom
+ * jazyku a netreba nič udržiavať).
+ * Nehlási (poučenie z v2.6.1 — falošné poplachy): appky z obchodu (Kalkulačka od Googlu
+ * vedľa Kalkulačky od Samsungu), appky s rovnakým podpisom ako systém alebo ako
+ * systémový menovec (appky výrobcu, aj odstrániteľné predinštalované bez FLAG_SYSTEM),
+ * WebApk a appky s neznámym inštalátorom (ADB, výrobca — ako pri „mimo Google Play").
+ */
+internal fun systemTwins(pm: PackageManager, apps: List<AppEntry>, sysShas: Set<String>): List<AppEntry> {
+    fun key(label: String) = label.trim().lowercase(Locale.ROOT)
+    val sysByLabel = apps.filter { it.isSystem && !it.isWebApk && it.label.isNotBlank() && it.label != it.packageName }
+        .groupBy { key(it.label) }
+    return apps.filter { a ->
+        if (a.isSystem || a.isWebApk) return@filter false
+        val namesakes = sysByLabel[key(a.label)]?.filter { it.packageName != a.packageName }
+        if (namesakes.isNullOrEmpty()) return@filter false
+        val installer = installerOfPkg(pm, a.packageName)
+        if (installer == null || installer in KNOWN_STORES) return@filter false
+        val own = signerShas(pm, a.packageName)
+        if (own.isEmpty()) return@filter false
+        val trusted = sysShas + namesakes.flatMap { signerShas(pm, it.packageName) }
+        own.none { it in trusted }
+    }
 }
 
 fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit): List<CheckItem> {
@@ -156,19 +200,27 @@ fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit):
     // riziko cudzej appky s kľúčom systému pokrýva riadok 8). Testovacie kľúče AOSP vždy.
     // Overené 10. 12. 2026: Samsung (AR Zone, Galaxy Wearable… predinštalované) a Redmi
     // (SmartThings z Google Play) boli vo v2.6 falošné poplachy.
+    // v2.7: aj vývojársky testovací (debug) certifikát — viď isDebugCert.
     val sysSet = sysShas.toSet()
     val weak = apps.filter { a ->
         if (a.isSystem) return@filter false
-        signerShas(pm, a.packageName).any { sha ->
+        val certs = signerCerts(pm, a.packageName)
+        certs.any { der ->
+            val sha = sha256Hex(der)
             when (keyKind(sha)) {
                 KeyKind.TEST -> true
                 KeyKind.LEAKED -> sha !in sysSet && installerOfPkg(pm, a.packageName) != "com.android.vending"
-                null -> false
+                null -> isDebugCert(der)
             }
         }
     }
     out += if (weak.isEmpty()) CheckItem(Level.OK, s.checkKeyAppsNone)
            else CheckItem(Level.WARN, s.checkKeyApps(names(weak, s)))
+
+    // 10. v2.7: falošní dvojníci systémových appiek (rozhodnuté 12. 12. 2026)
+    val twins = systemTwins(pm, apps, sysSet)
+    out += if (twins.isEmpty()) CheckItem(Level.OK, s.checkTwinsNone)
+           else CheckItem(Level.WARN, s.checkTwins(names(twins, s)))
 
     // 6. root — len známe znaky
     val root = rootSigns(apps)
@@ -257,6 +309,7 @@ fun CheckScreen(
     onBack: () -> Unit,
     onByPerm: () -> Unit,
     onOpenApp: (AppEntry) -> Unit,
+    onExportPdf: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -360,8 +413,19 @@ fun CheckScreen(
         }
         FxTextButton(
             onClick = { tick++ },
-            modifier = Modifier.padding(top = 8.dp, bottom = 24.dp)
+            modifier = Modifier.padding(top = 8.dp)
         ) { Text(s.dnsRecheck) }
+        // v2.7: report do PDF — výsledky tejto obrazovky a appky na preverenie
+        FxOutlinedButton(
+            onClick = onExportPdf,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        ) { Text(s.pdfButton) }
+        Text(
+            s.pdfNote,
+            style = MaterialTheme.typography.bodySmall,
+            color = muted,
+            modifier = Modifier.padding(top = 4.dp, bottom = 24.dp)
+        )
     }
 }
 

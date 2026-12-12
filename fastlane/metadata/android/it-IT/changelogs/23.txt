@@ -1,0 +1,5 @@
+📄 Rapporto PDF e controllo delle app false
+* Rapporto PDF: un riepilogo chiaro del controllo del telefono e delle app da verificare, con codice QR. Salvalo dove vuoi; non viene inviato nulla
+* Segnala le app con lo stesso nome di un'app di sistema che non provengono da uno store
+* Il controllo delle firme riconosce anche le chiavi di test per sviluppatori
+* Nessun nuovo permesso, sempre senza internet

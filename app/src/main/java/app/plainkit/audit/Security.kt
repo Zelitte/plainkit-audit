@@ -3,8 +3,12 @@ package app.plainkit.audit
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import java.io.ByteArrayInputStream
 import java.security.KeyStore
 import java.security.MessageDigest
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
+import javax.security.auth.x500.X500Principal
 
 /*
  * v2.6: kontroly „proti útočníkom" — všetko offline, bez nového povolenia.
@@ -62,27 +66,48 @@ internal fun keyKind(sha: String): KeyKind? = when (sha) {
     else -> null
 }
 
+internal fun sha256Hex(bytes: ByteArray): String = sha256(bytes)
+
 private fun sha256(bytes: ByteArray): String =
     MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
 /**
- * SHA-256 SÚČASNÝCH podpisových certifikátov balíka. Pri rotácii kľúča (APK Signature
- * Scheme v3) len posledný v histórii — podľa dokumentácie SigningInfo je pôvodný na
- * indexe 0 a súčasný na poslednom. Pri viacerých podpisovateľoch všetci. Chyba → prázdne.
+ * SÚČASNÉ podpisové certifikáty balíka (DER). Pri rotácii kľúča (APK Signature Scheme v3)
+ * len posledný v histórii — podľa dokumentácie SigningInfo je pôvodný na indexe 0 a súčasný
+ * na poslednom. Pri viacerých podpisovateľoch všetci. Chyba → prázdne.
  */
-internal fun signerShas(pm: PackageManager, pkg: String): List<String> = runCatching {
+internal fun signerCerts(pm: PackageManager, pkg: String): List<ByteArray> = runCatching {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         val si = pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo
             ?: return@runCatching emptyList()
         val certs = if (si.hasMultipleSigners()) si.apkContentsSigners?.toList().orEmpty()
                     else listOfNotNull(si.signingCertificateHistory?.lastOrNull())
-        certs.map { sha256(it.toByteArray()) }
+        certs.map { it.toByteArray() }
     } else {
         @Suppress("DEPRECATION")
         pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES).signatures
-            ?.map { sha256(it.toByteArray()) }.orEmpty()
+            ?.map { it.toByteArray() }.orEmpty()
     }
 }.getOrDefault(emptyList())
+
+/** SHA-256 súčasných podpisových certifikátov balíka (viď signerCerts). */
+internal fun signerShas(pm: PackageManager, pkg: String): List<String> =
+    signerCerts(pm, pkg).map { sha256(it) }
+
+/**
+ * v2.7: vývojársky testovací (debug) certifikát. Android Studio / SDK ho vytvorí každému
+ * vývojárovi zvlášť (~/.android/debug.keystore), preto ho nespoznáme podľa odtlačku, ale
+ * podľa mena v certifikáte: štandardne „CN=Android Debug, O=Android, C=US". Google Play
+ * appky podpísané v režime ladenia neprijíma, takže taká appka prišla mimo Play a nevieme,
+ * kto ju vytvoril. Chyba pri čítaní → false (radšej nič nehlásiť).
+ */
+internal fun isDebugCert(der: ByteArray): Boolean = runCatching {
+    val cert = CertificateFactory.getInstance("X.509")
+        .generateCertificate(ByteArrayInputStream(der)) as X509Certificate
+    // RFC 2253: „CN=Android Debug,O=Android,C=US" — porovnávame celé CN, nie podreťazec
+    cert.subjectX500Principal.getName(X500Principal.RFC2253)
+        .split(',').any { it.trim() == "CN=Android Debug" }
+}.getOrDefault(false)
 
 /** Odtlačok podpisu tejto kópie auditu (Nastavenia) — na porovnanie s webom. */
 internal fun ownCertSha(ctx: Context): String? =

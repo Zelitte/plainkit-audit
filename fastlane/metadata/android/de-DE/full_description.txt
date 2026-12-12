@@ -1,28 +1,37 @@
-Die wenigsten merken, dass eine Taschenlampen-App Zugriff aufs Mikrofon hat oder dass ein Spiel, das sie vor einem Jahr installiert haben, immer noch ihre Kontakte sieht.
+Ist dein Telefon in Ordnung? Audit prüft es direkt auf dem Telefon. Ohne Internet, ohne Konto, ohne Werbung.
 
-Audit listet jede App auf deinem Telefon auf und sagt dir in einem normalen Satz, worauf sie zugreifen kann und was sie in sich trägt.
+Die wenigsten merken, dass eine Taschenlampen-App aufs Mikrofon zugreift oder dass ein Spiel vom letzten Jahr immer noch die Kontakte sieht. Noch weniger wissen, ob ihnen jemand eine App untergeschoben hat, die SMS liest oder mitverfolgt, was sie tippen.
 
-Außerdem schaut Audit in die Installationsdatei jeder App und sucht nach bekannten Tracking-Bibliotheken — Werbung, Marketing, Analyse, Betrugserkennung, Absturzberichte — und verbindet das mit den Berechtigungen, um dir etwas Nützliches zu sagen statt einer beängstigenden Zahl.
+Audit geht jede App auf deinem Telefon durch und sagt dir in einem normalen Satz, worauf sie zugreifen kann, welche Tracking-Bibliotheken sie enthält und was du dagegen tun kannst.
 
-Alles läuft auf deinem Telefon. Nichts wird hochgeladen. Keine Werbung, kein Konto, kein Tracking.
+🛡️ Kann mich jemand überwachen? Wurde ich gehackt?
+Audit kann nicht bestätigen, dass du gehackt wurdest. Es zeigt dir aber die Anzeichen, die Angreifer und Spionage-Apps ausnutzen:
+* Apps mit Bedienungshilfe, Zugriff auf Benachrichtigungen oder dem Recht, weitere Apps zu installieren, vor allem ohne Symbol auf dem Startbildschirm und nicht aus Google Play
+* die Kombination, die Banking-Malware braucht (Bedienungshilfe + Einblenden über Apps oder SMS)
+* Apps mit demselben Namen wie eine System-App, die nicht aus einem Store stammen
+* Apps, die mit einem öffentlichen, Test- oder missbrauchten Schlüssel signiert sind, und ein System mit so einem Schlüssel
+* eigene Zertifikate, mit denen sich verschlüsselter Verkehr mitlesen lässt
+* Bildschirmsperre, Sicherheitsupdate, USB-Debugging und bekannte Anzeichen für Root
 
-Was die App kann:
+🔍 Was deine Apps können
+* Berechtigungen verständlich, „genauer Standort“ statt ACCESS_FINE_LOCATION; erteilt, nicht erteilt und die, die eine App ohne Nachfrage bekommen hat
+* 149 bekannte Tracking-Bibliotheken (Werbung, Marketing, Analyse, Betrugserkennung, Absturzberichte); zu jeder, wem sie gehört, woher sie stammt und was sie tut
+* Apps nach Schwere sortiert, jeweils mit Erklärung und praktischen Schritten „Was du tun kannst“
+* Verlauf: zeigt nach einem App-Update, was hinzugekommen oder weggefallen ist
 
-* Zeigt Berechtigungen in verständlicher Sprache („genauer Standort“ statt ACCESS_FINE_LOCATION)
-* Unterscheidet erteilt / nicht erteilt / automatisch bei der Installation — die meisten Apps bekommen einen Haufen Berechtigungen, ohne dich je zu fragen
-* Sucht nach 144 bekannten Tracking-SDKs, nach Zweck geordnet; bei jedem gefundenen sagt sie, wem es gehört, aus welchem Land es stammt und wozu es dient
-* Erklärt jeden Befund in einem Satz und sortiert die Apps nach Schwere; tippe auf die Markierung (WARNUNG, HINWEIS …), um zu sehen, warum eine App sie bekommen hat
-* Merkt sich die Ergebnisse und zeigt nach einem App-Update, was sich geändert hat
-* Du kannst den Befund zu einer einzelnen App teilen (ohne Daten über dein Telefon oder andere Apps)
-* Telefon-Check: Sicherheitspatch, Displaysperre, USB-Debugging, bekannte Root-Anzeichen — und ein Abschnitt „Kann mich jemand überwachen?“ mit Apps, deren Befugnisse sich zum Überwachen missbrauchen lassen (Bedienungshilfe, Benachrichtigungszugriff, Geräteadministrator, Tastatur, Installieren von Apps)
-* Sieben Sprachen: Slowakisch, Englisch, Deutsch, Französisch, Spanisch, Italienisch und vereinfachtes Chinesisch (die chinesische Übersetzung wurde nicht von Muttersprachlern geprüft)
+📄 Bericht und Export
+* übersichtlicher PDF-Bericht für dich oder für jemanden, der dir mit dem Telefon hilft
+* CSV-Export für eine genaue Auswertung
+* Befund zu einer einzelnen App teilen, ohne Daten über dein Telefon
 
-Was die App nicht tut:
+🔒 Privatsphäre
+Alles läuft auf deinem Telefon. Die App hat keine Internetberechtigung, sie kann also nichts senden. Keine Werbung, kein Konto, kein Tracking. Den Signatur-Fingerabdruck deiner Kopie kannst du auf plainkit.app/audit vergleichen.
 
-* Sie zeigt, was im Code einer App vorhanden ist, nicht, was gerade passiert. Eine eingebaute Analysebibliothek bedeutet nicht, dass in diesem Moment Daten gesendet werden.
-* Die Signaturliste ist nicht vollständig, daher meldet sie eher zu wenig als zu viel.
-* Es ist eine Information, die dir bei der Entscheidung hilft — keine Anschuldigung.
+Was die App nicht tut
+* Sie ist kein Virenscanner. Sie zeigt, was im Code und in den Telefoneinstellungen steckt, nicht was gerade passiert.
+* Die Liste der Tracking-Bibliotheken ist nicht vollständig, sie meldet also eher zu wenig als zu viel.
+* Ein Befund ist eine Information für deine Entscheidung, keine Anschuldigung.
 
-So funktioniert es: Eine Installationsdatei ist ein ZIP-Archiv, und die Klassennamen darin sind lesbarer Text. Audit geht sie einmal durch und sucht nach bekannten Paketpräfixen. Kein Decompiler, kein Netzwerkzugriff.
+Sieben Sprachen: Slowakisch, Englisch, Deutsch, Französisch, Spanisch, Italienisch und vereinfachtes Chinesisch (das Chinesische hat kein Muttersprachler geprüft).
 
-Die App braucht die Berechtigung QUERY_ALL_PACKAGES, um die Liste der installierten Apps zu sehen — genau darum geht es bei ihr. Diese Liste verlässt das Gerät nie.
+Die App braucht die Berechtigung QUERY_ALL_PACKAGES, um die Liste der installierten Apps zu sehen. Diese Liste verlässt dein Telefon nie.

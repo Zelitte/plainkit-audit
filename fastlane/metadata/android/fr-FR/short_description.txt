@@ -1,1 +1,1 @@
-Vois à quoi tes apps ont accès et quels traceurs elles contiennent
+Vois ce que font tes apps et cherche des signes d'espionnage ou de piratage

@@ -13,6 +13,8 @@ Offline Android app that shows which known trackers and ad libraries your instal
 - Scans the apps installed on your phone for known tracker and ad library signatures
 - Explains each permission in plain language instead of raw system constants
 - Shows what changed after an app update: new trackers, new permissions
+- Phone check: looks for signs of spying or tampering, such as abused accessibility access, apps posing as system apps, apps signed with public or test keys, and added CA certificates. It can't prove a phone is hacked or clean.
+- PDF report and CSV export, saved to a file you choose
 - Works fully offline. Nothing leaves your device.
 
 ## Why trust it

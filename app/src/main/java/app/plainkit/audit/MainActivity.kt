@@ -1093,6 +1093,28 @@ fun AppListScreen(
         android.widget.Toast.makeText(context, if (ok) s.exportDone else s.exportFailed, android.widget.Toast.LENGTH_SHORT).show()
     }
 
+    // v2.7: report do PDF — kreslí sa mimo hlavného vlákna (Kontrola telefónu číta podpisy appiek)
+    val pdfLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/pdf")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val data = ReportData(apps, scanned.toMap(), noCode.toSet(), jsCode.toSet(), unwired.toMap())
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { writePdfReport(context, it, data, s) }
+                        ?: error("no stream")
+                }.isSuccess
+            }
+            android.widget.Toast.makeText(context, if (ok) s.exportDone else s.exportFailed, android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+    val exportPdf = {
+        val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        runCatching { pdfLauncher.launch("plainkit-audit-$day.pdf") }
+        Unit
+    }
+
     if (showSettings) {
         SettingsScreen(
             s = s,
@@ -1124,6 +1146,7 @@ fun AppListScreen(
                 val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
                 runCatching { exportLauncher.launch("plainkit-audit-$day.csv") }
             },
+            onExportPdf = exportPdf,
             focusDns = settingsDns,
             onBack = {
                 showSettings = false
@@ -1161,6 +1184,7 @@ fun AppListScreen(
             apps = apps,
             onBack = { showCheck = false },
             onByPerm = { showByPerm = true },
+            onExportPdf = exportPdf,
             onOpenApp = { app ->
                 // systémová appka by v rozsahu „Aplikácie" nebola vidno
                 if (!app.inScope(listScope)) listScope = ListScope.ALL

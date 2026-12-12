@@ -1,0 +1,5 @@
+📄 Report do PDF a kontrola falošných appiek
+* Report do PDF: prehľadné zhrnutie Kontroly telefónu a appiek na preverenie, s QR kódom. Uložíš ho, kam chceš; nič sa neodosiela
+* Upozorní na appky, ktoré sa volajú rovnako ako systémová appka, no neprišli z obchodu
+* Kontrola podpisov rozpozná aj vývojársky testovací kľúč
+* Žiadne nové povolenia, stále bez internetu

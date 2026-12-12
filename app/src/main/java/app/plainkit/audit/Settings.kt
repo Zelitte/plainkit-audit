@@ -56,6 +56,7 @@ fun SettingsScreen(
     onClearScans: () -> Unit,
     onShowIntro: () -> Unit,
     onExport: () -> Unit,
+    onExportPdf: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     focusDns: Boolean = false
@@ -136,6 +137,17 @@ fun SettingsScreen(
         ) { Text(s.clearScans) }
         Text(
             s.clearScansNote,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+
+        // v2.7: report do PDF (pre bežného človeka), CSV ostáva pre strojové spracovanie
+        FxOutlinedButton(
+            onClick = onExportPdf,
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+        ) { Text(s.pdfButton) }
+        Text(
+            s.pdfNote,
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 4.dp)
         )

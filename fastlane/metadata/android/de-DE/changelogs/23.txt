@@ -1,0 +1,5 @@
+📄 PDF-Bericht und Prüfung auf gefälschte Apps
+* PDF-Bericht: übersichtliche Zusammenfassung des Telefon-Checks und der Apps zum Überprüfen, mit QR-Code. Speichern, wo du willst; es wird nichts gesendet
+* Weist auf Apps hin, die wie eine System-App heißen, aber nicht aus einem Store stammen
+* Die Signaturprüfung erkennt jetzt auch Entwickler-Testschlüssel
+* Keine neuen Berechtigungen, weiterhin ohne Internet

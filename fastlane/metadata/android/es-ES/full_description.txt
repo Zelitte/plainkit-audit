@@ -1,28 +1,37 @@
-Casi nadie descubre que una app de linterna tiene acceso al micrófono, o que un juego instalado hace un año sigue viendo sus contactos.
+¿Tu teléfono está bien? Audit lo revisa directamente en el teléfono. Sin internet, sin cuenta, sin anuncios.
 
-Audit muestra cada app instalada en tu teléfono y te dice, con una frase normal, a qué puede acceder y qué lleva dentro.
+Casi nadie se da cuenta de que una app de linterna tiene acceso al micrófono, o de que un juego del año pasado sigue viendo sus contactos. Y aún menos saben si alguien les ha colado una app que lee sus SMS o vigila lo que escriben.
 
-Además mira dentro del archivo de instalación de cada app en busca de bibliotecas de seguimiento conocidas —publicidad, marketing, analítica, detección de fraude, informes de fallos— y lo combina con los permisos para decirte algo útil, en lugar de un número que asusta.
+Audit repasa cada app de tu teléfono y te dice, con una frase normal, a qué puede acceder, qué bibliotecas de seguimiento lleva dentro y qué puedes hacer al respecto.
 
-Todo se ejecuta en tu teléfono. No se sube nada. Sin anuncios, sin cuenta, sin rastreo.
+🛡️ ¿Alguien podría espiarme? ¿Me han hackeado?
+Audit no puede confirmar que te hayan hackeado. Pero sí te muestra las señales que aprovechan los atacantes y las apps espía:
+* apps con servicio de accesibilidad, acceso a las notificaciones o permiso para instalar otras apps, sobre todo sin icono en la pantalla de inicio y fuera de Google Play
+* la combinación que necesita el malware bancario (accesibilidad + mostrar sobre otras apps o SMS)
+* apps con el mismo nombre que una app del sistema que no vienen de una tienda
+* apps firmadas con una clave pública, de prueba o mal utilizada, y un sistema firmado con una clave así
+* certificados propios que permiten leer el tráfico cifrado
+* bloqueo de pantalla, parche de seguridad, depuración USB y señales conocidas de root
 
-Qué hace:
+🔍 Qué pueden hacer tus apps
+* permisos en lenguaje claro, «ubicación precisa» en lugar de ACCESS_FINE_LOCATION; concedidos, no concedidos y los que una app obtuvo sin preguntar
+* 149 bibliotecas de seguimiento conocidas (publicidad, marketing, analítica, detección de fraude, informes de fallos); de cada una, quién es su dueño, de dónde es y para qué sirve
+* apps ordenadas por gravedad, cada una con una explicación y pasos prácticos «Qué puedes hacer»
+* historial: tras una actualización, muestra qué se añadió o se quitó
 
-* Muestra los permisos en lenguaje claro («ubicación precisa», no ACCESS_FINE_LOCATION)
-* Distingue concedidos / no concedidos / automáticos al instalar: la mayoría de las apps reciben un montón de permisos sin preguntarte nunca
-* Busca 144 SDK de seguimiento conocidos, agrupados por propósito; de cada uno indica de quién es, de qué país y para qué sirve
-* Explica cada hallazgo en una frase y ordena las apps por gravedad; toca la etiqueta (ATENCIÓN, AVISO…) para ver por qué una app la recibió
-* Recuerda los resultados e informa de lo que cambió tras una actualización de la app
-* Puedes compartir el hallazgo de una sola app (sin datos de tu teléfono ni de otras apps)
-* Revisión del teléfono: parche de seguridad, bloqueo de pantalla, depuración USB, señales conocidas de root, y una sección «¿Alguien podría espiarme?» con las apps que tienen permisos que se pueden usar para espiar (servicio de accesibilidad, acceso a notificaciones, administrador del dispositivo, teclado, instalar apps)
-* Siete idiomas: eslovaco, inglés, alemán, francés, español, italiano y chino simplificado (la traducción al chino no la ha revisado un hablante nativo)
+📄 Informe y exportación
+* un informe PDF fácil de leer, para ti o para quien te ayude con el teléfono
+* exportación a CSV para un análisis detallado
+* comparte el resultado de una sola app sin datos sobre tu teléfono
 
-Qué no hace:
+🔒 Privacidad
+Todo se ejecuta en tu teléfono. La app no tiene permiso de internet, así que no puede enviar nada. Sin anuncios, sin cuenta, sin rastreo. Puedes comparar la huella de firma de tu copia en plainkit.app/audit.
 
-* Informa de lo que está presente en el código de una app, no de lo que está pasando ahora. Una biblioteca de analítica incluida no significa que se estén enviando datos en este momento.
-* La lista de firmas no es completa, así que tiende a quedarse corta antes que a exagerar.
-* Es información para ayudarte a decidir, no una acusación.
+Lo que no hace
+* No es un antivirus. Muestra lo que hay en el código y en los ajustes del teléfono, no lo que está pasando en este momento.
+* La lista de bibliotecas de seguimiento no está completa, así que se queda corta antes que exagerar.
+* Un resultado es información para ayudarte a decidir, no una acusación.
 
-Cómo funciona: un archivo de instalación es un archivo ZIP y los nombres de clase que contiene son texto legible. Audit los recorre una vez y busca prefijos de paquetes conocidos. Sin descompilador, sin acceso a la red.
+Siete idiomas: eslovaco, inglés, alemán, francés, español, italiano y chino simplificado (el chino no lo ha revisado un hablante nativo).
 
-La app necesita el permiso QUERY_ALL_PACKAGES para ver la lista de apps instaladas: ese es todo su propósito. Esa lista nunca sale del dispositivo.
+La app necesita el permiso QUERY_ALL_PACKAGES para ver la lista de apps instaladas. Esa lista nunca sale de tu teléfono.

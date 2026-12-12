@@ -1,0 +1,5 @@
+📄 Rapport PDF et détection des fausses apps
+* Rapport PDF : un résumé lisible de la vérification du téléphone et des apps à vérifier, avec un code QR. Enregistre-le où tu veux ; rien n'est envoyé
+* Signale les apps portant le nom d'une app système qui ne viennent pas d'une boutique
+* La vérification des signatures reconnaît aussi les clés de test de développeur
+* Aucune nouvelle autorisation, toujours sans internet

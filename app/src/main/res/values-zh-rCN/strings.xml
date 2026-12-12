@@ -498,8 +498,8 @@
     <string name="check_sys_key_ok">系统未使用任何已知的测试密钥或泄露密钥签名。</string>
     <string name="check_sys_key_test">手机系统使用 Android 的公开测试密钥签名。任何人都有这个密钥，因此用它签名的其他应用可以在这部手机上获得系统权限。</string>
     <string name="check_sys_key_leaked">据 Google（2022 年）称，手机系统使用的厂商密钥曾被用来签名恶意软件，因此掌握它的不只是厂商。用这个密钥签名的其他应用可以在这部手机上获得系统权限。请只从 Google Play 或厂商的应用商店安装应用，不要安装下载的 APK 文件。</string>
-    <string name="check_key_apps">使用公开或被滥用的密钥签名的应用：%1$s。因此，签名无法证明应用或其更新是谁制作的。</string>
-    <string name="check_key_apps_none">没有已安装的应用使用已知的公开或泄露密钥签名。</string>
+    <string name="check_key_apps">使用公开密钥、开发者测试密钥或被滥用的密钥签名的应用：%1$s。因此，签名无法证明应用或其更新是谁制作的。</string>
+    <string name="check_key_apps_none">没有已安装的应用使用已知的公开密钥、开发者测试密钥或泄露密钥签名。</string>
     <string name="spy_combo">无障碍服务 + 显示在其他应用上层或短信：银行恶意软件会滥用的组合（一些密码管理器也需要）</string>
     <string name="todo_dns">你可以通过能屏蔽广告的私人 DNS，为整部手机减少应用中的广告（包括视频广告）。并非全部（例如 YouTube），而且有些应用之后可能无法正常使用。</string>
     <string name="todo_dns_on">你已开启私人 DNS。它是否屏蔽广告，取决于你选择的服务。</string>
@@ -507,6 +507,22 @@
     <string name="dns_search">最快的方法：打开手机设置，在搜索框中输入 DNS。不同厂商的菜单路径不同。</string>
     <string name="cert_title">此副本的签名</string>
     <string name="cert_note">请将 SHA-256 指纹与 plainkit.app/audit 上的对比。如果不一致，你拿到的就不是原版。Google Play 版本的指纹与 GitHub 版本不同，因为它由 Google 签名。</string>
+    <string name="check_twins">与系统应用同名、但并非来自应用商店或手机厂商的应用：%1$s。恶意软件常以这种方式冒充手机自带的组件。如果不是你自己有意安装的，请查明它们是什么。</string>
+    <string name="check_twins_none">没有来自应用商店之外的应用与系统应用同名。</string>
+    <string name="pdf_button">保存报告（PDF）</string>
+    <string name="pdf_note">易读的报告：手机检查结果以及值得检查的应用。保存到你选择的文件中。不会发送任何内容。</string>
+    <string name="pdf_title">手机隐私与安全报告</string>
+    <string name="pdf_privacy">包含你的应用列表和手机信息。请考虑把它发给谁。</string>
+    <string name="pdf_spy_only_system">除手机自带的系统应用外，没有应用拥有这些权限。</string>
+    <string name="pdf_sec_apps">值得检查的应用</string>
+    <string name="pdf_apps_none">没有已扫描的应用处于“%1$s”或“%2$s”状态。</string>
+    <string name="pdf_sec_summary">摘要</string>
+    <string name="pdf_sum_apps">手机上的应用：%1$d 个（其中系统应用 %2$d 个）</string>
+    <string name="pdf_sum_scanned">已扫描：%1$d 个 · 含跟踪器：%2$d 个</string>
+    <string name="pdf_footer">由 plainkit. audit %1$s 生成 · plainkit.app/audit</string>
+    <string name="pdf_qr">应用及验证方法：</string>
+    <string name="pdf_fingerprint">生成本报告的 audit 副本的签名指纹（SHA-256）：%1$s。仅供参考——它不能证明报告未被修改。</string>
+    <string name="pdf_preinstalled">手机自带的预装应用。它们通常只能停用；详情请在应用中查看。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

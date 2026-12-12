@@ -1,28 +1,37 @@
-Quasi nessuno scopre che un'app torcia ha accesso al microfono, o che un gioco installato un anno fa vede ancora i suoi contatti.
+Il tuo telefono sta bene? Audit lo controlla direttamente sul telefono. Senza internet, senza account, senza pubblicità.
 
-Audit elenca ogni app installata sul tuo telefono e ti dice, con una frase normale, a cosa può accedere e cosa si porta dentro.
+Quasi nessuno si accorge che un'app torcia ha accesso al microfono, o che un gioco dell'anno scorso vede ancora i contatti. Ancora meno persone sanno se qualcuno ha infilato loro un'app che legge gli SMS o spia ciò che scrivono.
 
-Inoltre guarda dentro il file di installazione di ogni app alla ricerca di librerie di tracciamento note — pubblicità, marketing, analisi, rilevamento frodi, segnalazione dei crash — e le incrocia con i permessi per dirti qualcosa di utile, invece di un numero che spaventa.
+Audit esamina ogni app del telefono e ti dice, con una frase normale, a cosa può accedere, quali librerie di tracciamento contiene e cosa puoi fare.
 
-Tutto avviene sul tuo telefono. Non viene caricato nulla. Niente pubblicità, niente account, niente tracciamento.
+🛡️ Qualcuno potrebbe spiarmi? Sono stato hackerato?
+Audit non può confermare che tu sia stato hackerato. Ti mostra però i segnali che sfruttano gli aggressori e le app spia:
+* app con servizio di accessibilità, accesso alle notifiche o permesso di installare altre app, soprattutto senza icona nella schermata Home e non da Google Play
+* la combinazione di cui ha bisogno il malware bancario (accessibilità + sovrapposizione ad altre app o SMS)
+* app con lo stesso nome di un'app di sistema che non provengono da uno store
+* app firmate con una chiave pubblica, di test o usata in modo illecito, e un sistema firmato con una chiave simile
+* certificati personalizzati che permettono di leggere il traffico cifrato
+* blocco schermo, aggiornamento di sicurezza, debug USB e segnali noti di root
 
-Cosa fa:
+🔍 Cosa possono fare le tue app
+* permessi in parole semplici, «posizione precisa» invece di ACCESS_FINE_LOCATION; concessi, non concessi e quelli che un'app ha ottenuto senza chiedere
+* 149 librerie di tracciamento note (pubblicità, marketing, analisi, rilevamento frodi, segnalazione dei crash); per ognuna, a chi appartiene, da dove viene e a cosa serve
+* app ordinate per gravità, ognuna con una spiegazione e passi pratici «Cosa puoi fare»
+* cronologia: dopo un aggiornamento mostra cosa è stato aggiunto o rimosso
 
-* Mostra i permessi in linguaggio semplice («posizione precisa», non ACCESS_FINE_LOCATION)
-* Distingue concessi / non concessi / automatici all'installazione — la maggior parte delle app riceve un sacco di permessi senza mai chiedertelo
-* Cerca 144 SDK di tracciamento noti, raggruppati per scopo; per ognuno dice di chi è, da quale paese viene e a cosa serve
-* Spiega ogni risultato in una frase e ordina le app per gravità; tocca l'etichetta (ATTENZIONE, NOTA…) per vedere perché un'app l'ha ricevuta
-* Ricorda i risultati e segnala cosa è cambiato dopo un aggiornamento dell'app
-* Puoi condividere il risultato di una singola app (senza dati sul tuo telefono o su altre app)
-* Controllo del telefono: patch di sicurezza, blocco schermo, debug USB, segni noti di root — e una sezione «Qualcuno potrebbe spiarmi?» con le app che hanno accessi sfruttabili per spiare (servizio di accessibilità, accesso alle notifiche, amministratore del dispositivo, tastiera, installazione di app)
-* Sette lingue: slovacco, inglese, tedesco, francese, spagnolo, italiano e cinese semplificato (la traduzione cinese non è stata rivista da un madrelingua)
+📄 Rapporto ed esportazione
+* un rapporto PDF chiaro, per te o per chi ti aiuta con il telefono
+* esportazione CSV per un'analisi dettagliata
+* condivisione del risultato di una sola app, senza dati sul telefono
 
-Cosa non fa:
+🔒 Privacy
+Tutto avviene sul tuo telefono. L'app non ha il permesso di accedere a internet, quindi non può inviare nulla. Niente pubblicità, niente account, niente tracciamento. Puoi confrontare l'impronta della firma della tua copia su plainkit.app/audit.
 
-* Indica ciò che è presente nel codice di un'app, non ciò che sta succedendo adesso. Una libreria di analisi inclusa non significa che in questo momento vengano inviati dati.
-* L'elenco delle firme non è completo, quindi tende a sottostimare piuttosto che a esagerare.
-* È un'informazione per aiutarti a decidere, non un'accusa.
+Cosa non fa
+* Non è un antivirus. Mostra cosa c'è nel codice e nelle impostazioni del telefono, non cosa sta succedendo in questo momento.
+* L'elenco delle librerie di tracciamento non è completo, quindi sottostima piuttosto che esagerare.
+* Un risultato è un'informazione per aiutarti a decidere, non un'accusa.
 
-Come funziona: un file di installazione è un archivio ZIP e i nomi delle classi al suo interno sono testo leggibile. Audit li scorre una volta e cerca prefissi di pacchetti noti. Nessun decompilatore, nessun accesso alla rete.
+Sette lingue: slovacco, inglese, tedesco, francese, spagnolo, italiano e cinese semplificato (il cinese non è stato rivisto da un madrelingua).
 
-L'app ha bisogno del permesso QUERY_ALL_PACKAGES per vedere l'elenco delle app installate: è proprio il suo scopo. Quell'elenco non lascia mai il dispositivo.
+L'app ha bisogno del permesso QUERY_ALL_PACKAGES per vedere l'elenco delle app installate. Quell'elenco non lascia mai il telefono.

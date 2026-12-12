@@ -729,6 +729,24 @@ class S(context: Context, val lang: Lang) {
     val certTitle = str(R.string.cert_title)
     val certNote = str(R.string.cert_note)
 
+    // ── v2.7 ──
+    fun checkTwins(names: String) = f(R.string.check_twins, names)
+    val checkTwinsNone = str(R.string.check_twins_none)
+    val pdfButton = str(R.string.pdf_button)
+    val pdfNote = str(R.string.pdf_note)
+    val pdfTitle = str(R.string.pdf_title)
+    val pdfPrivacy = str(R.string.pdf_privacy)
+    val pdfSpyOnlySystem = str(R.string.pdf_spy_only_system)
+    val pdfSecApps = str(R.string.pdf_sec_apps)
+    fun pdfAppsNone(a: String, b: String) = f(R.string.pdf_apps_none, a, b)
+    val pdfSecSummary = str(R.string.pdf_sec_summary)
+    fun pdfSumApps(total: Int, system: Int) = f(R.string.pdf_sum_apps, total, system)
+    fun pdfSumScanned(scanned: Int, withTrackers: Int) = f(R.string.pdf_sum_scanned, scanned, withTrackers)
+    fun pdfFooter(version: String) = f(R.string.pdf_footer, version)
+    val pdfQr = str(R.string.pdf_qr)
+    val pdfPreinstalled = str(R.string.pdf_preinstalled)
+    fun pdfFingerprint(sha: String) = f(R.string.pdf_fingerprint, sha)
+
     // ── log zmien ──
     fun addedTrackers(list: String) = f(R.string.change_trackers_added, list)
     fun removedTrackers(list: String) = f(R.string.change_trackers_removed, list)

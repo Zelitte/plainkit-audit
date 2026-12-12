@@ -1,0 +1,5 @@
+📄 Informe en PDF y detección de apps falsas
+* Informe en PDF: un resumen fácil de leer de la revisión del teléfono y de las apps para revisar, con código QR. Guárdalo donde quieras; no se envía nada
+* Avisa de apps con el mismo nombre que una app del sistema que no vienen de una tienda
+* La revisión de firmas reconoce también las claves de prueba de desarrollador
+* Sin permisos nuevos, sigue sin internet
