@@ -15,7 +15,7 @@ Audit ne peut pas confirmer que tu as été piraté. Il te montre en revanche le
 
 🔍 Ce que tes apps peuvent faire
 * les autorisations en clair, « position précise » au lieu de ACCESS_FINE_LOCATION ; accordées, refusées et celles qu'une app a reçues sans demander
-* 149 bibliothèques de suivi connues (publicité, marketing, analyse, détection de fraude, rapports de plantage) ; pour chacune, à qui elle appartient, d'où elle vient et à quoi elle sert
+* 151 bibliothèques de suivi connues (publicité, marketing, analyse, détection de fraude, rapports de plantage) ; pour chacune, à qui elle appartient, d'où elle vient et à quoi elle sert
 * les apps triées par gravité, chacune avec une explication et des étapes concrètes « Ce que tu peux faire »
 * historique : après une mise à jour, montre ce qui a été ajouté ou retiré
 

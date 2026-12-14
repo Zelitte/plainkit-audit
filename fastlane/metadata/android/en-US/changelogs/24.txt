@@ -1,0 +1,5 @@
+💡 Security tips and a wireless debugging check
+* 21 security tips: verified advice on things the app can't check by itself (restarting, SIM PIN, scam texts…)
+* The phone check now flags wireless debugging, which banking malware abuses, and apps allowed to change protected settings
+* Fixed and added tracker signatures (Backtrace, AdMost, new Appstack) and one more AOSP test key
+* No new permissions, still no internet

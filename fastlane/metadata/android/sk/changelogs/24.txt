@@ -1,0 +1,5 @@
+💡 Tipy na bezpečnosť a kontrola bezdrôtového ladenia
+* 21 tipov na bezpečnosť: overené rady, ktoré appka sama nevie skontrolovať (reštart, PIN na SIM, podvodné SMS…)
+* Kontrola telefónu upozorní na zapnuté bezdrôtové ladenie, ktoré zneužíva bankový malvér, a na appky s právom meniť zabezpečené nastavenia
+* Opravené a doplnené signatúry trackerov (Backtrace, AdMost, nový Appstack) a ďalší testovací kľúč AOSP
+* Žiadne nové povolenia, stále bez internetu

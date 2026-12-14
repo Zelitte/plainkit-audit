@@ -93,6 +93,8 @@ private fun rootSigns(apps: List<AppEntry>): List<String> {
  * Obchody, z ktorých appka nie je „neznámeho pôvodu": Google Play, obchody výrobcov
  * (Samsung, Xiaomi, vivo, Huawei, Honor, OPPO), Amazon, F-Droid a Aurora Store (sťahuje z Play).
  */
+private const val SECURE_PERM = "android.permission.WRITE_SECURE_SETTINGS"
+
 private val KNOWN_STORES = setOf(
     "com.android.vending",
     "com.sec.android.app.samsungapps",
@@ -156,7 +158,12 @@ fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit):
     val adb = runCatching { Settings.Global.getInt(cr, Settings.Global.ADB_ENABLED, 0) == 1 }.getOrDefault(false)
     val dev = runCatching { Settings.Global.getInt(cr, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1 }.getOrDefault(false)
     val openDev = { ctx.openFirst(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) }
+    // v2.8: bezdrôtové ladenie — zapína ho cez službu dostupnosti aj bankový malvér (ESET TZRat,
+    // Group-IB RedHook, 2026). Skryté nastavenie, ale čítať sa dá (overené 14. 12. 2026 na Redmi
+    // Android 15 a vivo Android 16: 1 → 0). Keby ho niektorý telefón nevydal, ostane false.
+    val adbWifi = runCatching { Settings.Global.getInt(cr, "adb_wifi_enabled", 0) == 1 }.getOrDefault(false)
     out += when {
+        adbWifi -> CheckItem(Level.WARN, s.checkAdbWifiOn, openDev)
         adb -> CheckItem(Level.WARN, s.checkAdbOn, openDev)
         dev -> CheckItem(Level.INFO, s.checkDevOn, openDev)
         else -> CheckItem(Level.OK, s.checkDevOff)
@@ -170,6 +177,23 @@ fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit):
         s.checkInstallSome(names(installers, s)),
         action = { ctx.openFirst(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES) }
     )
+
+    val pmS = ctx.packageManager
+    val sysShasEarly = signerShas(pmS, "android").toSet()
+    // v2.8: WRITE_SECURE_SETTINGS — bežná appka ho cez dialóg nedostane, dá sa udeliť len cez
+    // počítač (ADB) alebo ho systém dá svojim appkám. Malvér si ho udeľuje cez bezdrôtové ladenie
+    // (Group-IB RedHook). Nehlásiť appky, ktoré prišli s telefónom: neznámy inštalátor alebo podpis
+    // systému (Redmi 14. 12.: com.miui.compass/mediaeditor/screenrecorder bez FLAG_SYSTEM).
+    // Riadok sa ukazuje len pri náleze — „nič" tu nie je dôležité tvrdenie.
+    val secureApps = apps.filter { a ->
+        !a.isSystem && !a.isWebApk && SECURE_PERM in a.granted &&
+            installerOfPkg(pmS, a.packageName) != null &&
+            signerShas(pmS, a.packageName).none { it in sysShasEarly }
+    }
+    if (secureApps.isNotEmpty()) {
+        val fromStore = secureApps.all { installerOfPkg(pmS, it.packageName) in KNOWN_STORES }
+        out += CheckItem(if (fromStore) Level.INFO else Level.WARN, s.checkSecureSettings(names(secureApps, s)))
+    }
 
     // 5. služba dostupnosti / notifikácie — od v2.3 v časti „Môže ma niekto sledovať?"
 

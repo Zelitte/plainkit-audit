@@ -15,7 +15,7 @@ Audit non può confermare che tu sia stato hackerato. Ti mostra però i segnali 
 
 🔍 Cosa possono fare le tue app
 * permessi in parole semplici, «posizione precisa» invece di ACCESS_FINE_LOCATION; concessi, non concessi e quelli che un'app ha ottenuto senza chiedere
-* 149 librerie di tracciamento note (pubblicità, marketing, analisi, rilevamento frodi, segnalazione dei crash); per ognuna, a chi appartiene, da dove viene e a cosa serve
+* 151 librerie di tracciamento note (pubblicità, marketing, analisi, rilevamento frodi, segnalazione dei crash); per ognuna, a chi appartiene, da dove viene e a cosa serve
 * app ordinate per gravità, ognuna con una spiegazione e passi pratici «Cosa puoi fare»
 * cronologia: dopo un aggiornamento mostra cosa è stato aggiunto o rimosso
 

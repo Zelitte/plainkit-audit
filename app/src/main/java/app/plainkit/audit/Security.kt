@@ -33,7 +33,9 @@ internal val AOSP_TEST_CERTS: Map<String, String> = mapOf(
     "e1dbadce60dc080d15b58a014b0dcf9400e24de23fa00b287a5a982bfebda2ee" to "networkstack",
     "abf21f9e2af1d881cc673fddcefa6ed9c269a437bd64b279cf45844cfd589126" to "sdk_sandbox",
     "a6ccc500ff0e7421200eb66a7fe174ef1b00e52ca91727070cbedf061ff76c35" to "bluetooth",
-    "fae9122a8721d6e2a196d2224dffcf773c9127e2bb956cbddb40b009192ffdfd" to "nfc"
+    "fae9122a8721d6e2a196d2224dffcf773c9127e2bb956cbddb40b009192ffdfd" to "nfc",
+    // v2.8: CTS test oprávnení operátora cez SIM; .pk8 je verejný vedľa neho (overené 14. 12. 2026 2× nezávisle)
+    "ce7b2b47ae2b7552c8f92cc29124279883041fb623a5f194a82c9bf15d492aa0" to "cts_uicc_2021"
 )
 
 /**

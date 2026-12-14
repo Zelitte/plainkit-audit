@@ -747,6 +747,15 @@ class S(context: Context, val lang: Lang) {
     val pdfPreinstalled = str(R.string.pdf_preinstalled)
     fun pdfFingerprint(sha: String) = f(R.string.pdf_fingerprint, sha)
 
+    // ── v2.8 ──
+    val checkAdbWifiOn = str(R.string.check_adb_wifi_on)
+    fun checkSecureSettings(names: String) = f(R.string.check_secure_settings, names)
+    val tipButton = str(R.string.tip_button)
+    fun tipCounter(i: Int, n: Int) = f(R.string.tip_counter, i, n)
+    val tipPrev = str(R.string.tip_prev)
+    val tipNext = str(R.string.tip_next)
+    val tipClose = str(R.string.tip_close)
+
     // ── log zmien ──
     fun addedTrackers(list: String) = f(R.string.change_trackers_added, list)
     fun removedTrackers(list: String) = f(R.string.change_trackers_removed, list)

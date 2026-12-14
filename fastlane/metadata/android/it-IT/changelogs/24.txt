@@ -1,0 +1,5 @@
+💡 Consigli di sicurezza e controllo del debug wireless
+* 21 consigli verificati su ciò che l'app non può controllare da sola (riavvio, PIN della SIM, SMS truffa…)
+* Il controllo del telefono segnala il debug wireless attivo, sfruttato dal malware bancario, e le app che possono modificare impostazioni protette
+* Firme dei tracker corrette (Backtrace, AdMost, nuovo Appstack), un'altra chiave di test AOSP
+* Nessun nuovo permesso, sempre senza internet

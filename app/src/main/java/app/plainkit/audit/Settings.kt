@@ -301,6 +301,11 @@ fun SettingsScreen(
                     packed = debugSurveyReport(AppCache.apps ?: emptyList(), HashMap(AppCache.scanned))
                 }.start()
             }) { Text("debug: prieskum v2.0", fontSize = 12.sp) }
+            // v2.8 pokus (14. 12.): dá sa prečítať bezdrôtové ladenie? + kto má WRITE_SECURE_SETTINGS
+            FxTextButton(onClick = {
+                packed = "…"
+                Thread { packed = debugWirelessReport(context) }.start()
+            }) { Text("debug: bezdrôtové ladenie", fontSize = 12.sp) }
             FxTextButton(onClick = { HolidayPreview.request = Holiday.TREE }) { Text("debug: stromček", fontSize = 12.sp) }
             FxTextButton(onClick = { HolidayPreview.request = Holiday.FIREWORKS }) { Text("debug: ohňostroj", fontSize = 12.sp) }
             if (packed.isNotEmpty()) {
@@ -481,5 +486,37 @@ internal fun debugSurveyReport(apps: List<AppEntry>, scanned: Map<String, List<T
     scanned.values.forEach { l -> l.map { it.name }.toSet().forEach { freq[it] = (freq[it] ?: 0) + 1 } }
     sb.append("trackery (oskenované appky: ${scanned.size}, rôznych trackerov: ${freq.size}):\n")
     freq.entries.sortedByDescending { it.value }.forEach { sb.append("  ${it.value}× ${it.key}\n") }
+    return sb.toString()
+}
+
+
+/** v2.8 pokus: čo appka smie prečítať o ladení a kto má udelené WRITE_SECURE_SETTINGS. Len debug. */
+private fun debugWirelessReport(ctx: android.content.Context): String {
+    val cr = ctx.contentResolver
+    fun g(key: String): String = runCatching {
+        android.provider.Settings.Global.getString(cr, key) ?: "null"
+    }.fold({ it }, { "CHYBA ${it.javaClass.simpleName}: ${it.message}" })
+    val sb = StringBuilder()
+    sb.append("Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})\n")
+    sb.append("adb_wifi_enabled = ${g("adb_wifi_enabled")}\n")
+    sb.append("adb_enabled = ${g("adb_enabled")}\n")
+    sb.append("development_settings_enabled = ${g("development_settings_enabled")}\n")
+    val pm = ctx.packageManager
+    val wss = runCatching {
+        pm.getInstalledPackages(android.content.pm.PackageManager.GET_PERMISSIONS).filter { pi ->
+            val perms = pi.requestedPermissions ?: return@filter false
+            val flags = pi.requestedPermissionsFlags ?: return@filter false
+            perms.indices.any { i ->
+                perms[i] == "android.permission.WRITE_SECURE_SETTINGS" &&
+                    (flags[i] and android.content.pm.PackageInfo.REQUESTED_PERMISSION_GRANTED) != 0
+            }
+        }.map { pi ->
+            val sys = (pi.applicationInfo?.flags ?: 0) and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0
+            (if (sys) "[sys] " else "[APP] ") + pi.packageName
+        }.sorted()
+    }.getOrElse { listOf("CHYBA ${it.message}") }
+    sb.append("WRITE_SECURE_SETTINGS udelené: ${wss.size}\n")
+    wss.filter { it.startsWith("[APP]") }.forEach { sb.append("  $it\n") }
+    sb.append("  (+ systémových: ${wss.count { it.startsWith("[sys]") }})")
     return sb.toString()
 }

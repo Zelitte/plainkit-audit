@@ -1,0 +1,5 @@
+💡 Sicherheitstipps und Prüfung auf drahtloses Debugging
+* 21 Sicherheitstipps: geprüfte Ratschläge zu Dingen, die die App nicht selbst prüfen kann (Neustart, SIM-PIN, Betrugs-SMS…)
+* Telefon-Check meldet eingeschaltetes drahtloses Debugging, das Banking-Malware missbraucht, und Apps, die geschützte Einstellungen ändern dürfen
+* Tracker-Signaturen korrigiert und ergänzt (Backtrace, AdMost, neu Appstack), ein weiterer AOSP-Testschlüssel
+* Keine neuen Berechtigungen, weiter ohne Internet

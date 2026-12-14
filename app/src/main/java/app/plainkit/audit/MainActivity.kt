@@ -1424,6 +1424,10 @@ fun AppListScreen(
                 modifier = Modifier.weight(1f)
             ) { Text(s.navByPerm, fontSize = 13.sp, textAlign = TextAlign.Center) }
         }
+        // v2.8: tip na bezpečnosť (tip týždňa, okno s ďalší / predchádzajúci)
+        var showTips by remember { mutableStateOf(false) }
+        TipRow(s, modifier = Modifier.padding(top = 8.dp)) { showTips = true }
+        if (showTips) TipDialog(s) { showTips = false }
         // v1.7 zoradenie, v1.9 menu „Zoradiť a filtrovať": dve skupiny, dajú sa kombinovať.
         // Zoradenie sa pamätá (Prefs), filter nie.
         Box(modifier = Modifier.align(Alignment.End)) {

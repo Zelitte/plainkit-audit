@@ -15,7 +15,7 @@ Audit nevie potvrdiť, že si hacknutý. Ukáže ti však znaky, ktoré útočn�
 
 🔍 Čo appky vedia
 * povolenia zrozumiteľne, „presná poloha“ namiesto ACCESS_FINE_LOCATION; udelené, neudelené aj tie, ktoré appka dostala bez pýtania
-* 149 známych sledovacích knižníc (reklama, marketing, analytika, detekcia podvodov, hlásenie pádov); pri každej kto ju vlastní, odkiaľ je a na čo slúži
+* 151 známych sledovacích knižníc (reklama, marketing, analytika, detekcia podvodov, hlásenie pádov); pri každej kto ju vlastní, odkiaľ je a na čo slúži
 * appky zoradené podľa závažnosti, ku každej vysvetlenie a praktické kroky „Čo s tým“
 * história: po aktualizácii appky ukáže, čo pribudlo alebo ubudlo
 

@@ -15,7 +15,7 @@ Audit kann nicht bestätigen, dass du gehackt wurdest. Es zeigt dir aber die Anz
 
 🔍 Was deine Apps können
 * Berechtigungen verständlich, „genauer Standort“ statt ACCESS_FINE_LOCATION; erteilt, nicht erteilt und die, die eine App ohne Nachfrage bekommen hat
-* 149 bekannte Tracking-Bibliotheken (Werbung, Marketing, Analyse, Betrugserkennung, Absturzberichte); zu jeder, wem sie gehört, woher sie stammt und was sie tut
+* 151 bekannte Tracking-Bibliotheken (Werbung, Marketing, Analyse, Betrugserkennung, Absturzberichte); zu jeder, wem sie gehört, woher sie stammt und was sie tut
 * Apps nach Schwere sortiert, jeweils mit Erklärung und praktischen Schritten „Was du tun kannst“
 * Verlauf: zeigt nach einem App-Update, was hinzugekommen oder weggefallen ist
 

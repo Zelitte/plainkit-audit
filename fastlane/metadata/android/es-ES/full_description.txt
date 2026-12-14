@@ -15,7 +15,7 @@ Audit no puede confirmar que te hayan hackeado. Pero sí te muestra las señales
 
 🔍 Qué pueden hacer tus apps
 * permisos en lenguaje claro, «ubicación precisa» en lugar de ACCESS_FINE_LOCATION; concedidos, no concedidos y los que una app obtuvo sin preguntar
-* 149 bibliotecas de seguimiento conocidas (publicidad, marketing, analítica, detección de fraude, informes de fallos); de cada una, quién es su dueño, de dónde es y para qué sirve
+* 151 bibliotecas de seguimiento conocidas (publicidad, marketing, analítica, detección de fraude, informes de fallos); de cada una, quién es su dueño, de dónde es y para qué sirve
 * apps ordenadas por gravedad, cada una con una explicación y pasos prácticos «Qué puedes hacer»
 * historial: tras una actualización, muestra qué se añadió o se quitó
 

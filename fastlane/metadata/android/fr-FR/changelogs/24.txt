@@ -1,0 +1,5 @@
+💡 Conseils de sécurité et détection du débogage sans fil
+* 21 conseils vérifiés sur ce que l'app ne peut pas contrôler seule (redémarrage, code PIN SIM, SMS frauduleux…)
+* La vérification du téléphone signale le débogage sans fil activé, exploité par les malwares bancaires, et les apps pouvant modifier des paramètres protégés
+* Signatures de traceurs corrigées (Backtrace, AdMost, nouveau Appstack), une clé de test AOSP de plus
+* Aucune nouvelle autorisation, toujours sans internet

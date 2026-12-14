@@ -35,6 +35,8 @@ val TRACKERS = listOf(
     Tracker("Amazon Ads", "Lcom/amazon/device/ads/", TrackerKind.ADS),
     Tracker("Huawei Ads", "Lcom/huawei/hms/ads/", TrackerKind.ADS),
     Tracker("AdMost", "Lcom/admost/sdk/", TrackerKind.ADS),
+    // v2.8: triedy SDK sú v admost.sdk / admost.adserver (keep pravidlá výrobcu), com.admost.sdk je len Maven groupId
+    Tracker("AdMost", "Ladmost/", TrackerKind.ADS),
     Tracker("BidMachine", "Lio/bidmachine/", TrackerKind.ADS),
     Tracker("Ogury", "Lcom/ogury/", TrackerKind.ADS),
     Tracker("Teads", "Ltv/teads/", TrackerKind.ADS),
@@ -52,6 +54,8 @@ val TRACKERS = listOf(
     Tracker("Branch", "Lio/branch/referral/", TrackerKind.ATTRIBUTION),
     Tracker("Kochava", "Lcom/kochava/", TrackerKind.ATTRIBUTION),
     Tracker("Singular", "Lcom/singular/sdk/", TrackerKind.ATTRIBUTION),
+    // v2.8: Appstack (docs.appstack.tech, Maven tech.appstack.android-sdk)
+    Tracker("Appstack", "Lcom/appstack/attribution/", TrackerKind.ATTRIBUTION),
     Tracker("Tenjin", "Lcom/tenjin/", TrackerKind.ATTRIBUTION),
     Tracker("Airbridge", "Lco/ab180/airbridge/", TrackerKind.ATTRIBUTION),
     Tracker("Braze", "Lcom/braze/", TrackerKind.MARKETING),
@@ -183,7 +187,8 @@ val TRACKERS = listOf(
 
     // ── Hlásenie pádov ────────────────────────────────────────────────
     Tracker("Rollbar", "Lcom/rollbar/", TrackerKind.CRASH),
-    Tracker("Backtrace", "Lcom/backtraceio/", TrackerKind.CRASH),
+    // v2.8: výrobca používa balík backtraceio.library (docs.saucelabs.com); starý prefix nič nenašiel
+    Tracker("Backtrace", "Lbacktraceio/", TrackerKind.CRASH),
     Tracker("HockeyApp", "Lcom/microsoft/hockeyapp/", TrackerKind.CRASH)
 )
 
@@ -206,8 +211,9 @@ val TRACKERS = listOf(
  * 5 = v1.4 (firebase/analytics/connector/ sa už nepovažuje za Firebase Analytics)
  * 6 = v2.0 (zlúčené duplicity: Yandex Metrica→AppMetrica, Appboy→Braze, Piwik→Matomo, PerimeterX→HUMAN Security)
  * 7 = v2.5 (nové AdMob SDK libraries/ads/mobile/sdk/, 149 signatúr; skener číta prefixy do hĺbky 7)
+ * 8 = v2.8 (Backtrace backtraceio/ namiesto com/backtraceio/, AdMost aj admost/, nový Appstack; 151 signatúr)
  */
-const val TRACKER_DB_VERSION = 7
+const val TRACKER_DB_VERSION = 8
 
 /** `res` = id textu v strings.xml. SK je v 3. páde, pretože veta znie „prístup k …". */
 data class PermGroup(val res: Int, val permissions: Set<String>) {

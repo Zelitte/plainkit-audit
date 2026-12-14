@@ -1,0 +1,5 @@
+💡 Consejos de seguridad y revisión de la depuración inalámbrica
+* 21 consejos verificados sobre lo que la app no puede revisar sola (reinicio, PIN de la SIM, SMS fraudulentos…)
+* La revisión del teléfono avisa de la depuración inalámbrica activada, que aprovecha el malware bancario, y de apps que pueden cambiar ajustes protegidos
+* Firmas de rastreadores corregidas (Backtrace, AdMost, nuevo Appstack), una clave de prueba de AOSP más
+* Sin permisos nuevos, sigue sin internet
