@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,7 +47,6 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -147,7 +147,7 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
 
     val inf = rememberInfiniteTransition(label = "robot")
     val bob by inf.animateFloat(
-        0f, 1f, infiniteRepeatable(tween(1700, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "bob"
+        0f, 1f, infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "bob"
     )
     val sway by inf.animateFloat(
         -1f, 1f, infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "sway"
@@ -155,7 +155,6 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
     val glow by inf.animateFloat(
         0.35f, 0.7f, infiniteRepeatable(tween(1300, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "glow"
     )
-    val bobPx = with(LocalDensity.current) { 7.dp.toPx() }
 
     Dialog(
         onDismissRequest = onClose,
@@ -232,13 +231,15 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
                         contentScale = ContentScale.Fit,
                         alignment = Alignment.BottomStart,
                         modifier = Modifier
+                            .align(Alignment.BottomStart)
                             .fillMaxHeight()
-                            .fillMaxWidth(0.8f)
+                            .aspectRatio(468f / 600f, matchHeightConstraintsFirst = true)
                             .graphicsLayer {
+                                // nohy stoja pevne: kolísanie a „dýchanie" okolo bodu medzi chodidlami
                                 if (!still) {
-                                    translationY = -bob * bobPx
-                                    rotationZ = sway * 1.5f
-                                    transformOrigin = TransformOrigin(0.4f, 1f)
+                                    rotationZ = sway * 1.2f
+                                    scaleY = 1f + bob * 0.012f
+                                    transformOrigin = TransformOrigin(0.45f, 0.99f)
                                 }
                             }
                     )
