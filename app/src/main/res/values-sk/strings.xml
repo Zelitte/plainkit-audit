@@ -573,12 +573,16 @@
     <string name="tip_20_b">Na otvorenej sieti bez hesla radšej použi mobilné dáta. Šifrované spojenie dnes veľa rizík rieši, ale nie všetky.</string>
     <string name="tip_21_t">Cudzia nabíjačka len na nabíjanie</string>
     <string name="tip_21_b">Keď sa telefón po pripojení k cudziemu USB spýta, čo s pripojením, nechaj „len nabíjanie“ a prenos údajov nepovoľuj.</string>
+    <string name="tip_22_t">Obrazovku nezdieľaj s volajúcim</string>
+    <string name="tip_22_b">Ak ťa niekto sám kontaktuje kvôli problému s účtom, nezdieľaj s ním obrazovku a na jeho pokyn si neinštaluj appku na vzdialenú pomoc. Počas zdieľania vidí aj to, čo píšeš do bankovej appky. Banka ťa o to nikdy nepožiada; ak potrebuješ pomoc, kontakt na firmu si vyhľadaj sám.</string>
+    <string name="tip_23_t">Upozornenia na neznámy lokátor</string>
+    <string name="tip_23_b">Android vie upozorniť na neznámy Bluetooth lokátor, ktorý sa pohybuje s tebou, no len pri podporovaných typoch. Upozornenie si pozri včas, po 48 hodinách sa maže; údaje o ňom podľa Googlu neopustia telefón. Vypnutie Bluetooth majiteľovi nezabráni lokátor nájsť. Vyhľadaj v nastaveniach „lokátory“.</string>
     <string name="news_button">Novinky</string>
     <string name="news_next">Ďalej</string>
     <string name="news_skip">Preskočiť</string>
     <string name="news_robot_desc">Robot plainkit. audit</string>
     <string name="news_hello">Ahoj, som robot z plainkit. audit. Po každej aktualizácii ti poviem, čo je nové. Ťukni a pokračujem.</string>
-    <string name="news_text">Nové vo v2.9: ja. Nájdeš ma aj v Nastaveniach pod „Novinky“.</string>
+    <string name="news_text">Nové vo v2.9: ja. Nájdeš ma aj v Nastaveniach pod „Novinky“.\n\nPribudli dva tipy na bezpečnosť: prečo nezdieľať obrazovku s volajúcim a ako ťa Android upozorní na neznámy lokátor.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d povolenie</item>
         <item quantity="few">%1$d povolenia</item>

@@ -573,12 +573,16 @@
     <string name="tip_20_b">In einem offenen Netz ohne Passwort nutze lieber mobile Daten. Verschlüsselte Verbindungen lösen heute viele Risiken, aber nicht alle.</string>
     <string name="tip_21_t">Fremdes Ladegerät: nur laden</string>
     <string name="tip_21_b">Wenn das Telefon nach dem Anschließen an einen fremden USB-Anschluss fragt, was es tun soll, lass „nur laden“ und erlaube keine Datenübertragung.</string>
+    <string name="tip_22_t">Bildschirm nicht mit Anrufern teilen</string>
+    <string name="tip_22_b">Wenn dich jemand von sich aus wegen eines Problems mit deinem Konto kontaktiert, teile nicht deinen Bildschirm und installiere auf seine Anweisung keine Fernwartungs-App. Beim Teilen sieht er auch, was du in deine Banking-App eingibst. Deine Bank verlangt das nie; wenn du Hilfe brauchst, such den Kontakt der Firma selbst heraus.</string>
+    <string name="tip_23_t">Warnungen vor unbekannten Trackern</string>
+    <string name="tip_23_b">Android kann dich vor einem unbekannten Bluetooth-Tracker warnen, der sich mit dir bewegt – aber nur bei unterstützten Typen. Sieh dir die Warnung rechtzeitig an, nach 48 Stunden wird sie gelöscht; laut Google verlassen die Daten dazu das Telefon nicht. Bluetooth auszuschalten hindert den Besitzer nicht daran, den Tracker zu finden. Suche in den Einstellungen nach „Tracker“.</string>
     <string name="news_button">Neuigkeiten</string>
     <string name="news_next">Weiter</string>
     <string name="news_skip">Überspringen</string>
     <string name="news_robot_desc">Roboter von plainkit. audit</string>
     <string name="news_hello">Hallo, ich bin der Roboter von plainkit. audit. Nach jedem Update erzähle ich dir, was neu ist. Tippe, dann geht\'s weiter.</string>
-    <string name="news_text">Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.</string>
+    <string name="news_text">Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.\n\nZwei neue Sicherheitstipps: warum du deinen Bildschirm nicht mit Anrufern teilen solltest und wie Android dich vor unbekannten Trackern warnt.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d Berechtigung</item>
         <item quantity="other">%1$d Berechtigungen</item>

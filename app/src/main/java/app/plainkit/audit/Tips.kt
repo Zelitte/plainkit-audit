@@ -63,7 +63,10 @@ internal val TIP_RES: List<Pair<Int, Int>> = listOf(
     R.string.tip_18_t to R.string.tip_18_b,
     R.string.tip_19_t to R.string.tip_19_b,
     R.string.tip_20_t to R.string.tip_20_b,
-    R.string.tip_21_t to R.string.tip_21_b
+    R.string.tip_21_t to R.string.tip_21_b,
+    // v2.9
+    R.string.tip_22_t to R.string.tip_22_b,
+    R.string.tip_23_t to R.string.tip_23_b
 )
 
 private val T_ACCENT = Color(0xFF00D4E8)

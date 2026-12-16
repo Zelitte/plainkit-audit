@@ -573,12 +573,16 @@
     <string name="tip_20_b">在没有密码的开放网络上，最好改用移动数据。如今的加密连接能化解许多风险，但不是全部。</string>
     <string name="tip_21_t">陌生充电口只用于充电</string>
     <string name="tip_21_b">手机连接陌生 USB 接口后询问连接方式时，请保持“仅充电”，不要允许传输数据。</string>
+    <string name="tip_22_t">不要与来电者共享屏幕</string>
+    <string name="tip_22_b">如果有人主动联系你，说你的账户有问题，不要与对方共享屏幕，也不要按对方的指示安装远程协助应用。共享期间，对方也能看到你在银行应用中输入的内容。银行绝不会这样要求你；如需帮助，请自己查找该公司的联系方式。</string>
+    <string name="tip_23_t">不明追踪器提醒</string>
+    <string name="tip_23_b">Android 可以提醒你注意一直跟着你移动的不明蓝牙追踪器，但仅限受支持的类型。请及时查看提醒，48 小时后会被删除；据 Google 称，相关数据不会离开你的手机。关闭蓝牙并不能阻止追踪器的主人找到它。在设置中搜索“追踪器”。</string>
     <string name="news_button">新功能</string>
     <string name="news_next">继续</string>
     <string name="news_skip">跳过</string>
     <string name="news_robot_desc">plainkit. audit 机器人</string>
     <string name="news_hello">你好，我是 plainkit. audit 的机器人。每次更新后，我都会告诉你有哪些新内容。轻触屏幕继续。</string>
-    <string name="news_text">v2.9 的新内容：我。你也可以在“设置”中的“新功能”里找到我。</string>
+    <string name="news_text">v2.9 的新内容：我。你也可以在“设置”中的“新功能”里找到我。\n\n新增两条安全提示：为什么不要与来电者共享屏幕，以及 Android 如何提醒你注意不明追踪器。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

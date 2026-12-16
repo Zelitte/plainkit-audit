@@ -573,12 +573,16 @@
     <string name="tip_20_b">En una red abierta sin contraseña, mejor usa los datos móviles. Las conexiones cifradas resuelven hoy muchos riesgos, pero no todos.</string>
     <string name="tip_21_t">Cargador ajeno: solo carga</string>
     <string name="tip_21_b">Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.</string>
+    <string name="tip_22_t">No compartas la pantalla con quien te llama</string>
+    <string name="tip_22_b">Si alguien te contacta por su cuenta por un problema con tu cuenta, no compartas la pantalla ni instales una app de asistencia remota porque te lo pida. Mientras compartes, ve también lo que escribes en la app del banco. Tu banco nunca te lo pedirá; si necesitas ayuda, busca tú mismo el contacto de la empresa.</string>
+    <string name="tip_23_t">Alertas de rastreadores desconocidos</string>
+    <string name="tip_23_b">Android puede avisarte de un rastreador Bluetooth desconocido que se mueve contigo, pero solo de los tipos compatibles. Mira el aviso a tiempo: se borra a las 48 horas; según Google, esos datos no salen del teléfono. Desactivar el Bluetooth no impide que el dueño encuentre el rastreador. Busca «rastreadores» en los ajustes.</string>
     <string name="news_button">Novedades</string>
     <string name="news_next">Siguiente</string>
     <string name="news_skip">Omitir</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.</string>
-    <string name="news_text">Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».</string>
+    <string name="news_text">Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».\n\nDos consejos de seguridad nuevos: por qué no compartir la pantalla con quien te llama y cómo Android te avisa de un rastreador desconocido.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permiso</item>
         <item quantity="many">%1$d permisos</item>

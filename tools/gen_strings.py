@@ -1572,6 +1572,36 @@ s("tip_21_b",
   "Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.",
   "Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.")
 
+# ── v2.9: tipy 22–23 (zdroje v audit-tipy.md) ──
+s("tip_22_t",
+  "Obrazovku nezdieľaj s volajúcim",
+  "Don't share your screen with a caller",
+  "Bildschirm nicht mit Anrufern teilen",
+  "Ne partage pas ton écran avec un appelant",
+  "No compartas la pantalla con quien te llama",
+  "Non condividere lo schermo con chi ti chiama")
+s("tip_22_b",
+  "Ak ťa niekto sám kontaktuje kvôli problému s účtom, nezdieľaj s ním obrazovku a na jeho pokyn si neinštaluj appku na vzdialenú pomoc. Počas zdieľania vidí aj to, čo píšeš do bankovej appky. Banka ťa o to nikdy nepožiada; ak potrebuješ pomoc, kontakt na firmu si vyhľadaj sám.",
+  "If someone contacts you out of the blue about a problem with your account, don't share your screen and don't install a remote help app because they tell you to. While sharing, they also see what you type into your banking app. Your bank will never ask for this; if you need help, look up the company's contact yourself.",
+  "Wenn dich jemand von sich aus wegen eines Problems mit deinem Konto kontaktiert, teile nicht deinen Bildschirm und installiere auf seine Anweisung keine Fernwartungs-App. Beim Teilen sieht er auch, was du in deine Banking-App eingibst. Deine Bank verlangt das nie; wenn du Hilfe brauchst, such den Kontakt der Firma selbst heraus.",
+  "Si quelqu'un te contacte de lui-même pour un problème de compte, ne partage pas ton écran et n'installe pas d'appli d'assistance à distance sur ses instructions. Pendant le partage, il voit aussi ce que tu tapes dans ton appli bancaire. Ta banque ne te le demandera jamais ; si tu as besoin d'aide, cherche toi-même le contact de l'entreprise.",
+  "Si alguien te contacta por su cuenta por un problema con tu cuenta, no compartas la pantalla ni instales una app de asistencia remota porque te lo pida. Mientras compartes, ve también lo que escribes en la app del banco. Tu banco nunca te lo pedirá; si necesitas ayuda, busca tú mismo el contacto de la empresa.",
+  "Se qualcuno ti contatta di sua iniziativa per un problema con il tuo conto, non condividere lo schermo e non installare un'app di assistenza remota su sua indicazione. Durante la condivisione vede anche ciò che digiti nell'app della banca. La tua banca non te lo chiederà mai; se hai bisogno di aiuto, cerca tu il contatto dell'azienda.")
+s("tip_23_t",
+  "Upozornenia na neznámy lokátor",
+  "Unknown tracker alerts",
+  "Warnungen vor unbekannten Trackern",
+  "Alertes de traceur inconnu",
+  "Alertas de rastreadores desconocidos",
+  "Avvisi sui tracker sconosciuti")
+s("tip_23_b",
+  "Android vie upozorniť na neznámy Bluetooth lokátor, ktorý sa pohybuje s tebou, no len pri podporovaných typoch. Upozornenie si pozri včas, po 48 hodinách sa maže; údaje o ňom podľa Googlu neopustia telefón. Vypnutie Bluetooth majiteľovi nezabráni lokátor nájsť. Vyhľadaj v nastaveniach „lokátory“.",
+  "Android can warn you about an unknown Bluetooth tracker moving with you, but only for supported types. Check the alert in time: it's deleted after 48 hours; according to Google, the data about it never leaves your phone. Turning off Bluetooth won't stop the owner from finding the tracker. Search the settings for “tracker”.",
+  "Android kann dich vor einem unbekannten Bluetooth-Tracker warnen, der sich mit dir bewegt – aber nur bei unterstützten Typen. Sieh dir die Warnung rechtzeitig an, nach 48 Stunden wird sie gelöscht; laut Google verlassen die Daten dazu das Telefon nicht. Bluetooth auszuschalten hindert den Besitzer nicht daran, den Tracker zu finden. Suche in den Einstellungen nach „Tracker“.",
+  "Android peut t'avertir d'un traceur Bluetooth inconnu qui se déplace avec toi, mais seulement pour les types pris en charge. Consulte l'alerte à temps : elle est supprimée après 48 heures ; selon Google, ces données ne quittent pas ton téléphone. Désactiver le Bluetooth n'empêche pas le propriétaire de localiser le traceur. Recherche « traceur » dans les paramètres.",
+  "Android puede avisarte de un rastreador Bluetooth desconocido que se mueve contigo, pero solo de los tipos compatibles. Mira el aviso a tiempo: se borra a las 48 horas; según Google, esos datos no salen del teléfono. Desactivar el Bluetooth no impide que el dueño encuentre el rastreador. Busca «rastreadores» en los ajustes.",
+  "Android può avvisarti di un tracker Bluetooth sconosciuto che si sposta con te, ma solo per i tipi supportati. Guarda l'avviso in tempo: viene eliminato dopo 48 ore; secondo Google, questi dati non lasciano il telefono. Spegnere il Bluetooth non impedisce al proprietario di trovare il tracker. Cerca «tracker» nelle impostazioni.")
+
 # ── v2.9: novinky s robotom ──
 s("news_button", "Novinky", "What's new", "Neuigkeiten", "Nouveautés", "Novedades", "Novità")
 s("news_next", "Ďalej", "Next", "Weiter", "Suivant", "Siguiente", "Avanti")
@@ -1586,12 +1616,12 @@ s("news_hello",
   "Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.")
 # PRI KAŽDOM VYDANÍ PREPÍSAŤ: novinky danej verzie, odseky oddelené prázdnym riadkom (\n\n) = jedna bublina
 s("news_text",
-  "Nové vo v2.9: ja. Nájdeš ma aj v Nastaveniach pod „Novinky“.",
-  "New in v2.9: me. You'll also find me in Settings under “What's new”.",
-  "Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.",
-  "Nouveau dans la v2.9 : moi. Tu me retrouves aussi dans les Paramètres, sous « Nouveautés ».",
-  "Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».",
-  "Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».")
+  "Nové vo v2.9: ja. Nájdeš ma aj v Nastaveniach pod „Novinky“.\n\nPribudli dva tipy na bezpečnosť: prečo nezdieľať obrazovku s volajúcim a ako ťa Android upozorní na neznámy lokátor.",
+  "New in v2.9: me. You'll also find me in Settings under “What's new”.\n\nTwo new security tips: why not to share your screen with a caller, and how Android warns you about an unknown tracker.",
+  "Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.\n\nZwei neue Sicherheitstipps: warum du deinen Bildschirm nicht mit Anrufern teilen solltest und wie Android dich vor unbekannten Trackern warnt.",
+  "Nouveau dans la v2.9 : moi. Tu me retrouves aussi dans les Paramètres, sous « Nouveautés ».\n\nDeux nouveaux conseils de sécurité : pourquoi ne pas partager ton écran avec un appelant, et comment Android t'avertit d'un traceur inconnu.",
+  "Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».\n\nDos consejos de seguridad nuevos: por qué no compartir la pantalla con quien te llama y cómo Android te avisa de un rastreador desconocido.",
+  "Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».\n\nDue nuovi consigli di sicurezza: perché non condividere lo schermo con chi ti chiama e come Android ti avvisa di un tracker sconosciuto.")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL

@@ -573,12 +573,16 @@
     <string name="tip_20_b">Su una rete aperta senza password usa piuttosto i dati mobili. Le connessioni cifrate oggi risolvono molti rischi, ma non tutti.</string>
     <string name="tip_21_t">Caricatore altrui: solo ricarica</string>
     <string name="tip_21_b">Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.</string>
+    <string name="tip_22_t">Non condividere lo schermo con chi ti chiama</string>
+    <string name="tip_22_b">Se qualcuno ti contatta di sua iniziativa per un problema con il tuo conto, non condividere lo schermo e non installare un\'app di assistenza remota su sua indicazione. Durante la condivisione vede anche ciò che digiti nell\'app della banca. La tua banca non te lo chiederà mai; se hai bisogno di aiuto, cerca tu il contatto dell\'azienda.</string>
+    <string name="tip_23_t">Avvisi sui tracker sconosciuti</string>
+    <string name="tip_23_b">Android può avvisarti di un tracker Bluetooth sconosciuto che si sposta con te, ma solo per i tipi supportati. Guarda l\'avviso in tempo: viene eliminato dopo 48 ore; secondo Google, questi dati non lasciano il telefono. Spegnere il Bluetooth non impedisce al proprietario di trovare il tracker. Cerca «tracker» nelle impostazioni.</string>
     <string name="news_button">Novità</string>
     <string name="news_next">Avanti</string>
     <string name="news_skip">Salta</string>
     <string name="news_robot_desc">Robot di plainkit. audit</string>
     <string name="news_hello">Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.</string>
-    <string name="news_text">Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».</string>
+    <string name="news_text">Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».\n\nDue nuovi consigli di sicurezza: perché non condividere lo schermo con chi ti chiama e come Android ti avvisa di un tracker sconosciuto.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorizzazione</item>
         <item quantity="many">%1$d autorizzazioni</item>

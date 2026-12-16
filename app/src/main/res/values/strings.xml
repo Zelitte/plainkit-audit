@@ -574,12 +574,16 @@
     <string name="tip_20_b">On an open network without a password, use mobile data instead. Encrypted connections solve many risks today, but not all of them.</string>
     <string name="tip_21_t">Someone else\'s charger: charging only</string>
     <string name="tip_21_b">When your phone asks what to do after you plug it into an unknown USB port, leave it on “charging only” and don\'t allow data transfer.</string>
+    <string name="tip_22_t">Don\'t share your screen with a caller</string>
+    <string name="tip_22_b">If someone contacts you out of the blue about a problem with your account, don\'t share your screen and don\'t install a remote help app because they tell you to. While sharing, they also see what you type into your banking app. Your bank will never ask for this; if you need help, look up the company\'s contact yourself.</string>
+    <string name="tip_23_t">Unknown tracker alerts</string>
+    <string name="tip_23_b">Android can warn you about an unknown Bluetooth tracker moving with you, but only for supported types. Check the alert in time: it\'s deleted after 48 hours; according to Google, the data about it never leaves your phone. Turning off Bluetooth won\'t stop the owner from finding the tracker. Search the settings for “tracker”.</string>
     <string name="news_button">What\'s new</string>
     <string name="news_next">Next</string>
     <string name="news_skip">Skip</string>
     <string name="news_robot_desc">plainkit. audit robot</string>
     <string name="news_hello">Hi, I\'m the plainkit. audit robot. After every update I\'ll tell you what\'s new. Tap and I\'ll go on.</string>
-    <string name="news_text">New in v2.9: me. You\'ll also find me in Settings under “What\'s new”.</string>
+    <string name="news_text">New in v2.9: me. You\'ll also find me in Settings under “What\'s new”.\n\nTwo new security tips: why not to share your screen with a caller, and how Android warns you about an unknown tracker.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permission</item>
         <item quantity="other">%1$d permissions</item>

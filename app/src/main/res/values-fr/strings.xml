@@ -573,12 +573,16 @@
     <string name="tip_20_b">Sur un réseau ouvert sans mot de passe, utilise plutôt les données mobiles. Les connexions chiffrées règlent aujourd\'hui beaucoup de risques, mais pas tous.</string>
     <string name="tip_21_t">Chargeur inconnu : recharge uniquement</string>
     <string name="tip_21_b">Quand le téléphone demande quoi faire après branchement sur un port USB inconnu, laisse « recharge uniquement » et n\'autorise pas le transfert de données.</string>
+    <string name="tip_22_t">Ne partage pas ton écran avec un appelant</string>
+    <string name="tip_22_b">Si quelqu\'un te contacte de lui-même pour un problème de compte, ne partage pas ton écran et n\'installe pas d\'appli d\'assistance à distance sur ses instructions. Pendant le partage, il voit aussi ce que tu tapes dans ton appli bancaire. Ta banque ne te le demandera jamais ; si tu as besoin d\'aide, cherche toi-même le contact de l\'entreprise.</string>
+    <string name="tip_23_t">Alertes de traceur inconnu</string>
+    <string name="tip_23_b">Android peut t\'avertir d\'un traceur Bluetooth inconnu qui se déplace avec toi, mais seulement pour les types pris en charge. Consulte l\'alerte à temps : elle est supprimée après 48 heures ; selon Google, ces données ne quittent pas ton téléphone. Désactiver le Bluetooth n\'empêche pas le propriétaire de localiser le traceur. Recherche « traceur » dans les paramètres.</string>
     <string name="news_button">Nouveautés</string>
     <string name="news_next">Suivant</string>
     <string name="news_skip">Passer</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l\'écran pour continuer.</string>
-    <string name="news_text">Nouveau dans la v2.9 : moi. Tu me retrouves aussi dans les Paramètres, sous « Nouveautés ».</string>
+    <string name="news_text">Nouveau dans la v2.9 : moi. Tu me retrouves aussi dans les Paramètres, sous « Nouveautés ».\n\nDeux nouveaux conseils de sécurité : pourquoi ne pas partager ton écran avec un appelant, et comment Android t\'avertit d\'un traceur inconnu.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorisation</item>
         <item quantity="many">%1$d autorisations</item>
