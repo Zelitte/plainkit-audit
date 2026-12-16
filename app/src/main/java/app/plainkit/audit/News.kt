@@ -239,7 +239,7 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
                         contentScale = ContentScale.Fit,
                         // celý robot sa zmestí: pomer strán obrázka v rámci voľného miesta (šírka aj výška)
                         modifier = Modifier
-                            .aspectRatio(468f / 600f)
+                            .aspectRatio(467f / 600f)
                             .graphicsLayer {
                                 // chodidlá stoja na mieste: prenášanie váhy, dýchanie a mierny nádych hore
                                 if (!still) {
