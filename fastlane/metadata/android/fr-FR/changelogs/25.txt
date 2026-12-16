@@ -1,5 +1,4 @@
-🤖 Les nouveautés racontées par un robot et deux nouveaux conseils
-* Après une mise à jour, un robot présente les nouveautés dans une bulle ; il reste ensuite dans les Paramètres, sous Nouveautés
-* Nouveau conseil : ne partage pas ton écran avec quelqu'un qui t'appelle pour ton compte et n'installe pas d'appli d'assistance à distance à sa demande
-* Nouveau conseil : Android peut t'avertir d'un traceur inconnu qui se déplace avec toi
+🤖 Un robot te raconte les nouveautés
+* Après une mise à jour, un robot apparaît et te présente les nouveautés dans une bulle. Tu le retrouves à tout moment dans les Paramètres, sous Nouveautés
+* 💡 Nouveaux conseils de sécurité, par exemple que faire quand ta « banque » appelle et veut voir ton écran, ou comment savoir si un traceur inconnu voyage avec toi
 * Aucune nouvelle autorisation, toujours sans internet

@@ -1,5 +1,4 @@
-🤖 What's new, told by a robot, and two new tips
-* After an update, a robot tells you what's new in a speech bubble; later you'll find it in Settings under What's new
-* New tip: don't share your screen with someone who calls you about your account, and don't install a remote help app because they say so
-* New tip: Android can warn you about an unknown tracker moving with you
+🤖 A robot tells you what's new
+* After an update, a robot pops up and tells you about the changes in a speech bubble. You can find it anytime in Settings under What's new
+* 💡 New security tips, such as what to do when your “bank” calls and wants to see your screen, or how to find out if someone else's tracker is travelling with you
 * No new permissions, still no internet

@@ -1,5 +1,4 @@
-🤖 Neuigkeiten vom Roboter und zwei neue Tipps
-* Nach einem Update erzählt dir ein Roboter in einer Sprechblase, was neu ist; später findest du ihn in den Einstellungen unter Neuigkeiten
-* Neuer Tipp: Teile deinen Bildschirm nicht mit jemandem, der dich wegen deines Kontos anruft, und installiere auf seine Anweisung keine Fernwartungs-App
-* Neuer Tipp: Android kann dich vor einem unbekannten Tracker warnen, der sich mit dir bewegt
+🤖 Ein Roboter erzählt dir, was neu ist
+* Nach einem Update erscheint ein Roboter und erzählt dir die Neuigkeiten in einer Sprechblase. Du findest ihn jederzeit in den Einstellungen unter Neuigkeiten
+* 💡 Neue Sicherheitstipps, zum Beispiel was zu tun ist, wenn deine „Bank“ anruft und deinen Bildschirm sehen will, oder wie du merkst, ob ein fremder Tracker mit dir unterwegs ist
 * Keine neuen Berechtigungen, weiterhin ohne Internet

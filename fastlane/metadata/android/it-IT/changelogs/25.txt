@@ -1,5 +1,4 @@
-🤖 Le novità raccontate da un robot e due nuovi consigli
-* Dopo un aggiornamento, un robot ti racconta le novità in un fumetto; poi lo trovi nelle Impostazioni, alla voce Novità
-* Nuovo consiglio: non condividere lo schermo con chi ti chiama per il tuo conto e non installare un'app di assistenza remota su sua indicazione
-* Nuovo consiglio: Android può avvisarti di un tracker sconosciuto che si sposta con te
+🤖 Un robot ti racconta le novità
+* Dopo un aggiornamento compare un robot che ti racconta le novità in un fumetto. Lo trovi quando vuoi nelle Impostazioni, alla voce Novità
+* 💡 Nuovi consigli di sicurezza, ad esempio cosa fare se la tua «banca» ti chiama e vuole vedere il tuo schermo, o come capire se un tracker sconosciuto viaggia con te
 * Nessun nuovo permesso, sempre senza internet
