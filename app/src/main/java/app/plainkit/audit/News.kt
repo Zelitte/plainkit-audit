@@ -2,6 +2,7 @@ package app.plainkit.audit
 
 import android.content.Context
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -146,11 +146,16 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
     }
 
     val inf = rememberInfiniteTransition(label = "robot")
-    val bob by inf.animateFloat(
-        0f, 1f, infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "bob"
+    // Plynulé sínusové fázy s rôznou dĺžkou (4,6 s / 2,8 s / 7,4 s) — pohyb sa neopakuje mechanicky.
+    val TWO_PI = (2 * Math.PI).toFloat()
+    val pSway by inf.animateFloat(
+        0f, TWO_PI, infiniteRepeatable(tween(4600, easing = LinearEasing), RepeatMode.Restart), label = "sway"
     )
-    val sway by inf.animateFloat(
-        -1f, 1f, infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "sway"
+    val pBreath by inf.animateFloat(
+        0f, TWO_PI, infiniteRepeatable(tween(2800, easing = LinearEasing), RepeatMode.Restart), label = "breath"
+    )
+    val pDrift by inf.animateFloat(
+        0f, TWO_PI, infiniteRepeatable(tween(7400, easing = LinearEasing), RepeatMode.Restart), label = "drift"
     )
     val glow by inf.animateFloat(
         0.35f, 0.7f, infiniteRepeatable(tween(1300, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "glow"
@@ -177,7 +182,7 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
                     drawLine(N_LINE, Offset(x1, y), Offset(x1 - 24.dp.toPx(), y + 24.dp.toPx()), w)
                     drawCircle(N_ACCENT, 2.5.dp.toPx(), Offset(x1 - 24.dp.toPx(), y + 24.dp.toPx()))
                 }
-                val c = Offset(size.width * 0.34f, size.height * 0.74f)
+                val c = Offset(size.width * 0.5f, size.height * 0.72f)
                 val g = if (still) 0.5f else glow
                 drawCircle(
                     Brush.radialGradient(listOf(N_ACCENT.copy(alpha = 0.22f * g), Color.Transparent), c, size.width * 0.55f),
@@ -215,7 +220,7 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
                     }
                 }
                 Canvas(modifier = Modifier.fillMaxWidth().padding(start = 18.dp).heightIn(min = 22.dp, max = 22.dp)) {
-                    val x = size.width * 0.30f
+                    val x = size.width * 0.42f
                     val p = Path().apply {
                         moveTo(x, -2f); lineTo(x + 26.dp.toPx(), -2f); lineTo(x - 6.dp.toPx(), size.height); close()
                     }
@@ -224,21 +229,25 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
                     drawLine(N_ACCENT, Offset(x + 26.dp.toPx(), 0f), Offset(x - 6.dp.toPx(), size.height), 1.5.dp.toPx(), StrokeCap.Round)
                 }
 
-                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                Box(
+                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                    contentAlignment = Alignment.BottomCenter
+                ) {
                     Image(
                         painter = painterResource(R.drawable.news_robot),
                         contentDescription = s.newsRobotDesc,
                         contentScale = ContentScale.Fit,
-                        alignment = Alignment.BottomStart,
+                        // celý robot sa zmestí: pomer strán obrázka v rámci voľného miesta (šírka aj výška)
                         modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .fillMaxHeight()
-                            .aspectRatio(468f / 600f, matchHeightConstraintsFirst = true)
+                            .aspectRatio(468f / 600f)
                             .graphicsLayer {
-                                // nohy stoja pevne: kolísanie a „dýchanie" okolo bodu medzi chodidlami
+                                // chodidlá stoja na mieste: prenášanie váhy, dýchanie a mierny nádych hore
                                 if (!still) {
-                                    rotationZ = sway * 1.2f
-                                    scaleY = 1f + bob * 0.012f
+                                    val sway = kotlin.math.sin(pSway) * 0.8f + kotlin.math.sin(pDrift) * 0.35f
+                                    val breath = (1f - kotlin.math.cos(pBreath)) / 2f
+                                    rotationZ = sway
+                                    scaleY = 1f + breath * 0.010f
+                                    scaleX = 1f - breath * 0.003f
                                     transformOrigin = TransformOrigin(0.45f, 0.99f)
                                 }
                             }
