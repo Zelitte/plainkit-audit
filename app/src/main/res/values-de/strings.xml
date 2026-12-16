@@ -573,6 +573,12 @@
     <string name="tip_20_b">In einem offenen Netz ohne Passwort nutze lieber mobile Daten. Verschlüsselte Verbindungen lösen heute viele Risiken, aber nicht alle.</string>
     <string name="tip_21_t">Fremdes Ladegerät: nur laden</string>
     <string name="tip_21_b">Wenn das Telefon nach dem Anschließen an einen fremden USB-Anschluss fragt, was es tun soll, lass „nur laden“ und erlaube keine Datenübertragung.</string>
+    <string name="news_button">Neuigkeiten</string>
+    <string name="news_next">Weiter</string>
+    <string name="news_skip">Überspringen</string>
+    <string name="news_robot_desc">Roboter von plainkit. audit</string>
+    <string name="news_hello">Hallo, ich bin der Roboter von plainkit. audit. Nach jedem Update erzähle ich dir, was neu ist. Tippe, dann geht\'s weiter.</string>
+    <string name="news_text">Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d Berechtigung</item>
         <item quantity="other">%1$d Berechtigungen</item>

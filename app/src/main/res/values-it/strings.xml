@@ -573,6 +573,12 @@
     <string name="tip_20_b">Su una rete aperta senza password usa piuttosto i dati mobili. Le connessioni cifrate oggi risolvono molti rischi, ma non tutti.</string>
     <string name="tip_21_t">Caricatore altrui: solo ricarica</string>
     <string name="tip_21_b">Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.</string>
+    <string name="news_button">Novità</string>
+    <string name="news_next">Avanti</string>
+    <string name="news_skip">Salta</string>
+    <string name="news_robot_desc">Robot di plainkit. audit</string>
+    <string name="news_hello">Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.</string>
+    <string name="news_text">Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorizzazione</item>
         <item quantity="many">%1$d autorizzazioni</item>

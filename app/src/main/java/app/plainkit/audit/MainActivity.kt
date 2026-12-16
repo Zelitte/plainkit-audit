@@ -688,6 +688,8 @@ class MainActivity : ComponentActivity() {
                         }
                         // v2.3: Vianoce / Silvester — nad celou appkou, raz za deň
                         HolidayOverlay(s)
+                        // v2.9: novinky s robotom — raz po aktualizácii, inak z Nastavení
+                        NewsOverlay(s)
                     }
                 }
             } }

@@ -756,6 +756,14 @@ class S(context: Context, val lang: Lang) {
     val tipNext = str(R.string.tip_next)
     val tipClose = str(R.string.tip_close)
 
+    // ── v2.9 ──
+    val newsButton = str(R.string.news_button)
+    val newsNext = str(R.string.news_next)
+    val newsSkip = str(R.string.news_skip)
+    val newsRobotDesc = str(R.string.news_robot_desc)
+    val newsHello = str(R.string.news_hello)
+    val newsText = str(R.string.news_text)
+
     // ── log zmien ──
     fun addedTrackers(list: String) = f(R.string.change_trackers_added, list)
     fun removedTrackers(list: String) = f(R.string.change_trackers_removed, list)

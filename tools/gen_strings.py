@@ -1572,6 +1572,27 @@ s("tip_21_b",
   "Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.",
   "Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.")
 
+# ── v2.9: novinky s robotom ──
+s("news_button", "Novinky", "What's new", "Neuigkeiten", "Nouveautés", "Novedades", "Novità")
+s("news_next", "Ďalej", "Next", "Weiter", "Suivant", "Siguiente", "Avanti")
+s("news_skip", "Preskočiť", "Skip", "Überspringen", "Passer", "Omitir", "Salta")
+s("news_robot_desc", "Robot plainkit. audit", "plainkit. audit robot", "Roboter von plainkit. audit", "Robot de plainkit. audit", "Robot de plainkit. audit", "Robot di plainkit. audit")
+s("news_hello",
+  "Ahoj, som robot z plainkit. audit. Po každej aktualizácii ti poviem, čo je nové. Ťukni a pokračujem.",
+  "Hi, I'm the plainkit. audit robot. After every update I'll tell you what's new. Tap and I'll go on.",
+  "Hallo, ich bin der Roboter von plainkit. audit. Nach jedem Update erzähle ich dir, was neu ist. Tippe, dann geht's weiter.",
+  "Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l'écran pour continuer.",
+  "Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.",
+  "Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.")
+# PRI KAŽDOM VYDANÍ PREPÍSAŤ: novinky danej verzie, odseky oddelené prázdnym riadkom (\n\n) = jedna bublina
+s("news_text",
+  "Nové vo v2.9: ja. Nájdeš ma aj v Nastaveniach pod „Novinky“.",
+  "New in v2.9: me. You'll also find me in Settings under “What's new”.",
+  "Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.",
+  "Nouveau dans la v2.9 : moi. Tu me retrouves aussi dans les Paramètres, sous « Nouveautés ».",
+  "Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».",
+  "Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».")
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL
 _miss = [k for k in S if k not in ZH]

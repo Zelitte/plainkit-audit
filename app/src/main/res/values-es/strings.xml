@@ -573,6 +573,12 @@
     <string name="tip_20_b">En una red abierta sin contraseña, mejor usa los datos móviles. Las conexiones cifradas resuelven hoy muchos riesgos, pero no todos.</string>
     <string name="tip_21_t">Cargador ajeno: solo carga</string>
     <string name="tip_21_b">Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.</string>
+    <string name="news_button">Novedades</string>
+    <string name="news_next">Siguiente</string>
+    <string name="news_skip">Omitir</string>
+    <string name="news_robot_desc">Robot de plainkit. audit</string>
+    <string name="news_hello">Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.</string>
+    <string name="news_text">Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permiso</item>
         <item quantity="many">%1$d permisos</item>

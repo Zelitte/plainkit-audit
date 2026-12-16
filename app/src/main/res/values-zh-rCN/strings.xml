@@ -573,6 +573,12 @@
     <string name="tip_20_b">在没有密码的开放网络上，最好改用移动数据。如今的加密连接能化解许多风险，但不是全部。</string>
     <string name="tip_21_t">陌生充电口只用于充电</string>
     <string name="tip_21_b">手机连接陌生 USB 接口后询问连接方式时，请保持“仅充电”，不要允许传输数据。</string>
+    <string name="news_button">新功能</string>
+    <string name="news_next">继续</string>
+    <string name="news_skip">跳过</string>
+    <string name="news_robot_desc">plainkit. audit 机器人</string>
+    <string name="news_hello">你好，我是 plainkit. audit 的机器人。每次更新后，我都会告诉你有哪些新内容。轻触屏幕继续。</string>
+    <string name="news_text">v2.9 的新内容：我。你也可以在“设置”中的“新功能”里找到我。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

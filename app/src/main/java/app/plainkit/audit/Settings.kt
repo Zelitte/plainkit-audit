@@ -163,6 +163,12 @@ fun SettingsScreen(
             modifier = Modifier.padding(top = 4.dp)
         )
 
+        // v2.9: novinky s robotom
+        FxOutlinedButton(
+            onClick = { NewsPreview.open = true },
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+        ) { Text(s.newsButton) }
+
         FxOutlinedButton(
             onClick = onShowIntro,
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
