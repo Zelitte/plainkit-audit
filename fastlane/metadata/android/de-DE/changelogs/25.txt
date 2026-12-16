@@ -1,0 +1,5 @@
+🤖 Neuigkeiten vom Roboter und zwei neue Tipps
+* Nach einem Update erzählt dir ein Roboter in einer Sprechblase, was neu ist; später findest du ihn in den Einstellungen unter Neuigkeiten
+* Neuer Tipp: Teile deinen Bildschirm nicht mit jemandem, der dich wegen deines Kontos anruft, und installiere auf seine Anweisung keine Fernwartungs-App
+* Neuer Tipp: Android kann dich vor einem unbekannten Tracker warnen, der sich mit dir bewegt
+* Keine neuen Berechtigungen, weiterhin ohne Internet

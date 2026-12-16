@@ -1,0 +1,5 @@
+🤖 Novedades contadas por un robot y dos consejos nuevos
+* Tras una actualización, un robot te cuenta las novedades en un bocadillo; después lo encuentras en Ajustes, en Novedades
+* Consejo nuevo: no compartas la pantalla con quien te llama por tu cuenta ni instales una app de asistencia remota porque te lo pida
+* Consejo nuevo: Android puede avisarte de un rastreador desconocido que se mueve contigo
+* Sin permisos nuevos, sigue sin internet

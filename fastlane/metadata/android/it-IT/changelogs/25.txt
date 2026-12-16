@@ -1,0 +1,5 @@
+🤖 Le novità raccontate da un robot e due nuovi consigli
+* Dopo un aggiornamento, un robot ti racconta le novità in un fumetto; poi lo trovi nelle Impostazioni, alla voce Novità
+* Nuovo consiglio: non condividere lo schermo con chi ti chiama per il tuo conto e non installare un'app di assistenza remota su sua indicazione
+* Nuovo consiglio: Android può avvisarti di un tracker sconosciuto che si sposta con te
+* Nessun nuovo permesso, sempre senza internet

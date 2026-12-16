@@ -1,0 +1,5 @@
+🤖 Novinky s robotom a dva nové tipy
+* Po aktualizácii ti robot v bubline povie, čo je nové; neskôr ho nájdeš v Nastaveniach pod Novinky
+* Nový tip: obrazovku nezdieľaj s človekom, ktorý ti sám volá kvôli účtu, a neinštaluj na jeho pokyn appku na vzdialenú pomoc
+* Nový tip: Android ťa vie upozorniť na neznámy lokátor, ktorý sa pohybuje s tebou
+* Žiadne nové povolenia, stále bez internetu

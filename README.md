@@ -16,6 +16,7 @@ Offline Android app that shows which known trackers and ad libraries your instal
 - Phone check: looks for signs of spying or tampering, such as abused accessibility access, apps posing as system apps, apps signed with public or test keys, added CA certificates, wireless debugging left on, and apps allowed to change protected settings. It can't prove a phone is hacked or clean.
 - PDF report and CSV export, saved to a file you choose
 - Security tips: advice on things the app can't check by itself, one new tip with each update
+- What's new: after an update, a robot explains the changes in a speech bubble (also in Settings)
 - Works fully offline. Nothing leaves your device.
 
 ## Why trust it
