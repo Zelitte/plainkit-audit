@@ -586,7 +586,7 @@
     <string name="def_home">Pantalla de inicio</string>
     <string name="def_home_what">Muestra la pantalla de inicio y abre las apps.</string>
     <string name="def_ime">Teclado</string>
-    <string name="def_ime_what">Recibe todo lo que escribes, también las contraseñas.</string>
+    <string name="def_ime_what">Puede recopilar todo lo que escribes con él, también las contraseñas.</string>
     <string name="def_assist">Asistente</string>
     <string name="def_assist_what">Cuando lo llamas, puede recibir el contenido de la pantalla y tu voz.</string>
     <string name="def_none">sin configurar</string>

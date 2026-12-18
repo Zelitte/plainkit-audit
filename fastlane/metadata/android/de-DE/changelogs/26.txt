@@ -1,5 +1,5 @@
 🛡️ Wer die Schlüssel zu deinem Telefon hat
-* Neu im Telefon-Check: Du siehst, welche App deine Links öffnet, SMS mit Bankcodes liest, alles bekommt, was du tippst, und welche dein Assistent ist
+* Neu im Telefon-Check: Du siehst, welche App deine Links öffnet, SMS mit Bankcodes liest, welche Tastatur alles erfassen kann, was du tippst, und welche App dein Assistent ist
 * Apps, die mit dem Telefon kamen, mischen sich nicht mehr unter deine eigenen, so findest du das Wichtige schneller
 * 💡 Ein neuer Tipp gegen Betrüger, die sich am Telefon als deine Angehörigen ausgeben
 * Keine neuen Berechtigungen, weiterhin ohne Internet

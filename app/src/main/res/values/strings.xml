@@ -575,7 +575,7 @@
     <string name="tip_21_t">Someone else\'s charger: charging only</string>
     <string name="tip_21_b">When your phone asks what to do after you plug it into an unknown USB port, leave it on “charging only” and don\'t allow data transfer.</string>
     <string name="tip_24_t">Agree on a family safe word</string>
-    <string name="tip_24_b">Scammers pose as a grandchild or a child in trouble, and both the voice and the number can be faked. Agree with your closest family on a word only you know, and when someone unexpectedly asks for money, let the caller say it, don\'t give hints. Safer still: hang up and call the number you have saved.</string>
+    <string name="tip_24_b">Scammers pose as a grandchild or a child in trouble, and both the voice and the number can be faked. Agree with your family on a word only you know, and when someone unexpectedly asks for money, let the caller say it, don\'t give hints. Safer still: hang up and call the number you have saved.</string>
     <string name="def_title">Who holds the keys</string>
     <string name="def_note">Default apps handle sensitive tasks. If you see an app here you didn\'t choose, take a look at it. Audit can\'t tell who set it or when. To change them, search the phone\'s settings for “default apps” (type it into the search field) or check your phone\'s manual.</string>
     <string name="def_browser">Browser</string>
@@ -587,7 +587,7 @@
     <string name="def_home">Home screen</string>
     <string name="def_home_what">Shows the home screen and launches apps.</string>
     <string name="def_ime">Keyboard</string>
-    <string name="def_ime_what">Gets everything you type, including passwords.</string>
+    <string name="def_ime_what">May be able to collect all the text you type with it, including passwords.</string>
     <string name="def_assist">Assistant</string>
     <string name="def_assist_what">When you call it up, it can get the screen content and your voice.</string>
     <string name="def_none">not set</string>

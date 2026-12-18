@@ -573,7 +573,7 @@
     <string name="tip_20_b">Su una rete aperta senza password usa piuttosto i dati mobili. Le connessioni cifrate oggi risolvono molti rischi, ma non tutti.</string>
     <string name="tip_21_t">Caricatore altrui: solo ricarica</string>
     <string name="tip_21_b">Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.</string>
-    <string name="tip_24_t">Concorda una parola d\'ordine in famiglia</string>
+    <string name="tip_24_t">Concorda con i tuoi familiari una parola segreta</string>
     <string name="tip_24_b">I truffatori si fingono nipoti o figli in difficoltà, e voce e numero si possono imitare. Concorda con i tuoi cari una parola che conoscete solo voi e, davanti a una richiesta di soldi inattesa, falla dire a chi chiama, senza suggerimenti. Ancora più sicuro: riattacca e chiama il numero che hai salvato.</string>
     <string name="def_title">Chi ha le chiavi</string>
     <string name="def_note">Le app predefinite svolgono compiti delicati. Se qui vedi un\'app che non hai scelto, dai un\'occhiata. Audit non può sapere chi l\'ha impostata né quando. Per cambiarle, cerca «app predefinite» nelle impostazioni del telefono (scrivilo nel campo di ricerca) o consulta il manuale del telefono.</string>
@@ -586,7 +586,7 @@
     <string name="def_home">Schermata Home</string>
     <string name="def_home_what">Mostra la schermata Home e avvia le app.</string>
     <string name="def_ime">Tastiera</string>
-    <string name="def_ime_what">Riceve tutto ciò che digiti, anche le password.</string>
+    <string name="def_ime_what">Può raccogliere tutto ciò che digiti con essa, anche le password.</string>
     <string name="def_assist">Assistente</string>
     <string name="def_assist_what">Quando lo richiami, può ricevere il contenuto dello schermo e la tua voce.</string>
     <string name="def_none">non impostato</string>

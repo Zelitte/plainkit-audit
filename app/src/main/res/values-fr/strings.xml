@@ -573,8 +573,8 @@
     <string name="tip_20_b">Sur un réseau ouvert sans mot de passe, utilise plutôt les données mobiles. Les connexions chiffrées règlent aujourd\'hui beaucoup de risques, mais pas tous.</string>
     <string name="tip_21_t">Chargeur inconnu : recharge uniquement</string>
     <string name="tip_21_b">Quand le téléphone demande quoi faire après branchement sur un port USB inconnu, laisse « recharge uniquement » et n\'autorise pas le transfert de données.</string>
-    <string name="tip_24_t">Choisis un mot de code familial</string>
-    <string name="tip_24_b">Des escrocs se font passer pour un petit-enfant ou un enfant en détresse, et la voix comme le numéro peuvent être imités. Convenez entre proches d\'un mot que vous seuls connaissez et, face à une demande d\'argent inattendue, laisse l\'appelant le dire, sans l\'aider. Plus sûr encore : raccroche et appelle le numéro enregistré.</string>
+    <string name="tip_24_t">Choisis avec ta famille un mot secret</string>
+    <string name="tip_24_b">Des escrocs se font passer pour un petit-enfant ou un enfant en détresse, et la voix comme le numéro peuvent être imités. Mets-toi d\'accord avec tes proches sur un mot que vous seuls connaissez et, face à une demande d\'argent inattendue, laisse l\'appelant le dire sans l\'aider. Plus sûr encore : raccroche et appelle le numéro enregistré.</string>
     <string name="def_title">Qui détient les clés</string>
     <string name="def_note">Les apps par défaut gèrent des tâches sensibles. Si tu vois ici une app que tu n\'as pas choisie, jette un œil. Audit ne peut pas savoir qui l\'a définie ni quand. Pour les changer, recherche « applis par défaut » dans les paramètres du téléphone (tape-le dans le champ de recherche) ou consulte le manuel du téléphone.</string>
     <string name="def_browser">Navigateur</string>
@@ -586,7 +586,7 @@
     <string name="def_home">Écran d\'accueil</string>
     <string name="def_home_what">Affiche l\'écran d\'accueil et lance les apps.</string>
     <string name="def_ime">Clavier</string>
-    <string name="def_ime_what">Reçoit tout ce que tu tapes, mots de passe compris.</string>
+    <string name="def_ime_what">Peut collecter tout ce que tu tapes avec, y compris les mots de passe.</string>
     <string name="def_assist">Assistant</string>
     <string name="def_assist_what">Quand tu l\'appelles, il peut recevoir le contenu de l\'écran et ta voix.</string>
     <string name="def_none">non défini</string>

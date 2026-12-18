@@ -1,5 +1,5 @@
 🛡️ Kto drží kľúče od tvojho telefónu
-* Nové v Kontrole telefónu: uvidíš, ktorá appka otvára tvoje odkazy, číta SMS s kódmi z banky, dostáva všetko, čo píšeš, a ktorá je tvoj asistent
+* Nové v Kontrole telefónu: uvidíš, ktorá appka otvára tvoje odkazy, číta SMS s kódmi z banky, ktorá klávesnica môže zbierať všetko, čo píšeš, a ktorá je tvoj asistent
 * Appky, ktoré prišli s telefónom, sa už nemiešajú s tými, ktoré si inštaloval ty, takže to podstatné nájdeš rýchlejšie
 * 💡 Nový tip, ako nenaletieť podvodníkom, ktorí sa do telefónu vydávajú za tvojich blízkych
 * Žiadne nové povolenia, stále bez internetu

@@ -586,7 +586,7 @@
     <string name="def_home">Domovská obrazovka</string>
     <string name="def_home_what">Zobrazuje plochu a spúšťa appky.</string>
     <string name="def_ime">Klávesnica</string>
-    <string name="def_ime_what">Dostáva všetko, čo píšeš, aj heslá.</string>
+    <string name="def_ime_what">Môže zbierať všetko, čo na nej píšeš, aj heslá.</string>
     <string name="def_assist">Asistent</string>
     <string name="def_assist_what">Keď ho vyvoláš, môže dostať obsah obrazovky a tvoj hlas.</string>
     <string name="def_none">nenastavené</string>

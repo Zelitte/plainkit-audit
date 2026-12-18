@@ -586,7 +586,7 @@
     <string name="def_home">Startbildschirm</string>
     <string name="def_home_what">Zeigt den Startbildschirm und startet Apps.</string>
     <string name="def_ime">Tastatur</string>
-    <string name="def_ime_what">Bekommt alles, was du tippst, auch Passwörter.</string>
+    <string name="def_ime_what">Kann alles erfassen, was du damit tippst, auch Passwörter.</string>
     <string name="def_assist">Assistent</string>
     <string name="def_assist_what">Wenn du ihn aufrufst, kann er den Bildschirminhalt und deine Stimme bekommen.</string>
     <string name="def_none">nicht festgelegt</string>

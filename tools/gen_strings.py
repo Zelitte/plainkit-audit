@@ -1577,14 +1577,14 @@ s("tip_24_t",
   "Dohodni si s rodinou bezpečnostné heslo",
   "Agree on a family safe word",
   "Vereinbare ein Familien-Codewort",
-  "Choisis un mot de code familial",
+  "Choisis avec ta famille un mot secret",
   "Acuerda una palabra clave con tu familia",
-  "Concorda una parola d'ordine in famiglia")
+  "Concorda con i tuoi familiari una parola segreta")
 s("tip_24_b",
   "Podvodníci sa vydávajú za vnuka či dieťa v núdzi a hlas aj číslo vedia napodobniť. Dohodni si s najbližšími slovo, ktoré poznáte len vy, a pri nečakanej prosbe o peniaze nech ho povie volajúci, nenapovedaj mu. Istejšie je zložiť a zavolať na číslo, ktoré máš uložené.",
-  "Scammers pose as a grandchild or a child in trouble, and both the voice and the number can be faked. Agree with your closest family on a word only you know, and when someone unexpectedly asks for money, let the caller say it, don't give hints. Safer still: hang up and call the number you have saved.",
+  "Scammers pose as a grandchild or a child in trouble, and both the voice and the number can be faked. Agree with your family on a word only you know, and when someone unexpectedly asks for money, let the caller say it, don't give hints. Safer still: hang up and call the number you have saved.",
   "Betrüger geben sich als Enkel oder Kind in Not aus, Stimme und Nummer lassen sich fälschen. Vereinbare mit deinen Nächsten ein Wort, das nur ihr kennt, und lass es bei einer unerwarteten Bitte um Geld den Anrufer sagen, ohne Hinweise. Noch sicherer: auflegen und die gespeicherte Nummer anrufen.",
-  "Des escrocs se font passer pour un petit-enfant ou un enfant en détresse, et la voix comme le numéro peuvent être imités. Convenez entre proches d'un mot que vous seuls connaissez et, face à une demande d'argent inattendue, laisse l'appelant le dire, sans l'aider. Plus sûr encore : raccroche et appelle le numéro enregistré.",
+  "Des escrocs se font passer pour un petit-enfant ou un enfant en détresse, et la voix comme le numéro peuvent être imités. Mets-toi d'accord avec tes proches sur un mot que vous seuls connaissez et, face à une demande d'argent inattendue, laisse l'appelant le dire sans l'aider. Plus sûr encore : raccroche et appelle le numéro enregistré.",
   "Los estafadores se hacen pasar por un nieto o un hijo en apuros, y la voz y el número se pueden imitar. Acuerda con los tuyos una palabra que solo conozcáis vosotros y, ante una petición de dinero inesperada, que la diga quien llama, sin pistas. Aún más seguro: cuelga y llama al número que tienes guardado.",
   "I truffatori si fingono nipoti o figli in difficoltà, e voce e numero si possono imitare. Concorda con i tuoi cari una parola che conoscete solo voi e, davanti a una richiesta di soldi inattesa, falla dire a chi chiama, senza suggerimenti. Ancora più sicuro: riattacca e chiama il numero che hai salvato.")
 
@@ -1606,7 +1606,7 @@ s("def_dialer_what", "Spravuje hovory.", "Handles calls.", "Verwaltet Anrufe.", 
 s("def_home", "Domovská obrazovka", "Home screen", "Startbildschirm", "Écran d'accueil", "Pantalla de inicio", "Schermata Home")
 s("def_home_what", "Zobrazuje plochu a spúšťa appky.", "Shows the home screen and launches apps.", "Zeigt den Startbildschirm und startet Apps.", "Affiche l'écran d'accueil et lance les apps.", "Muestra la pantalla de inicio y abre las apps.", "Mostra la schermata Home e avvia le app.")
 s("def_ime", "Klávesnica", "Keyboard", "Tastatur", "Clavier", "Teclado", "Tastiera")
-s("def_ime_what", "Dostáva všetko, čo píšeš, aj heslá.", "Gets everything you type, including passwords.", "Bekommt alles, was du tippst, auch Passwörter.", "Reçoit tout ce que tu tapes, mots de passe compris.", "Recibe todo lo que escribes, también las contraseñas.", "Riceve tutto ciò che digiti, anche le password.")
+s("def_ime_what", "Môže zbierať všetko, čo na nej píšeš, aj heslá.", "May be able to collect all the text you type with it, including passwords.", "Kann alles erfassen, was du damit tippst, auch Passwörter.", "Peut collecter tout ce que tu tapes avec, y compris les mots de passe.", "Puede recopilar todo lo que escribes con él, también las contraseñas.", "Può raccogliere tutto ciò che digiti con essa, anche le password.")
 s("def_assist", "Asistent", "Assistant", "Assistent", "Assistant", "Asistente", "Assistente")
 s("def_assist_what", "Keď ho vyvoláš, môže dostať obsah obrazovky a tvoj hlas.", "When you call it up, it can get the screen content and your voice.", "Wenn du ihn aufrufst, kann er den Bildschirminhalt und deine Stimme bekommen.", "Quand tu l'appelles, il peut recevoir le contenu de l'écran et ta voix.", "Cuando lo llamas, puede recibir el contenido de la pantalla y tu voz.", "Quando lo richiami, può ricevere il contenuto dello schermo e la tua voce.")
 s("def_none", "nenastavené", "not set", "nicht festgelegt", "non défini", "sin configurar", "non impostato")

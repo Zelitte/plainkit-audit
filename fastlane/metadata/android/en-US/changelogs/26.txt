@@ -1,5 +1,5 @@
 🛡️ Who holds the keys to your phone
-* New in Phone check: see which app opens your links, reads SMS with bank codes, gets everything you type, and which one is your assistant
+* New in Phone check: see which app opens your links, reads SMS with bank codes, which keyboard may collect everything you type, and which app is your assistant
 * Apps that came with the phone no longer mix with the ones you installed, so what matters is quicker to find
 * 💡 A new tip on not falling for scammers who call pretending to be your family
 * No new permissions, still no internet

@@ -1,5 +1,5 @@
 🛡️ Chi ha le chiavi del tuo telefono
-* Novità nel controllo del telefono: vedi quale app apre i tuoi link, legge gli SMS con i codici della banca, riceve tutto ciò che digiti e qual è il tuo assistente
+* Novità nel controllo del telefono: vedi quale app apre i tuoi link, legge gli SMS con i codici della banca, quale tastiera può raccogliere tutto ciò che digiti e quale app è il tuo assistente
 * Le app arrivate con il telefono non si mescolano più con le tue, così trovi prima ciò che conta
 * 💡 Un nuovo consiglio contro i truffatori che chiamano fingendosi tuoi familiari
 * Nessun nuovo permesso, sempre senza internet

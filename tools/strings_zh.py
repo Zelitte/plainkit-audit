@@ -585,7 +585,7 @@ ZH = {
     'def_home': "主屏幕",
     'def_home_what': "显示主屏幕并启动应用。",
     'def_ime': "键盘",
-    'def_ime_what': "会收到你输入的所有内容，包括密码。",
+    'def_ime_what': "可能会收集你用它输入的所有文字，包括密码。",
     'def_assist': "助理",
     'def_assist_what': "当你唤起它时，它可以获取屏幕内容和你的语音。",
     'def_none': "未设置",
