@@ -471,7 +471,7 @@
     <string name="spy_note">这些应用拥有可能被滥用于监视的权限。大多数都有正当理由——手表、密码管理器、自动化工具、键盘。如果你不认识其中某个应用，或者它不是你自己安装的，先不要马上卸载——如果有人在监视你，对方可能会察觉。先和你信任的人商量。Audit 无法确认手机里没有这类东西；它只显示 Android 透露的应用信息。</string>
     <string name="spy_none">没有应用拥有这些权限。</string>
     <string name="spy_no_icon">桌面上没有图标</string>
-    <string name="spy_system">手机自带的系统应用：%1$d</string>
+    <string name="spy_system">手机自带的应用：%1$d</string>
     <string name="spy_non_play">非来自 Google Play</string>
     <string name="why_title">为什么是%1$s：</string>
     <string name="why_ads_granted">包含广告或营销库，同时已授予以下访问权限：%1$s</string>
@@ -573,6 +573,8 @@
     <string name="tip_20_b">在没有密码的开放网络上，最好改用移动数据。如今的加密连接能化解许多风险，但不是全部。</string>
     <string name="tip_21_t">陌生充电口只用于充电</string>
     <string name="tip_21_b">手机连接陌生 USB 接口后询问连接方式时，请保持“仅充电”，不要允许传输数据。</string>
+    <string name="tip_24_t">和家人约定一个安全暗号</string>
+    <string name="tip_24_b">骗子会冒充遇到麻烦的孙子或孩子，声音和号码都可以伪造。和最亲近的人约定一个只有你们知道的词；遇到突如其来的借钱请求时，让来电者说出暗号，不要给提示。更稳妥的做法是：挂断电话，再拨打你保存的号码。</string>
     <string name="def_title">谁掌握着钥匙</string>
     <string name="def_note">默认应用负责处理敏感任务。如果这里有你没有选过的应用，请查看一下。Audit 无法得知是谁、在何时设置的。如需更改，请在手机设置中搜索“默认应用”（在搜索框中输入），或查看手机说明书。</string>
     <string name="def_browser">浏览器</string>
@@ -597,7 +599,7 @@
     <string name="news_skip">跳过</string>
     <string name="news_robot_desc">plainkit. audit 机器人</string>
     <string name="news_hello">你好，我是 plainkit. audit 的机器人。每次更新后，我都会告诉你有哪些新内容。轻触屏幕继续。</string>
-    <string name="news_text">v2.9 的新内容：我。你也可以在“设置”中的“新功能”里找到我。\n\n新增两条安全提示：为什么不要与来电者共享屏幕，以及 Android 如何提醒你注意不明追踪器。</string>
+    <string name="news_text">v2.10 的新内容：手机检查中新增了“谁掌握着钥匙”。你可以看到浏览器、短信、电话、键盘、主屏幕和助理分别默认使用哪个应用。\n\n在“有人可能在监视我吗？”中，手机自带的应用不再与你自己安装的应用混在一起。\n\n还有一条新提示：如何防范冒充你家人打电话的骗子。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

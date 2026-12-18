@@ -1,0 +1,5 @@
+🛡️ Qui détient les clés de ton téléphone
+* Nouveau dans la vérification : vois quelle app ouvre tes liens, lit les SMS avec les codes de ta banque, reçoit tout ce que tu tapes, et laquelle est ton assistant
+* Les apps fournies avec le téléphone ne se mélangent plus avec les tiennes : l'essentiel se trouve plus vite
+* 💡 Un nouveau conseil contre les escrocs qui appellent en se faisant passer pour tes proches
+* Aucune nouvelle autorisation, toujours sans internet

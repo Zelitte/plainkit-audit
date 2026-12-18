@@ -471,7 +471,7 @@
     <string name="spy_note">Tieto appky majú právomoci, ktoré sa dajú zneužiť na sledovanie. Väčšina z nich má legitímny dôvod — hodinky, správca hesiel, automatizácia, klávesnica. Ak niektorú nepoznáš alebo si ju sám neinštaloval, neodinštalovávaj ju hneď — ak ťa niekto sleduje, môže si to všimnúť. Najprv sa poraď s niekým, komu dôveruješ. Audit nevie potvrdiť, že v telefóne nič také nie je; ukazuje len to, čo Android o appkách prezradí.</string>
     <string name="spy_none">Žiadna appka nemá tieto právomoci.</string>
     <string name="spy_no_icon">bez ikony na ploche</string>
-    <string name="spy_system">systémové appky, ktoré prišli s telefónom: %1$d</string>
+    <string name="spy_system">appky, ktoré prišli s telefónom: %1$d</string>
     <string name="spy_non_play">mimo Google Play</string>
     <string name="why_title">Prečo %1$s:</string>
     <string name="why_ads_granted">reklamná alebo marketingová knižnica a zároveň udelený prístup %1$s</string>
@@ -573,6 +573,8 @@
     <string name="tip_20_b">Na otvorenej sieti bez hesla radšej použi mobilné dáta. Šifrované spojenie dnes veľa rizík rieši, ale nie všetky.</string>
     <string name="tip_21_t">Cudzia nabíjačka len na nabíjanie</string>
     <string name="tip_21_b">Keď sa telefón po pripojení k cudziemu USB spýta, čo s pripojením, nechaj „len nabíjanie“ a prenos údajov nepovoľuj.</string>
+    <string name="tip_24_t">Dohodni si s rodinou bezpečnostné heslo</string>
+    <string name="tip_24_b">Podvodníci sa vydávajú za vnuka či dieťa v núdzi a hlas aj číslo vedia napodobniť. Dohodni si s najbližšími slovo, ktoré poznáte len vy, a pri nečakanej prosbe o peniaze nech ho povie volajúci, nenapovedaj mu. Istejšie je zložiť a zavolať na číslo, ktoré máš uložené.</string>
     <string name="def_title">Kto drží kľúče</string>
     <string name="def_note">Predvolené appky vybavujú citlivé úlohy. Ak tu vidíš appku, ktorú si nevyberal, pozri si ju. Audit nevie zistiť, kto a kedy ju nastavil. Zmeniť ich môžeš v nastaveniach telefónu: vyhľadaj „predvolené aplikácie“ (napíš to do vyhľadávacieho políčka) alebo pozri návod k telefónu.</string>
     <string name="def_browser">Prehliadač</string>
@@ -597,7 +599,7 @@
     <string name="news_skip">Preskočiť</string>
     <string name="news_robot_desc">Robot plainkit. audit</string>
     <string name="news_hello">Ahoj, som robot z plainkit. audit. Po každej aktualizácii ti poviem, čo je nové. Ťukni a pokračujem.</string>
-    <string name="news_text">Nové vo v2.9: ja. Nájdeš ma aj v Nastaveniach pod „Novinky“.\n\nPribudli dva tipy na bezpečnosť: prečo nezdieľať obrazovku s volajúcim a ako ťa Android upozorní na neznámy lokátor.</string>
+    <string name="news_text">Nové vo v2.10: v Kontrole telefónu pribudlo „Kto drží kľúče“. Uvidíš, ktorá appka je predvolená pre prehliadač, SMS, telefón, klávesnicu, domovskú obrazovku a asistenta.\n\nAppky, ktoré prišli s telefónom, sa v „Môže ma niekto sledovať?“ už nemiešajú s tými, ktoré si inštaloval ty.\n\nA nový tip: ako sa brániť podvodníkom, ktorí sa do telefónu vydávajú za tvojich blízkych.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d povolenie</item>
         <item quantity="few">%1$d povolenia</item>

@@ -907,7 +907,7 @@ s("spy_note",
   "Queste app hanno accessi che si possono sfruttare per spiare. La maggior parte ha un motivo legittimo: smartwatch, gestore di password, automazione, tastiera. Se non ne riconosci una o non l'hai installata tu, non disinstallarla subito: se qualcuno ti sorveglia, potrebbe accorgersene. Parlane prima con una persona di cui ti fidi. Audit non può confermare che sul telefono non ci sia nulla del genere; mostra solo ciò che Android rivela sulle app.")
 s("spy_none", "Žiadna appka nemá tieto právomoci.", "No app has these powers.", "Keine App hat diese Befugnisse.", "Aucune app n'a ces accès.", "Ninguna app tiene estos permisos.", "Nessuna app ha questi accessi.")
 s("spy_no_icon", "bez ikony na ploche", "no icon on the home screen", "kein Symbol auf dem Startbildschirm", "pas d'icône sur l'écran d'accueil", "sin icono en la pantalla de inicio", "nessuna icona nella schermata Home")
-s("spy_system", "systémové appky, ktoré prišli s telefónom: %1$d", "system apps that came with the phone: %1$d", "System-Apps, die mit dem Telefon kamen: %1$d", "apps système fournies avec le téléphone : %1$d", "apps del sistema que venían con el teléfono: %1$d", "app di sistema arrivate con il telefono: %1$d")
+s("spy_system", "appky, ktoré prišli s telefónom: %1$d", "apps that came with the phone: %1$d", "Apps, die mit dem Telefon kamen: %1$d", "apps fournies avec le téléphone : %1$d", "apps que venían con el teléfono: %1$d", "app arrivate con il telefono: %1$d")
 s("spy_non_play", "mimo Google Play", "not from Google Play", "nicht aus Google Play", "hors Google Play", "fuera de Google Play", "non da Google Play")
 
 # ── v2.4: vysvetlivka k štítku (ťuknutie na POZOR / VŠIMNI SI / INFO / OK) ──
@@ -1572,6 +1572,22 @@ s("tip_21_b",
   "Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.",
   "Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.")
 
+# ── v2.10: tip 24 (zdroje v audit-tipy.md) ──
+s("tip_24_t",
+  "Dohodni si s rodinou bezpečnostné heslo",
+  "Agree on a family safe word",
+  "Vereinbare ein Familien-Codewort",
+  "Choisis un mot de code familial",
+  "Acuerda una palabra clave con tu familia",
+  "Concorda una parola d'ordine in famiglia")
+s("tip_24_b",
+  "Podvodníci sa vydávajú za vnuka či dieťa v núdzi a hlas aj číslo vedia napodobniť. Dohodni si s najbližšími slovo, ktoré poznáte len vy, a pri nečakanej prosbe o peniaze nech ho povie volajúci, nenapovedaj mu. Istejšie je zložiť a zavolať na číslo, ktoré máš uložené.",
+  "Scammers pose as a grandchild or a child in trouble, and both the voice and the number can be faked. Agree with your closest family on a word only you know, and when someone unexpectedly asks for money, let the caller say it, don't give hints. Safer still: hang up and call the number you have saved.",
+  "Betrüger geben sich als Enkel oder Kind in Not aus, Stimme und Nummer lassen sich fälschen. Vereinbare mit deinen Nächsten ein Wort, das nur ihr kennt, und lass es bei einer unerwarteten Bitte um Geld den Anrufer sagen, ohne Hinweise. Noch sicherer: auflegen und die gespeicherte Nummer anrufen.",
+  "Des escrocs se font passer pour un petit-enfant ou un enfant en détresse, et la voix comme le numéro peuvent être imités. Convenez entre proches d'un mot que vous seuls connaissez et, face à une demande d'argent inattendue, laisse l'appelant le dire, sans l'aider. Plus sûr encore : raccroche et appelle le numéro enregistré.",
+  "Los estafadores se hacen pasar por un nieto o un hijo en apuros, y la voz y el número se pueden imitar. Acuerda con los tuyos una palabra que solo conozcáis vosotros y, ante una petición de dinero inesperada, que la diga quien llama, sin pistas. Aún más seguro: cuelga y llama al número que tienes guardado.",
+  "I truffatori si fingono nipoti o figli in difficoltà, e voce e numero si possono imitare. Concorda con i tuoi cari una parola che conoscete solo voi e, davanti a una richiesta di soldi inattesa, falla dire a chi chiama, senza suggerimenti. Ancora più sicuro: riattacca e chiama il numero che hai salvato.")
+
 # ── v2.10: Kto drží kľúče (predvolené appky) ──
 s("def_title", "Kto drží kľúče", "Who holds the keys", "Wer die Schlüssel hat", "Qui détient les clés", "Quién tiene las llaves", "Chi ha le chiavi")
 s("def_note",
@@ -1639,12 +1655,12 @@ s("news_hello",
   "Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.")
 # PRI KAŽDOM VYDANÍ PREPÍSAŤ: novinky danej verzie, odseky oddelené prázdnym riadkom (\n\n) = jedna bublina
 s("news_text",
-  "Nové vo v2.9: ja. Nájdeš ma aj v Nastaveniach pod „Novinky“.\n\nPribudli dva tipy na bezpečnosť: prečo nezdieľať obrazovku s volajúcim a ako ťa Android upozorní na neznámy lokátor.",
-  "New in v2.9: me. You'll also find me in Settings under “What's new”.\n\nTwo new security tips: why not to share your screen with a caller, and how Android warns you about an unknown tracker.",
-  "Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.\n\nZwei neue Sicherheitstipps: warum du deinen Bildschirm nicht mit Anrufern teilen solltest und wie Android dich vor unbekannten Trackern warnt.",
-  "Nouveau dans la v2.9 : moi. Tu me retrouves aussi dans les Paramètres, sous « Nouveautés ».\n\nDeux nouveaux conseils de sécurité : pourquoi ne pas partager ton écran avec un appelant, et comment Android t'avertit d'un traceur inconnu.",
-  "Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».\n\nDos consejos de seguridad nuevos: por qué no compartir la pantalla con quien te llama y cómo Android te avisa de un rastreador desconocido.",
-  "Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».\n\nDue nuovi consigli di sicurezza: perché non condividere lo schermo con chi ti chiama e come Android ti avvisa di un tracker sconosciuto.")
+  "Nové vo v2.10: v Kontrole telefónu pribudlo „Kto drží kľúče“. Uvidíš, ktorá appka je predvolená pre prehliadač, SMS, telefón, klávesnicu, domovskú obrazovku a asistenta.\n\nAppky, ktoré prišli s telefónom, sa v „Môže ma niekto sledovať?“ už nemiešajú s tými, ktoré si inštaloval ty.\n\nA nový tip: ako sa brániť podvodníkom, ktorí sa do telefónu vydávajú za tvojich blízkych.",
+  "New in v2.10: Phone check now has “Who holds the keys”. You'll see which app is the default for the browser, SMS, phone, keyboard, home screen and assistant.\n\nIn “Could someone be spying on me?”, apps that came with the phone no longer mix with the ones you installed yourself.\n\nAnd a new tip: how to protect yourself from scammers who call pretending to be your family.",
+  "Neu in v2.10: Im Telefon-Check gibt es jetzt „Wer die Schlüssel hat“. Du siehst, welche App Standard für Browser, SMS, Telefon, Tastatur, Startbildschirm und Assistent ist.\n\nUnter „Kann mich jemand überwachen?“ mischen sich Apps, die mit dem Telefon kamen, nicht mehr unter die, die du selbst installiert hast.\n\nUnd ein neuer Tipp: wie du dich vor Betrügern schützt, die sich am Telefon als deine Angehörigen ausgeben.",
+  "Nouveau dans la v2.10 : la vérification du téléphone propose « Qui détient les clés ». Tu vois quelle app est utilisée par défaut pour le navigateur, les SMS, le téléphone, le clavier, l'écran d'accueil et l'assistant.\n\nDans « Quelqu'un peut-il m'espionner ? », les apps fournies avec le téléphone ne se mélangent plus avec celles que tu as installées.\n\nEt un nouveau conseil : comment te protéger des escrocs qui appellent en se faisant passer pour tes proches.",
+  "Novedad en la v2.10: la revisión del teléfono incluye «Quién tiene las llaves». Verás qué app es la predeterminada para el navegador, los SMS, el teléfono, el teclado, la pantalla de inicio y el asistente.\n\nEn «¿Alguien podría espiarme?», las apps que venían con el teléfono ya no se mezclan con las que instalaste tú.\n\nY un consejo nuevo: cómo protegerte de los estafadores que llaman haciéndose pasar por tu familia.",
+  "Novità della v2.10: il controllo del telefono ora ha «Chi ha le chiavi». Vedi quale app è predefinita per browser, SMS, telefono, tastiera, schermata Home e assistente.\n\nIn «Qualcuno potrebbe spiarmi?», le app arrivate con il telefono non si mescolano più con quelle che hai installato tu.\n\nE un nuovo consiglio: come difenderti dai truffatori che chiamano fingendosi tuoi familiari.")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL

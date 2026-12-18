@@ -471,7 +471,7 @@
     <string name="spy_note">Ces apps ont des accès qui peuvent servir à espionner. La plupart ont une raison légitime — montre connectée, gestionnaire de mots de passe, automatisation, clavier. Si tu ne reconnais pas l\'une d\'elles ou si tu ne l\'as pas installée toi-même, ne la désinstalle pas tout de suite — si quelqu\'un te surveille, il pourrait le remarquer. Parles-en d\'abord à une personne de confiance. Audit ne peut pas confirmer qu\'il n\'y a rien de tel sur le téléphone ; il montre seulement ce qu\'Android révèle sur les apps.</string>
     <string name="spy_none">Aucune app n\'a ces accès.</string>
     <string name="spy_no_icon">pas d\'icône sur l\'écran d\'accueil</string>
-    <string name="spy_system">apps système fournies avec le téléphone : %1$d</string>
+    <string name="spy_system">apps fournies avec le téléphone : %1$d</string>
     <string name="spy_non_play">hors Google Play</string>
     <string name="why_title">Pourquoi %1$s :</string>
     <string name="why_ads_granted">une bibliothèque publicitaire ou marketing, et en même temps un accès accordé à : %1$s</string>
@@ -573,6 +573,8 @@
     <string name="tip_20_b">Sur un réseau ouvert sans mot de passe, utilise plutôt les données mobiles. Les connexions chiffrées règlent aujourd\'hui beaucoup de risques, mais pas tous.</string>
     <string name="tip_21_t">Chargeur inconnu : recharge uniquement</string>
     <string name="tip_21_b">Quand le téléphone demande quoi faire après branchement sur un port USB inconnu, laisse « recharge uniquement » et n\'autorise pas le transfert de données.</string>
+    <string name="tip_24_t">Choisis un mot de code familial</string>
+    <string name="tip_24_b">Des escrocs se font passer pour un petit-enfant ou un enfant en détresse, et la voix comme le numéro peuvent être imités. Convenez entre proches d\'un mot que vous seuls connaissez et, face à une demande d\'argent inattendue, laisse l\'appelant le dire, sans l\'aider. Plus sûr encore : raccroche et appelle le numéro enregistré.</string>
     <string name="def_title">Qui détient les clés</string>
     <string name="def_note">Les apps par défaut gèrent des tâches sensibles. Si tu vois ici une app que tu n\'as pas choisie, jette un œil. Audit ne peut pas savoir qui l\'a définie ni quand. Pour les changer, recherche « applis par défaut » dans les paramètres du téléphone (tape-le dans le champ de recherche) ou consulte le manuel du téléphone.</string>
     <string name="def_browser">Navigateur</string>
@@ -597,7 +599,7 @@
     <string name="news_skip">Passer</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l\'écran pour continuer.</string>
-    <string name="news_text">Nouveau dans la v2.9 : moi. Tu me retrouves aussi dans les Paramètres, sous « Nouveautés ».\n\nDeux nouveaux conseils de sécurité : pourquoi ne pas partager ton écran avec un appelant, et comment Android t\'avertit d\'un traceur inconnu.</string>
+    <string name="news_text">Nouveau dans la v2.10 : la vérification du téléphone propose « Qui détient les clés ». Tu vois quelle app est utilisée par défaut pour le navigateur, les SMS, le téléphone, le clavier, l\'écran d\'accueil et l\'assistant.\n\nDans « Quelqu\'un peut-il m\'espionner ? », les apps fournies avec le téléphone ne se mélangent plus avec celles que tu as installées.\n\nEt un nouveau conseil : comment te protéger des escrocs qui appellent en se faisant passer pour tes proches.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorisation</item>
         <item quantity="many">%1$d autorisations</item>

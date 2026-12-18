@@ -471,7 +471,7 @@
     <string name="spy_note">Estas apps tienen permisos que se pueden usar para espiar. La mayoría tiene un motivo legítimo: reloj, gestor de contraseñas, automatización, teclado. Si no reconoces alguna o no la instalaste tú, no la desinstales enseguida: si alguien te vigila, podría notarlo. Primero habla con alguien de confianza. Audit no puede confirmar que no haya nada así en el teléfono; solo muestra lo que Android revela sobre las apps.</string>
     <string name="spy_none">Ninguna app tiene estos permisos.</string>
     <string name="spy_no_icon">sin icono en la pantalla de inicio</string>
-    <string name="spy_system">apps del sistema que venían con el teléfono: %1$d</string>
+    <string name="spy_system">apps que venían con el teléfono: %1$d</string>
     <string name="spy_non_play">fuera de Google Play</string>
     <string name="why_title">Por qué %1$s:</string>
     <string name="why_ads_granted">una biblioteca de anuncios o marketing y, a la vez, acceso concedido a: %1$s</string>
@@ -573,6 +573,8 @@
     <string name="tip_20_b">En una red abierta sin contraseña, mejor usa los datos móviles. Las conexiones cifradas resuelven hoy muchos riesgos, pero no todos.</string>
     <string name="tip_21_t">Cargador ajeno: solo carga</string>
     <string name="tip_21_b">Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.</string>
+    <string name="tip_24_t">Acuerda una palabra clave con tu familia</string>
+    <string name="tip_24_b">Los estafadores se hacen pasar por un nieto o un hijo en apuros, y la voz y el número se pueden imitar. Acuerda con los tuyos una palabra que solo conozcáis vosotros y, ante una petición de dinero inesperada, que la diga quien llama, sin pistas. Aún más seguro: cuelga y llama al número que tienes guardado.</string>
     <string name="def_title">Quién tiene las llaves</string>
     <string name="def_note">Las apps predeterminadas se encargan de tareas delicadas. Si ves aquí una app que no elegiste, échale un vistazo. Audit no puede saber quién la configuró ni cuándo. Para cambiarlas, busca «aplicaciones predeterminadas» en los ajustes del teléfono (escríbelo en el campo de búsqueda) o consulta el manual del teléfono.</string>
     <string name="def_browser">Navegador</string>
@@ -597,7 +599,7 @@
     <string name="news_skip">Omitir</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.</string>
-    <string name="news_text">Novedad en la v2.9: yo. También me encuentras en Ajustes, en «Novedades».\n\nDos consejos de seguridad nuevos: por qué no compartir la pantalla con quien te llama y cómo Android te avisa de un rastreador desconocido.</string>
+    <string name="news_text">Novedad en la v2.10: la revisión del teléfono incluye «Quién tiene las llaves». Verás qué app es la predeterminada para el navegador, los SMS, el teléfono, el teclado, la pantalla de inicio y el asistente.\n\nEn «¿Alguien podría espiarme?», las apps que venían con el teléfono ya no se mezclan con las que instalaste tú.\n\nY un consejo nuevo: cómo protegerte de los estafadores que llaman haciéndose pasar por tu familia.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permiso</item>
         <item quantity="many">%1$d permisos</item>

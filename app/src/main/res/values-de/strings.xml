@@ -471,7 +471,7 @@
     <string name="spy_note">Diese Apps haben Befugnisse, die sich zum Überwachen missbrauchen lassen. Die meisten haben einen legitimen Grund — Smartwatch, Passwortmanager, Automatisierung, Tastatur. Wenn du eine nicht kennst oder sie nicht selbst installiert hast, deinstalliere sie nicht sofort — falls dich jemand überwacht, könnte er es bemerken. Sprich zuerst mit jemandem, dem du vertraust. Audit kann nicht bestätigen, dass nichts dergleichen auf dem Telefon ist; es zeigt nur, was Android über Apps verrät.</string>
     <string name="spy_none">Keine App hat diese Befugnisse.</string>
     <string name="spy_no_icon">kein Symbol auf dem Startbildschirm</string>
-    <string name="spy_system">System-Apps, die mit dem Telefon kamen: %1$d</string>
+    <string name="spy_system">Apps, die mit dem Telefon kamen: %1$d</string>
     <string name="spy_non_play">nicht aus Google Play</string>
     <string name="why_title">Warum %1$s:</string>
     <string name="why_ads_granted">eine Werbe- oder Marketingbibliothek und zugleich erteilter Zugriff auf: %1$s</string>
@@ -573,6 +573,8 @@
     <string name="tip_20_b">In einem offenen Netz ohne Passwort nutze lieber mobile Daten. Verschlüsselte Verbindungen lösen heute viele Risiken, aber nicht alle.</string>
     <string name="tip_21_t">Fremdes Ladegerät: nur laden</string>
     <string name="tip_21_b">Wenn das Telefon nach dem Anschließen an einen fremden USB-Anschluss fragt, was es tun soll, lass „nur laden“ und erlaube keine Datenübertragung.</string>
+    <string name="tip_24_t">Vereinbare ein Familien-Codewort</string>
+    <string name="tip_24_b">Betrüger geben sich als Enkel oder Kind in Not aus, Stimme und Nummer lassen sich fälschen. Vereinbare mit deinen Nächsten ein Wort, das nur ihr kennt, und lass es bei einer unerwarteten Bitte um Geld den Anrufer sagen, ohne Hinweise. Noch sicherer: auflegen und die gespeicherte Nummer anrufen.</string>
     <string name="def_title">Wer die Schlüssel hat</string>
     <string name="def_note">Standard-Apps erledigen heikle Aufgaben. Wenn du hier eine App siehst, die du nicht ausgewählt hast, sieh sie dir an. Audit kann nicht feststellen, wer sie wann eingestellt hat. Ändern kannst du sie in den Einstellungen des Telefons: Suche nach „Standard-Apps“ (ins Suchfeld eingeben) oder sieh in der Anleitung deines Telefons nach.</string>
     <string name="def_browser">Browser</string>
@@ -597,7 +599,7 @@
     <string name="news_skip">Überspringen</string>
     <string name="news_robot_desc">Roboter von plainkit. audit</string>
     <string name="news_hello">Hallo, ich bin der Roboter von plainkit. audit. Nach jedem Update erzähle ich dir, was neu ist. Tippe, dann geht\'s weiter.</string>
-    <string name="news_text">Neu in v2.9: ich. Du findest mich auch in den Einstellungen unter „Neuigkeiten“.\n\nZwei neue Sicherheitstipps: warum du deinen Bildschirm nicht mit Anrufern teilen solltest und wie Android dich vor unbekannten Trackern warnt.</string>
+    <string name="news_text">Neu in v2.10: Im Telefon-Check gibt es jetzt „Wer die Schlüssel hat“. Du siehst, welche App Standard für Browser, SMS, Telefon, Tastatur, Startbildschirm und Assistent ist.\n\nUnter „Kann mich jemand überwachen?“ mischen sich Apps, die mit dem Telefon kamen, nicht mehr unter die, die du selbst installiert hast.\n\nUnd ein neuer Tipp: wie du dich vor Betrügern schützt, die sich am Telefon als deine Angehörigen ausgeben.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d Berechtigung</item>
         <item quantity="other">%1$d Berechtigungen</item>

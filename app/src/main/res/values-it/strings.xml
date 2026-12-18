@@ -471,7 +471,7 @@
     <string name="spy_note">Queste app hanno accessi che si possono sfruttare per spiare. La maggior parte ha un motivo legittimo: smartwatch, gestore di password, automazione, tastiera. Se non ne riconosci una o non l\'hai installata tu, non disinstallarla subito: se qualcuno ti sorveglia, potrebbe accorgersene. Parlane prima con una persona di cui ti fidi. Audit non può confermare che sul telefono non ci sia nulla del genere; mostra solo ciò che Android rivela sulle app.</string>
     <string name="spy_none">Nessuna app ha questi accessi.</string>
     <string name="spy_no_icon">nessuna icona nella schermata Home</string>
-    <string name="spy_system">app di sistema arrivate con il telefono: %1$d</string>
+    <string name="spy_system">app arrivate con il telefono: %1$d</string>
     <string name="spy_non_play">non da Google Play</string>
     <string name="why_title">Perché %1$s:</string>
     <string name="why_ads_granted">una libreria pubblicitaria o di marketing e, insieme, accesso concesso a: %1$s</string>
@@ -573,6 +573,8 @@
     <string name="tip_20_b">Su una rete aperta senza password usa piuttosto i dati mobili. Le connessioni cifrate oggi risolvono molti rischi, ma non tutti.</string>
     <string name="tip_21_t">Caricatore altrui: solo ricarica</string>
     <string name="tip_21_b">Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.</string>
+    <string name="tip_24_t">Concorda una parola d\'ordine in famiglia</string>
+    <string name="tip_24_b">I truffatori si fingono nipoti o figli in difficoltà, e voce e numero si possono imitare. Concorda con i tuoi cari una parola che conoscete solo voi e, davanti a una richiesta di soldi inattesa, falla dire a chi chiama, senza suggerimenti. Ancora più sicuro: riattacca e chiama il numero che hai salvato.</string>
     <string name="def_title">Chi ha le chiavi</string>
     <string name="def_note">Le app predefinite svolgono compiti delicati. Se qui vedi un\'app che non hai scelto, dai un\'occhiata. Audit non può sapere chi l\'ha impostata né quando. Per cambiarle, cerca «app predefinite» nelle impostazioni del telefono (scrivilo nel campo di ricerca) o consulta il manuale del telefono.</string>
     <string name="def_browser">Browser</string>
@@ -597,7 +599,7 @@
     <string name="news_skip">Salta</string>
     <string name="news_robot_desc">Robot di plainkit. audit</string>
     <string name="news_hello">Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.</string>
-    <string name="news_text">Novità della v2.9: io. Mi trovi anche nelle Impostazioni, alla voce «Novità».\n\nDue nuovi consigli di sicurezza: perché non condividere lo schermo con chi ti chiama e come Android ti avvisa di un tracker sconosciuto.</string>
+    <string name="news_text">Novità della v2.10: il controllo del telefono ora ha «Chi ha le chiavi». Vedi quale app è predefinita per browser, SMS, telefono, tastiera, schermata Home e assistente.\n\nIn «Qualcuno potrebbe spiarmi?», le app arrivate con il telefono non si mescolano più con quelle che hai installato tu.\n\nE un nuovo consiglio: come difenderti dai truffatori che chiamano fingendosi tuoi familiari.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorizzazione</item>
         <item quantity="many">%1$d autorizzazioni</item>
