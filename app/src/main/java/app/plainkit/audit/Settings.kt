@@ -584,7 +584,7 @@ private fun debugDefaultsReport(ctx: android.content.Context): String {
         }
         val upd = a.flags and android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0
         val factory = runCatching {
-            pm.getPackageInfo(pkg, android.content.pm.PackageManager.MATCH_FACTORY_ONLY); true
+            pm.getPackageInfo(pkg, 0x00200000 /* MATCH_FACTORY_ONLY, skrytá konštanta */); true
         }.getOrDefault(false)
         val sigSys = runCatching { signerShas(pm, pkg).any { it in sys } }.getOrDefault(false)
         val dir = a.sourceDir?.split('/')?.take(3)?.joinToString("/") ?: "?"
