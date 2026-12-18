@@ -286,8 +286,8 @@ internal fun writePdfReport(ctx: Context, out: OutputStream, d: ReportData, s: S
     w.heading(s.spyTitle)
     w.para(s.spyNote, small, after = 6f)
     val spy = spyRows(ctx, d.apps, s)
-    val userSpy = spy.filter { !it.app.isSystem }
-    val sysSpy = spy.count { it.app.isSystem }
+    val userSpy = spy.filter { !it.inPhoneGroup }
+    val sysSpy = spy.count { it.inPhoneGroup }
     if (spy.isEmpty()) w.para(s.spyNone, body)
     else if (userSpy.isEmpty()) w.para(s.pdfSpyOnlySystem, body)
     for (r in userSpy) {

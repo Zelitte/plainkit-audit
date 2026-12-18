@@ -1572,6 +1572,29 @@ s("tip_21_b",
   "Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.",
   "Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.")
 
+# ── v2.10: Kto drží kľúče (predvolené appky) ──
+s("def_title", "Kto drží kľúče", "Who holds the keys", "Wer die Schlüssel hat", "Qui détient les clés", "Quién tiene las llaves", "Chi ha le chiavi")
+s("def_note",
+  "Predvolené appky vybavujú citlivé úlohy. Ak tu vidíš appku, ktorú si nevyberal, pozri si ju. Audit nevie zistiť, kto a kedy ju nastavil. Zmeniť ich môžeš v nastaveniach telefónu: vyhľadaj „predvolené aplikácie“ (napíš to do vyhľadávacieho políčka) alebo pozri návod k telefónu.",
+  "Default apps handle sensitive tasks. If you see an app here you didn't choose, take a look at it. Audit can't tell who set it or when. To change them, search the phone's settings for “default apps” (type it into the search field) or check your phone's manual.",
+  "Standard-Apps erledigen heikle Aufgaben. Wenn du hier eine App siehst, die du nicht ausgewählt hast, sieh sie dir an. Audit kann nicht feststellen, wer sie wann eingestellt hat. Ändern kannst du sie in den Einstellungen des Telefons: Suche nach „Standard-Apps“ (ins Suchfeld eingeben) oder sieh in der Anleitung deines Telefons nach.",
+  "Les apps par défaut gèrent des tâches sensibles. Si tu vois ici une app que tu n'as pas choisie, jette un œil. Audit ne peut pas savoir qui l'a définie ni quand. Pour les changer, recherche « applis par défaut » dans les paramètres du téléphone (tape-le dans le champ de recherche) ou consulte le manuel du téléphone.",
+  "Las apps predeterminadas se encargan de tareas delicadas. Si ves aquí una app que no elegiste, échale un vistazo. Audit no puede saber quién la configuró ni cuándo. Para cambiarlas, busca «aplicaciones predeterminadas» en los ajustes del teléfono (escríbelo en el campo de búsqueda) o consulta el manual del teléfono.",
+  "Le app predefinite svolgono compiti delicati. Se qui vedi un'app che non hai scelto, dai un'occhiata. Audit non può sapere chi l'ha impostata né quando. Per cambiarle, cerca «app predefinite» nelle impostazioni del telefono (scrivilo nel campo di ricerca) o consulta il manuale del telefono.")
+s("def_browser", "Prehliadač", "Browser", "Browser", "Navigateur", "Navegador", "Browser")
+s("def_browser_what", "Otvára odkazy z iných appiek.", "Opens links from other apps.", "Öffnet Links aus anderen Apps.", "Ouvre les liens venant d'autres apps.", "Abre los enlaces de otras apps.", "Apre i link delle altre app.")
+s("def_sms", "SMS", "SMS", "SMS", "SMS", "SMS", "SMS")
+s("def_sms_what", "Prijíma a odosiela SMS, aj kódy z banky.", "Receives and sends SMS, including codes from your bank.", "Empfängt und sendet SMS, auch Codes deiner Bank.", "Reçoit et envoie les SMS, y compris les codes de ta banque.", "Recibe y envía SMS, también los códigos del banco.", "Riceve e invia gli SMS, anche i codici della banca.")
+s("def_dialer", "Telefón", "Phone", "Telefon", "Téléphone", "Teléfono", "Telefono")
+s("def_dialer_what", "Spravuje hovory.", "Handles calls.", "Verwaltet Anrufe.", "Gère les appels.", "Gestiona las llamadas.", "Gestisce le chiamate.")
+s("def_home", "Domovská obrazovka", "Home screen", "Startbildschirm", "Écran d'accueil", "Pantalla de inicio", "Schermata Home")
+s("def_home_what", "Zobrazuje plochu a spúšťa appky.", "Shows the home screen and launches apps.", "Zeigt den Startbildschirm und startet Apps.", "Affiche l'écran d'accueil et lance les apps.", "Muestra la pantalla de inicio y abre las apps.", "Mostra la schermata Home e avvia le app.")
+s("def_ime", "Klávesnica", "Keyboard", "Tastatur", "Clavier", "Teclado", "Tastiera")
+s("def_ime_what", "Dostáva všetko, čo píšeš, aj heslá.", "Gets everything you type, including passwords.", "Bekommt alles, was du tippst, auch Passwörter.", "Reçoit tout ce que tu tapes, mots de passe compris.", "Recibe todo lo que escribes, también las contraseñas.", "Riceve tutto ciò che digiti, anche le password.")
+s("def_assist", "Asistent", "Assistant", "Assistent", "Assistant", "Asistente", "Assistente")
+s("def_assist_what", "Keď ho vyvoláš, môže dostať obsah obrazovky a tvoj hlas.", "When you call it up, it can get the screen content and your voice.", "Wenn du ihn aufrufst, kann er den Bildschirminhalt und deine Stimme bekommen.", "Quand tu l'appelles, il peut recevoir le contenu de l'écran et ta voix.", "Cuando lo llamas, puede recibir el contenido de la pantalla y tu voz.", "Quando lo richiami, può ricevere il contenuto dello schermo e la tua voce.")
+s("def_none", "nenastavené", "not set", "nicht festgelegt", "non défini", "sin configurar", "non impostato")
+
 # ── v2.9: tipy 22–23 (zdroje v audit-tipy.md) ──
 s("tip_22_t",
   "Obrazovku nezdieľaj s volajúcim",

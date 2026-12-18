@@ -756,6 +756,22 @@ class S(context: Context, val lang: Lang) {
     val tipNext = str(R.string.tip_next)
     val tipClose = str(R.string.tip_close)
 
+    // ── v2.10 ──
+    val defTitle = str(R.string.def_title)
+    val defNote = str(R.string.def_note)
+    val defBrowser = str(R.string.def_browser)
+    val defBrowserWhat = str(R.string.def_browser_what)
+    val defSms = str(R.string.def_sms)
+    val defSmsWhat = str(R.string.def_sms_what)
+    val defDialer = str(R.string.def_dialer)
+    val defDialerWhat = str(R.string.def_dialer_what)
+    val defHome = str(R.string.def_home)
+    val defHomeWhat = str(R.string.def_home_what)
+    val defIme = str(R.string.def_ime)
+    val defImeWhat = str(R.string.def_ime_what)
+    val defAssist = str(R.string.def_assist)
+    val defAssistWhat = str(R.string.def_assist_what)
+    val defNone = str(R.string.def_none)
     // ── v2.9 ──
     val newsButton = str(R.string.news_button)
     val newsNext = str(R.string.news_next)

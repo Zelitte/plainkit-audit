@@ -267,15 +267,35 @@ internal class SpyRow(
     val nonPlay: Boolean,
     // v2.6: služba dostupnosti + kreslenie cez appky alebo SMS — kombinácia, ktorú
     // potrebuje bankový malvér (aj správcovia hesiel; preto len upozornenie, nie verdikt)
-    val combo: Boolean = false
+    val combo: Boolean = false,
+    // v2.10: predinštalovaná appka výrobcu bez FLAG_SYSTEM → patrí medzi „prišli s telefónom"
+    val preloaded: Boolean = false
 ) {
+    val inPhoneGroup get() = app.isSystem || preloaded
     val flagged get() = noIcon || nonPlay || combo
     /** Červená len pri kombinácii a zároveň appke mimo Play alebo bez ikony. */
     val severe get() = combo && (noIcon || nonPlay)
 }
 
+/**
+ * v2.10: prišla appka s telefónom, hoci nemá FLAG_SYSTEM? (predinštalované odstrániteľné appky výrobcu)
+ * Áno, ak inštaláciu nespustila žiadna appka (initiatingPackageName == null — systém pri prvom zapnutí;
+ * toto políčko vyplní systém, appka si ho nevie podvrhnúť; adb = „shell", ručná inštalácia = správca súborov)
+ * alebo ak je podpísaná kľúčom systému. Overené 18. 12. na Redmi (Android 15): kompas, nahrávanie
+ * obrazovky, kalkulačka, Mi Shop, WPS = init null; fm, mediaeditor, midrop = podpis systému. vivo: žiadne.
+ * Android < 11: len podpis systému.
+ */
+internal fun isPreloaded(pm: PackageManager, a: AppEntry, sysShas: Set<String>): Boolean {
+    if (a.isSystem || a.isWebApk) return false
+    val initNull = Build.VERSION.SDK_INT >= 30 && runCatching {
+        pm.getInstallSourceInfo(a.packageName).initiatingPackageName == null
+    }.getOrDefault(false)
+    return initNull || signerShas(pm, a.packageName).any { it in sysShas }
+}
+
 internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
     val pm = ctx.packageManager
+    val sysShas = runCatching { signerShas(pm, "android").toSet() }.getOrDefault(emptySet())
     return apps.mapNotNull { a ->
         val powers = buildList {
             if (Cap.A11Y in a.caps) add(s.capA11yShort)
@@ -286,24 +306,88 @@ internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
         }
         val overlay = OVERLAY_PERM in a.granted && OVERLAY_PERM in a.specialKnown
         val sms = a.granted.firstOrNull { it in SMS_PERMS }
-        val combo = !a.isSystem && !a.isWebApk && Cap.A11Y in a.caps && (overlay || sms != null)
         if (powers.isEmpty()) return@mapNotNull null
-        val noIcon = !a.isSystem && !a.isWebApk && runCatching {
+        val pre = isPreloaded(pm, a, sysShas)
+        val combo = !a.isSystem && !pre && !a.isWebApk && Cap.A11Y in a.caps && (overlay || sms != null)
+        val noIcon = !a.isSystem && !pre && !a.isWebApk && runCatching {
             pm.getLaunchIntentForPackage(a.packageName) == null &&
                 pm.getLeanbackLaunchIntentForPackage(a.packageName) == null
         }.getOrDefault(false)
-        val nonPlay = !a.isSystem && !a.isWebApk &&
+        val nonPlay = !a.isSystem && !pre && !a.isWebApk &&
             installerOfPkg(pm, a.packageName)?.let { it != "com.android.vending" } == true
         val shownPowers = if (!combo) powers else powers + listOfNotNull(
             if (overlay) permLabel(OVERLAY_PERM, s) ?: OVERLAY_PERM else null,
             sms?.let { permLabel(it, s) ?: it }
         )
-        SpyRow(a, shownPowers, noIcon, nonPlay, combo)
+        SpyRow(a, shownPowers, noIcon, nonPlay, combo, pre)
     }.sortedWith(
         compareByDescending<SpyRow> { (if (it.combo) 2 else 0) + (if (it.noIcon) 1 else 0) + (if (it.nonPlay) 1 else 0) }
-            .thenBy { it.app.isSystem }
+            .thenBy { it.inPhoneGroup }
             .thenBy { it.app.label.lowercase() }
     )
+}
+
+/** v2.10: jedna predvolená úloha v „Kto drží kľúče". */
+internal class RoleRow(
+    val title: String,
+    val what: String,
+    val pkg: String?,
+    val app: AppEntry?,
+    val label: String,
+    val noIcon: Boolean,
+    val nonPlay: Boolean,
+    /** Oranžovo len pri SMS, klávesnici a asistentovi mimo Play / bez ikony (vektor bankového malvéru). */
+    val warn: Boolean
+)
+
+private val NOT_A_DEFAULT = setOf("android", "com.android.intentresolver", "com.google.android.intentresolver")
+
+/**
+ * v2.10: „Kto drží kľúče" — kto je predvolený pre prehliadač, SMS, telefón, domov, klávesnicu, asistenta.
+ * Bez nového povolenia; overené 18. 12. na Redmi (Android 15) a vivo (Android 16). Asistent zo Settings.Secure
+ * „assistant" (ACTION_ASSIST vracia len výberové okno), náhradne „voice_interaction_service".
+ */
+internal fun defaultRoles(ctx: Context, apps: List<AppEntry>, s: S): List<RoleRow> {
+    val pm = ctx.packageManager
+    val cr = ctx.contentResolver
+    val byPkg = apps.associateBy { it.packageName }
+    val sysShas = runCatching { signerShas(pm, "android").toSet() }.getOrDefault(emptySet())
+    fun resolve(i: Intent): String? = runCatching {
+        pm.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+    }.getOrNull()?.takeIf { it !in NOT_A_DEFAULT }
+    fun secure(key: String): String? = runCatching {
+        android.provider.Settings.Secure.getString(cr, key)
+    }.getOrNull()?.takeIf { it.isNotBlank() }?.substringBefore('/')
+    val roles = listOf(
+        Triple(s.defBrowser, s.defBrowserWhat,
+            resolve(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://example.com"))
+                .addCategory(Intent.CATEGORY_BROWSABLE))) to false,
+        Triple(s.defSms, s.defSmsWhat,
+            runCatching { android.provider.Telephony.Sms.getDefaultSmsPackage(ctx) }.getOrNull()) to true,
+        Triple(s.defDialer, s.defDialerWhat,
+            runCatching { ctx.getSystemService(android.telecom.TelecomManager::class.java)?.defaultDialerPackage }.getOrNull()) to false,
+        Triple(s.defHome, s.defHomeWhat,
+            resolve(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))) to false,
+        Triple(s.defIme, s.defImeWhat,
+            secure(android.provider.Settings.Secure.DEFAULT_INPUT_METHOD)) to true,
+        Triple(s.defAssist, s.defAssistWhat,
+            secure("assistant") ?: secure("voice_interaction_service")) to true
+    )
+    return roles.map { (r, sensitive) ->
+        val (title, what, pkg) = r
+        val app = pkg?.let { byPkg[it] }
+        val label = when {
+            pkg == null -> s.defNone
+            app != null -> app.label
+            else -> runCatching { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
+        }
+        val user = app != null && !app.isSystem && !app.isWebApk && !isPreloaded(pm, app, sysShas)
+        val noIcon = user && runCatching {
+            pm.getLaunchIntentForPackage(pkg!!) == null && pm.getLeanbackLaunchIntentForPackage(pkg) == null
+        }.getOrDefault(false)
+        val nonPlay = user && installerOfPkg(pm, pkg!!)?.let { it != "com.android.vending" } == true
+        RoleRow(title, what, pkg, app, label, noIcon, nonPlay, sensitive && (noIcon || nonPlay))
+    }
 }
 
 @Composable
@@ -340,6 +424,7 @@ fun CheckScreen(
     var tick by remember { mutableIntStateOf(0) }
     val items = remember(tick, apps, s) { phoneChecks(context, apps, s, onByPerm) }
     val spy = remember(tick, apps, s) { spyRows(context, apps, s) }
+    val roles = remember(tick, apps, s) { defaultRoles(context, apps, s) }
     var spyAll by remember { mutableStateOf(false) }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
@@ -392,8 +477,8 @@ fun CheckScreen(
             Text(s.spyNone, style = MaterialTheme.typography.bodyMedium)
         } else {
             // nesystémové vždy, systémové (prišli s telefónom) zbalené pod jeden riadok
-            val sys = spy.filter { it.app.isSystem }
-            val shown = spy.filter { !it.app.isSystem } + (if (spyAll) sys else emptyList())
+            val sys = spy.filter { it.inPhoneGroup }
+            val shown = spy.filter { !it.inPhoneGroup } + (if (spyAll) sys else emptyList())
             for (r in shown) {
                 Column(
                     modifier = Modifier
@@ -432,6 +517,45 @@ fun CheckScreen(
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable { spyAll = !spyAll }.padding(vertical = 4.dp)
+                )
+            }
+        }
+        // v2.10: Kto drží kľúče — predvolené appky
+        Text(
+            s.defTitle.uppercase(),
+            fontFamily = FontFamily.Monospace,
+            fontSize = 11.sp,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 20.dp, bottom = 4.dp)
+        )
+        Text(
+            s.defNote,
+            style = MaterialTheme.typography.bodySmall,
+            color = muted,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+        for (r in roles) {
+            val app = r.app
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(if (app != null) Modifier.clickable { onOpenApp(app) } else Modifier)
+                    .padding(vertical = 5.dp)
+            ) {
+                Row {
+                    if (r.warn) Text("●  ", color = levelColor(Level.WARN), fontSize = 14.sp)
+                    Text(r.title + " — ", style = MaterialTheme.typography.bodyMedium, color = muted)
+                    Text(r.label, style = MaterialTheme.typography.bodyMedium)
+                }
+                Text(r.what, fontSize = 12.sp, color = muted)
+                val marks = listOfNotNull(
+                    s.spyNoIcon.takeIf { r.noIcon },
+                    s.spyNonPlay.takeIf { r.nonPlay }
+                ).joinToString(" · ")
+                if (marks.isNotEmpty()) Text(
+                    marks,
+                    fontSize = 12.sp,
+                    color = if (r.warn) levelColor(Level.WARN) else muted
                 )
             }
         }
