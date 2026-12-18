@@ -312,6 +312,11 @@ fun SettingsScreen(
                 packed = "…"
                 Thread { packed = debugWirelessReport(context) }.start()
             }) { Text("debug: bezdrôtové ladenie", fontSize = 12.sp) }
+            // v2.10 pokus (18. 12.): predvolené appky (aj asistent) + znaky predinštalovaných appiek
+            FxTextButton(onClick = {
+                packed = "…"
+                Thread { packed = debugDefaultsReport(context) }.start()
+            }) { Text("debug: predvolené a predinštalované", fontSize = 12.sp) }
             FxTextButton(onClick = { HolidayPreview.request = Holiday.TREE }) { Text("debug: stromček", fontSize = 12.sp) }
             FxTextButton(onClick = { HolidayPreview.request = Holiday.FIREWORKS }) { Text("debug: ohňostroj", fontSize = 12.sp) }
             if (packed.isNotEmpty()) {
@@ -524,5 +529,68 @@ private fun debugWirelessReport(ctx: android.content.Context): String {
     sb.append("WRITE_SECURE_SETTINGS udelené: ${wss.size}\n")
     wss.filter { it.startsWith("[APP]") }.forEach { sb.append("  $it\n") }
     sb.append("  (+ systémových: ${wss.count { it.startsWith("[sys]") }})")
+    return sb.toString()
+}
+
+
+/** v2.10 pokus: kto drží predvolené úlohy a podľa čoho spoznať predinštalované appky. Len debug. */
+@Suppress("DEPRECATION")
+private fun debugDefaultsReport(ctx: android.content.Context): String {
+    val cr = ctx.contentResolver
+    val pm = ctx.packageManager
+    val sb = StringBuilder()
+    fun line(k: String, v: () -> Any?) {
+        val r = runCatching { v()?.toString() ?: "null" }.fold({ it }, { "CHYBA ${it.javaClass.simpleName}: ${it.message}" })
+        sb.append("$k = $r\n")
+    }
+    sb.append("Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}) ${android.os.Build.MANUFACTURER}\n")
+    sb.append("— PREDVOLENÉ —\n")
+    line("browser") {
+        pm.resolveActivity(
+            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://example.com")),
+            android.content.pm.PackageManager.MATCH_DEFAULT_ONLY
+        )?.activityInfo?.packageName
+    }
+    line("sms") { android.provider.Telephony.Sms.getDefaultSmsPackage(ctx) }
+    line("dialer") { ctx.getSystemService(android.telecom.TelecomManager::class.java)?.defaultDialerPackage }
+    line("home") {
+        pm.resolveActivity(
+            android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_HOME),
+            android.content.pm.PackageManager.MATCH_DEFAULT_ONLY
+        )?.activityInfo?.packageName
+    }
+    line("ime") { android.provider.Settings.Secure.getString(cr, android.provider.Settings.Secure.DEFAULT_INPUT_METHOD) }
+    line("assistant") { android.provider.Settings.Secure.getString(cr, "assistant") }
+    line("voice_interaction_service") { android.provider.Settings.Secure.getString(cr, "voice_interaction_service") }
+    line("voice_recognition_service") { android.provider.Settings.Secure.getString(cr, "voice_recognition_service") }
+    line("assist intent") {
+        pm.resolveActivity(android.content.Intent(android.content.Intent.ACTION_ASSIST), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+            ?.activityInfo?.packageName
+    }
+    sb.append("— NESYSTÉMOVÉ APPKY —\n")
+    sb.append("balík | inštalátor | init | orig | UPD | FACTORY | sigSYS | priečinok\n")
+    val sys = runCatching { signerShas(pm, "android").toSet() }.getOrDefault(emptySet())
+    val apps = runCatching { pm.getInstalledApplications(0) }.getOrDefault(emptyList())
+        .filter { it.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM == 0 }
+        .sortedBy { it.packageName }
+    for (a in apps) {
+        val pkg = a.packageName
+        var inst: String? = null; var init: String? = null; var orig: String? = null
+        runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                val i = pm.getInstallSourceInfo(pkg)
+                inst = i.installingPackageName; init = i.initiatingPackageName; orig = i.originatingPackageName
+            } else inst = pm.getInstallerPackageName(pkg)
+        }
+        val upd = a.flags and android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0
+        val factory = runCatching {
+            pm.getPackageInfo(pkg, android.content.pm.PackageManager.MATCH_FACTORY_ONLY); true
+        }.getOrDefault(false)
+        val sigSys = runCatching { signerShas(pm, pkg).any { it in sys } }.getOrDefault(false)
+        val dir = a.sourceDir?.split('/')?.take(3)?.joinToString("/") ?: "?"
+        fun sh(x: String?) = x?.substringAfterLast('.') ?: "-"
+        sb.append("$pkg | ${sh(inst)} | ${sh(init)} | ${sh(orig)} | ${if (upd) "U" else "-"} | ${if (factory) "F" else "-"} | ${if (sigSys) "S" else "-"} | $dir\n")
+    }
+    sb.append("spolu ${apps.size}")
     return sb.toString()
 }
