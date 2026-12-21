@@ -1,4 +1,4 @@
-Ist dein Telefon in Ordnung? Audit prüft es direkt auf dem Telefon. Ohne Internet, ohne Konto, ohne Werbung.
+Ist dein Telefon in Ordnung? Eine App außerhalb des Stores installiert oder Sorge, dass dir jemand etwas untergeschoben hat? Audit zeigt, was deine Apps dürfen, wer die Schlüssel zu deinen SMS und deiner Tastatur hat, und prüft eine APK-Datei schon vor der Installation. Alles direkt auf dem Telefon: ohne Internet, ohne Konto, ohne Werbung.
 
 Die wenigsten merken, dass eine Taschenlampen-App aufs Mikrofon zugreift oder dass ein Spiel vom letzten Jahr immer noch die Kontakte sieht. Noch weniger wissen, ob ihnen jemand eine App untergeschoben hat, die SMS liest oder mitverfolgt, was sie tippen.
 

@@ -1,4 +1,4 @@
-Ton téléphone va-t-il bien ? Audit le vérifie directement sur le téléphone. Sans internet, sans compte, sans pub.
+Ton téléphone va-t-il bien ? Tu as installé une app hors du store, ou tu crains qu'on y ait glissé quelque chose ? Audit montre ce que tes apps ont le droit de faire, qui détient les clés de tes SMS et de ton clavier, et vérifie un fichier APK avant même l'installation. Tout se passe sur le téléphone : sans internet, sans compte, sans pub.
 
 Peu de gens remarquent qu'une app lampe torche a accès au micro, ou qu'un jeu de l'an dernier voit toujours leurs contacts. Encore moins savent si quelqu'un leur a glissé une app qui lit leurs SMS ou surveille ce qu'ils tapent.
 

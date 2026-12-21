@@ -1,4 +1,4 @@
-¿Tu teléfono está bien? Audit lo revisa directamente en el teléfono. Sin internet, sin cuenta, sin anuncios.
+¿Tu teléfono está bien? ¿Instalaste una app fuera de la tienda o temes que alguien te haya colado algo? Audit te muestra qué pueden hacer tus apps, quién tiene las llaves de tus SMS y tu teclado, y revisa un archivo APK antes de instalarlo. Todo en el propio teléfono: sin internet, sin cuenta, sin anuncios.
 
 Casi nadie se da cuenta de que una app de linterna tiene acceso al micrófono, o de que un juego del año pasado sigue viendo sus contactos. Y aún menos saben si alguien les ha colado una app que lee sus SMS o vigila lo que escriben.
 

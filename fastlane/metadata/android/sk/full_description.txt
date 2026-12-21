@@ -1,4 +1,4 @@
-Je tvoj telefón v poriadku? Audit to preverí priamo v telefóne. Bez internetu, bez účtu, bez reklám.
+Je tvoj telefón v poriadku? Stiahol si appku mimo obchodu alebo sa bojíš, že ti niekto niečo podstrčil? Audit ti ukáže, čo tvoje appky smú, kto drží kľúče od tvojich SMS a klávesnice, a súbor APK skontroluje ešte pred inštaláciou. Všetko priamo v telefóne: bez internetu, bez účtu, bez reklám.
 
 Málokto zistí, že baterka má prístup k mikrofónu alebo že hra spred roka stále vidí kontakty. A ešte menej ľudí vie, či im niekto nepodstrčil appku, ktorá číta SMS alebo sleduje, čo píšu.
 

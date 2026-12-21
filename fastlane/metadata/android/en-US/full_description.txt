@@ -1,4 +1,4 @@
-Is your phone OK? Audit checks it right on the phone. No internet, no account, no ads.
+Is your phone OK? Installed an app from outside the store, or worried someone slipped something onto your phone? Audit shows what your apps are allowed to do, who holds the keys to your SMS and keyboard, and checks an APK file before you install it. All right on your phone: no internet, no account, no ads.
 
 Few people ever notice that a flashlight app has the microphone, or that a game from last year can still see their contacts. Even fewer know whether someone has slipped them an app that reads their SMS or watches what they type.
 
