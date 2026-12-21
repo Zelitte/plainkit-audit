@@ -21,9 +21,11 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -206,6 +208,8 @@ internal fun ApkCheckOverlay(s: S) {
     val close: () -> Unit = { ApkCheckState.uri = null }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        // Dialog nemá Surface → bez toho by bol text čierny na tmavom pozadí (Redmi 21. 12.)
+        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -225,6 +229,7 @@ internal fun ApkCheckOverlay(s: S) {
                 else -> ApkReportView(s, r)
             }
             FxTextButton(onClick = close, modifier = Modifier.padding(top = 16.dp)) { Text(s.tipClose) }
+        }
         }
     }
 }
