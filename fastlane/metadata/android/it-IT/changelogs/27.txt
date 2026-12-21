@@ -1,6 +1,6 @@
 🛡️ Controlla un'app prima di installarla
-* Hai scaricato un APK fuori dallo store? Prima dell'installazione Audit ti mostra chi l'ha firmato, se si spaccia per un'altra app, cosa chiederà e quali librerie di tracciamento ha nel codice
+* Hai scaricato un APK fuori dallo store? Prima dell'installazione Audit ti mostra con quale chiave è firmato, se si spaccia per un'altra app, cosa chiederà e quali librerie di tracciamento ha nel codice
 * Funziona anche con «Apri con» e «Condividi» dal gestore file
-* Riconosce altre librerie pubblicitarie e di tracciamento
-* 💡 Un nuovo consiglio sulla truffa in cui ti convincono ad avvicinare la carta al telefono
+* Riconosce più librerie di pubblicità e tracciamento
+* 💡 Nuovo consiglio sulla truffa in cui ti convincono ad avvicinare la carta al telefono
 * Nessun nuovo permesso, sempre senza internet

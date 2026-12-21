@@ -12,7 +12,7 @@ Audit kann nicht bestätigen, dass du gehackt wurdest. Es zeigt dir aber die Anz
 * Apps, die mit einem öffentlichen, Test- oder missbrauchten Schlüssel signiert sind, und ein System mit so einem Schlüssel
 * eigene Zertifikate, mit denen sich verschlüsselter Verkehr mitlesen lässt
 * Bildschirmsperre, Sicherheitsupdate, USB-Debugging und bekannte Anzeichen für Root
-* eine APK-Datei schon vor der Installation prüfen: wer sie signiert hat, was sie verlangen wird und welche Tracking-Bibliotheken im Code stecken
+* eine APK-Datei schon vor der Installation prüfen: mit welchem Schlüssel sie signiert ist, was sie verlangen wird und welche Tracking-Bibliotheken im Code stecken
 * wer die Schlüssel hat: welche App Standard für SMS, Tastatur, Browser oder Assistent ist
 
 🔍 Was deine Apps können

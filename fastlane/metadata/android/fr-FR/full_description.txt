@@ -12,7 +12,7 @@ Audit ne peut pas confirmer que tu as été piraté. Il te montre en revanche le
 * les apps signées avec une clé publique, de test ou détournée, et un système signé avec une telle clé
 * les certificats personnalisés qui permettent de lire le trafic chiffré
 * le verrouillage de l'écran, la mise à jour de sécurité, le débogage USB et les signes connus de root
-* vérifier un fichier APK avant de l'installer : qui l'a signé, ce qu'il demandera et quelles bibliothèques de pistage sont dans son code
+* vérifier un fichier APK avant de l'installer : avec quelle clé il est signé, ce qu'il demandera et quelles bibliothèques de pistage sont dans son code
 * qui détient les clés : quelle app est utilisée par défaut pour les SMS, le clavier, le navigateur ou l'assistant
 
 🔍 Ce que tes apps peuvent faire

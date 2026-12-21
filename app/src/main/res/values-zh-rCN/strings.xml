@@ -453,7 +453,7 @@
     <string name="trk_backtrace">Sauce Labs（美国）——向开发者发送崩溃和错误报告，常用于游戏。</string>
     <string name="trk_appstack">Appstack（美国）——将安装归因到广告并衡量应用收入。</string>
     <string name="trk_pubmatic">PubMatic（美国）——通过实时竞价把应用的广告位同时卖给众多广告主。</string>
-    <string name="trk_mobilefuse">MobileFuse（美国）——在应用中展示广告并通过竞价出售的广告网络。</string>
+    <string name="trk_mobilefuse">MobileFuse（美国）——在应用中展示广告的广告平台。</string>
     <string name="trk_linkrunner">Linkrunner（印度）——将安装归因到广告并衡量推广活动效果。</string>
     <string name="share_btn">分享结果</string>
     <string name="share_head">plainkit. audit——某应用的检测结果</string>
@@ -584,20 +584,20 @@
     <string name="apk_error">无法将此文件读取为应用。Audit 只能检查单个 .apk 文件，不支持 .apks 或 .xapk 安装包。</string>
     <string name="apk_version">版本 %1$s</string>
     <string name="apk_sig_title">签名</string>
-    <string name="apk_sig_test">使用 Android 公开测试密钥签名。任何人都能用这种密钥签名，所以你无法知道应用是谁做的。</string>
+    <string name="apk_sig_test">使用公开已知的 Android 测试密钥签名。任何人都能用这种密钥签名，所以你无法知道应用是谁做的。</string>
     <string name="apk_sig_leaked">使用厂商密钥签名；据 Google 称，该密钥曾被用来签署恶意软件。</string>
     <string name="apk_sig_debug">使用开发者测试密钥签名。Google Play 不接受这类应用，你也无法知道是谁做的。</string>
-    <string name="apk_sig_same">与你已安装的 %1$s 签名相同，是同一作者的版本。</string>
-    <string name="apk_sig_other">与你已安装的 %1$s 签名不同。Android 会拒绝这样的更新。如果有人催你先卸载原来的应用，这很可疑。</string>
-    <string name="apk_twin">它与系统应用“%1$s”同名，但其实是另一个应用。恶意软件常用这种方式伪装。</string>
+    <string name="apk_sig_same">与你已安装的 %1$s 使用同一个密钥签名。</string>
+    <string name="apk_sig_other">与你已安装的 %1$s 使用不同的密钥签名。Android 会拒绝这样的更新。如果有人催你先卸载原来的应用，这很可疑。</string>
+    <string name="apk_twin">它与系统应用“%1$s”同名，但其实是另一个应用。恶意软件可能以这种方式伪装。</string>
     <string name="apk_cap_title">它会请求什么</string>
-    <string name="apk_a11y">包含无障碍服务。一旦开启，它可以读取屏幕并替你操作手机。</string>
-    <string name="apk_notif">想读取所有通知，包括短信和消息里的验证码。</string>
+    <string name="apk_a11y">包含无障碍服务。一旦开启，视其设置而定，它可以读取屏幕内容并替你操作手机。</string>
+    <string name="apk_notif">包含通知访问功能。如果你允许，它可以读取所有通知，包括短信和消息里的验证码。</string>
     <string name="apk_ime">包含键盘。一旦开启，它可能收集你用它输入的所有文字，包括密码。</string>
-    <string name="apk_admin">想成为设备管理员。这样的应用更难卸载。</string>
+    <string name="apk_admin">包含设备管理员组件。如果你允许，该应用会更难卸载。</string>
     <string name="apk_install">可以安装其他应用（需经你同意）。</string>
-    <string name="apk_overlay">可以显示在其他应用上层。</string>
-    <string name="apk_combo">无障碍服务再加上显示在其他应用上层或读取短信，是银行恶意软件常用的组合。部分正规应用（例如密码管理器）也需要它。</string>
+    <string name="apk_overlay">可以请求显示在其他应用上层。</string>
+    <string name="apk_combo">无障碍服务再加上显示在其他应用上层或读取短信，是银行恶意软件常用的组合。部分正规应用（例如密码管理器）也会使用无障碍服务。</string>
     <string name="apk_perms">敏感权限：%1$s</string>
     <string name="apk_perms_none">不请求任何敏感权限（位置、通讯录、麦克风、相机、短信等）。</string>
     <string name="apk_trackers_title">追踪库</string>
@@ -632,7 +632,7 @@
     <string name="news_skip">跳过</string>
     <string name="news_robot_desc">plainkit. audit 机器人</string>
     <string name="news_hello">你好，我是 plainkit. audit 的机器人。每次更新后，我都会告诉你有哪些新内容。轻触屏幕继续。</string>
-    <string name="news_text">v2.11 的新内容：安装前就可以检查 APK 文件。在主屏幕点“检查 APK 文件”，或通过“打开方式”或“分享”把它发给 Audit。\n\n我会告诉你它由谁签名、会请求什么，以及代码中有哪些追踪库。我不是杀毒软件，所以不会说它是安全的。\n\n我还能识别更多广告和追踪库，并新增一条提示：什么时候绝不要把银行卡贴近手机。</string>
+    <string name="news_text">v2.11 的新内容：安装前就可以检查 APK 文件。在主屏幕点“检查 APK 文件”，或通过“打开方式”或“分享”把它发给 Audit。\n\n我会告诉你它用什么密钥签名、会请求什么，以及代码中有哪些追踪库。我不是杀毒软件，所以不会说它是安全的。\n\n我还能识别更多广告和追踪库，并新增一条提示：什么时候绝不要把银行卡贴近手机。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

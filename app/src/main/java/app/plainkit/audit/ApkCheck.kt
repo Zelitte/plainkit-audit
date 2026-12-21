@@ -124,6 +124,12 @@ private fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
         } else pi.signatures?.map { it.toByteArray() }.orEmpty()
     }.getOrDefault(emptyList())
     val shas = certs.map { sha256Hex(it) }
+    // v2.11 (ChatGPT 21. 12.): rotácia kľúča — Android prijme aktualizáciu, ak je súčasný kľúč
+    // nainštalovanej appky v histórii podpisov súboru (proof-of-rotation). Preto porovnávame s históriou.
+    val lineage: Set<String> = runCatching {
+        if (Build.VERSION.SDK_INT >= 28) pi.signingInfo?.signingCertificateHistory
+            ?.map { sha256Hex(it.toByteArray()) }?.toSet().orEmpty() else emptySet()
+    }.getOrDefault(emptySet()) + shas
     val sigNote = when {
         shas.any { keyKind(it) == KeyKind.TEST } -> SigNote.TEST
         shas.any { keyKind(it) == KeyKind.LEAKED } -> SigNote.LEAKED
@@ -135,7 +141,7 @@ private fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
     val installed = runCatching { pm.getApplicationInfo(pi.packageName, 0) }.getOrNull()
     val installedLabel = installed?.let { runCatching { it.loadLabel(pm).toString() }.getOrDefault(pi.packageName) }
     val installedSame = installed != null && shas.isNotEmpty() &&
-        signerShas(pm, pi.packageName).toSet() == shas.toSet()
+        signerShas(pm, pi.packageName).let { cur -> cur.isNotEmpty() && lineage.containsAll(cur) }
 
     // menovec systémovej appky (iný balík, rovnaký názov bez ohľadu na veľkosť písmen)
     val twinOf = if (installed != null) null else runCatching {

@@ -1,6 +1,6 @@
 🛡️ Revisa una app antes de instalarla
-* ¿Descargaste un APK fuera de la tienda? Antes de instalarlo, Audit te muestra quién lo firmó, si se hace pasar por otra app, qué pedirá y qué bibliotecas de rastreo lleva en el código
+* ¿Descargaste un APK fuera de la tienda? Antes de instalarlo, Audit te muestra con qué clave está firmado, si se hace pasar por otra app, qué pedirá y qué bibliotecas de rastreo lleva en el código
 * También funciona con «Abrir con» y «Compartir» desde el gestor de archivos
 * Reconoce más bibliotecas publicitarias y de rastreo
-* 💡 Un consejo nuevo sobre la estafa en la que te convencen de acercar la tarjeta al teléfono
+* 💡 Consejo nuevo sobre la estafa en la que te convencen de acercar la tarjeta al teléfono
 * Sin permisos nuevos, sigue sin internet

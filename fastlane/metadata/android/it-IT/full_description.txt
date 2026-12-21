@@ -12,7 +12,7 @@ Audit non può confermare che tu sia stato hackerato. Ti mostra però i segnali 
 * app firmate con una chiave pubblica, di test o usata in modo illecito, e un sistema firmato con una chiave simile
 * certificati personalizzati che permettono di leggere il traffico cifrato
 * blocco schermo, aggiornamento di sicurezza, debug USB e segnali noti di root
-* controllare un file APK prima di installarlo: chi l'ha firmato, cosa chiederà e quali librerie di tracciamento ha nel codice
+* controllare un file APK prima di installarlo: con quale chiave è firmato, cosa chiederà e quali librerie di tracciamento ha nel codice
 * chi ha le chiavi: quale app è predefinita per SMS, tastiera, browser o assistente
 
 🔍 Cosa possono fare le tue app

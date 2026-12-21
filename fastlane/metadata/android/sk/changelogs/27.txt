@@ -1,5 +1,5 @@
 🛡️ Skontroluj appku ešte pred inštaláciou
-* Stiahol si súbor APK mimo obchodu? Audit ti ešte pred inštaláciou ukáže, kto ho podpísal, či sa nevydáva za inú appku, o čo požiada a aké sledovacie knižnice má v kóde
+* Stiahol si súbor APK mimo obchodu? Audit ti ešte pred inštaláciou ukáže, akým kľúčom je podpísaný, či sa nevydáva za inú appku, o čo požiada a aké sledovacie knižnice má v kóde
 * Funguje aj cez „Otvoriť v“ a „Zdieľať“ zo správcu súborov
 * Spoznám ďalšie reklamné a sledovacie knižnice
 * 💡 Nový tip o podvode, pri ktorom ťa niekto nahovorí priložiť kartu k telefónu

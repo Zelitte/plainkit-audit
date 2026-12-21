@@ -1,5 +1,5 @@
 🛡️ Check an app before you install it
-* Downloaded an APK outside the store? Before you install it, Audit shows who signed it, whether it poses as another app, what it will ask for and which tracking libraries are in its code
+* Downloaded an APK outside the store? Before you install it, Audit shows what key it's signed with, whether it poses as another app, what it will ask for and which tracking libraries are in its code
 * Also works with “Open with” and “Share” from your file manager
 * Recognises more ad and tracking libraries
 * 💡 A new tip about the scam where someone talks you into holding your card to the phone

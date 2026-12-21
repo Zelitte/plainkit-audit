@@ -12,7 +12,7 @@ Audit no puede confirmar que te hayan hackeado. Pero sí te muestra las señales
 * apps firmadas con una clave pública, de prueba o mal utilizada, y un sistema firmado con una clave así
 * certificados propios que permiten leer el tráfico cifrado
 * bloqueo de pantalla, parche de seguridad, depuración USB y señales conocidas de root
-* revisar un archivo APK antes de instalarlo: quién lo firmó, qué pedirá y qué bibliotecas de rastreo lleva en el código
+* revisar un archivo APK antes de instalarlo: con qué clave está firmado, qué pedirá y qué bibliotecas de rastreo lleva en el código
 * quién tiene las llaves: qué app es la predeterminada para SMS, teclado, navegador o asistente
 
 🔍 Qué pueden hacer tus apps

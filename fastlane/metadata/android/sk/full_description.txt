@@ -12,7 +12,7 @@ Audit nevie potvrdiť, že si hacknutý. Ukáže ti však znaky, ktoré útočn�
 * appky podpísané verejným, testovacím alebo zneužitým kľúčom, aj systém podpísaný takým kľúčom
 * vlastné certifikáty, cez ktoré sa dá čítať šifrovaná komunikácia
 * zámok obrazovky, bezpečnostnú aktualizáciu, ladenie USB a známe znaky rootu
-* súbor APK skontroluješ ešte pred inštaláciou: kto ho podpísal, o čo požiada a aké sledovacie knižnice má v kóde
+* súbor APK skontroluješ ešte pred inštaláciou: akým kľúčom je podpísaný, o čo požiada a aké sledovacie knižnice má v kóde
 * kto drží kľúče: ktorá appka je predvolená pre SMS, klávesnicu, prehliadač či asistenta
 
 🔍 Čo appky vedia
