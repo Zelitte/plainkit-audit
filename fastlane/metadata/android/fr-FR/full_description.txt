@@ -12,10 +12,12 @@ Audit ne peut pas confirmer que tu as été piraté. Il te montre en revanche le
 * les apps signées avec une clé publique, de test ou détournée, et un système signé avec une telle clé
 * les certificats personnalisés qui permettent de lire le trafic chiffré
 * le verrouillage de l'écran, la mise à jour de sécurité, le débogage USB et les signes connus de root
+* vérifier un fichier APK avant de l'installer : qui l'a signé, ce qu'il demandera et quelles bibliothèques de pistage sont dans son code
+* qui détient les clés : quelle app est utilisée par défaut pour les SMS, le clavier, le navigateur ou l'assistant
 
 🔍 Ce que tes apps peuvent faire
 * les autorisations en clair, « position précise » au lieu de ACCESS_FINE_LOCATION ; accordées, refusées et celles qu'une app a reçues sans demander
-* 151 bibliothèques de suivi connues (publicité, marketing, analyse, détection de fraude, rapports de plantage) ; pour chacune, à qui elle appartient, d'où elle vient et à quoi elle sert
+* 155 bibliothèques de suivi connues (publicité, marketing, analyse, détection de fraude, rapports de plantage) ; pour chacune, à qui elle appartient, d'où elle vient et à quoi elle sert
 * les apps triées par gravité, chacune avec une explication et des étapes concrètes « Ce que tu peux faire »
 * historique : après une mise à jour, montre ce qui a été ajouté ou retiré
 

@@ -143,7 +143,11 @@ internal val TRACKER_INFO: Map<String, Int> = mapOf(
     "HUMAN Security" to R.string.trk_human_security,
     "Rollbar" to R.string.trk_rollbar,
     "Backtrace" to R.string.trk_backtrace,
-    "Appstack" to R.string.trk_appstack
+    "Appstack" to R.string.trk_appstack,
+    // v2.11
+    "PubMatic" to R.string.trk_pubmatic,
+    "MobileFuse" to R.string.trk_mobilefuse,
+    "Linkrunner" to R.string.trk_linkrunner
 )
 
 /** Staré mená v Room → súčasné (v2.0 zlúčené duplicity). Bez toho by appka po aktualizácii

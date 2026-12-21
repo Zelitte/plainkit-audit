@@ -12,10 +12,12 @@ Audit can't confirm that you were hacked. It does show the signs that attackers 
 * apps signed with a public, test or misused key, and a system signed with such a key
 * custom certificates that allow reading encrypted traffic
 * screen lock, security patch, USB debugging and known signs of root
+* check an APK file before you install it: who signed it, what it will ask for and which tracking libraries are in its code
+* who holds the keys: which app is the default for SMS, keyboard, browser or assistant
 
 🔍 What your apps can do
 * permissions in plain language, "precise location" instead of ACCESS_FINE_LOCATION; granted, not granted and the ones an app got without asking
-* 151 known tracking libraries (advertising, marketing, analytics, fraud detection, crash reporting); for each one, who owns it, where it's from and what it does
+* 155 known tracking libraries (advertising, marketing, analytics, fraud detection, crash reporting); for each one, who owns it, where it's from and what it does
 * apps sorted by severity, each with an explanation and practical "What you can do" steps
 * history: after an app update, shows what was added or removed
 

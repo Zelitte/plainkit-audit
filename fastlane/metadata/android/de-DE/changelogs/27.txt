@@ -1,0 +1,6 @@
+🛡️ Prüfe eine App schon vor der Installation
+* APK außerhalb des Stores? Audit zeigt vor der Installation, wer sie signiert hat, ob sie sich als andere App ausgibt, was sie verlangen wird und welche Tracking-Bibliotheken im Code stecken
+* Funktioniert auch über „Öffnen mit“ und „Teilen“
+* Erkennt weitere Werbe- und Tracking-Bibliotheken
+* 💡 Ein neuer Tipp zum Betrug, bei dem man dich überredet, die Karte ans Telefon zu halten
+* Keine neuen Berechtigungen, weiterhin ohne Internet

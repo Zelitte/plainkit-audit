@@ -547,6 +547,10 @@ private fun rememberCode(ctx: Context, pkg: String, dex: Boolean, js: Boolean) {
     Prefs.setJsCode(ctx, pkg, js)
 }
 
+/** v2.11: sken jedného súboru (kontrola APK pred inštaláciou). */
+internal fun scanApkFile(path: String, codeSeen: (dex: Boolean, js: Boolean) -> Unit): List<Tracker>? =
+    scanApk(listOf(path), codeSeen)
+
 private fun scanApk(paths: List<String>, codeSeen: (dex: Boolean, js: Boolean) -> Unit = { _, _ -> }): List<Tracker>? {
     if (paths.isEmpty()) return null
     val prefixes = HashSet<String>(8192)
@@ -652,6 +656,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         if (LoadTiming.createAt < 0) LoadTiming.createAt = LoadTiming.sinceStart()
         super.onCreate(savedInstanceState)
+        // v2.11: súbor APK poslaný cez „Otvoriť v / Zdieľať"
+        if (savedInstanceState == null) apkUriFrom(intent)?.let { ApkCheckState.uri = it }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
@@ -690,10 +696,17 @@ class MainActivity : ComponentActivity() {
                         HolidayOverlay(s)
                         // v2.9: novinky s robotom — raz po aktualizácii, inak z Nastavení
                         NewsOverlay(s)
+                        // v2.11: kontrola súboru APK (výber súboru alebo „Otvoriť v / Zdieľať")
+                        ApkCheckOverlay(s)
                     }
                 }
             } }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        apkUriFrom(intent)?.let { ApkCheckState.uri = it }
     }
 }
 
@@ -1430,6 +1443,8 @@ fun AppListScreen(
         var showTips by remember { mutableStateOf(false) }
         TipRow(s, modifier = Modifier.padding(top = 8.dp)) { showTips = true }
         if (showTips) TipDialog(s) { showTips = false }
+        // v2.11: kontrola súboru APK pred inštaláciou
+        ApkCheckRow(s, modifier = Modifier.padding(top = 8.dp))
         // v1.7 zoradenie, v1.9 menu „Zoradiť a filtrovať": dve skupiny, dajú sa kombinovať.
         // Zoradenie sa pamätá (Prefs), filter nie.
         Box(modifier = Modifier.align(Alignment.End)) {

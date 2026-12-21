@@ -1,0 +1,6 @@
+🛡️ Vérifie une app avant de l'installer
+* APK téléchargé hors du store ? Avant l'installation, Audit montre qui l'a signé, s'il se fait passer pour une autre app, ce qu'il demandera et quelles bibliothèques de pistage sont dans son code
+* Fonctionne aussi via « Ouvrir avec » et « Partager »
+* Reconnaît d'autres bibliothèques publicitaires et de pistage
+* 💡 Nouveau conseil sur l'arnaque où l'on te pousse à coller ta carte au téléphone
+* Aucune nouvelle autorisation, toujours sans internet

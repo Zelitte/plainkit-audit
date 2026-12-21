@@ -17,6 +17,12 @@ val TRACKERS = listOf(
     Tracker("Unity Mediation", "Lcom/unity3d/mediation/", TrackerKind.ADS),
     Tracker("AppLovin", "Lcom/applovin/", TrackerKind.ADS),
     Tracker("ironSource", "Lcom/ironsource/", TrackerKind.ADS),
+    // v2.11: poistka — novší LevelPlay má časť tried v com.unity3d.ironsourceads (prieskum 21. 12. 2026)
+    Tracker("ironSource", "Lcom/unity3d/ironsourceads/", TrackerKind.ADS),
+    // v2.11: PubMatic OpenWrap SDK (Google AdMob mediácia: triedy com.pubmatic.sdk; overené aj v adaptéri AppLovin)
+    Tracker("PubMatic", "Lcom/pubmatic/sdk/", TrackerKind.ADS),
+    // v2.11: MobileFuse (Maven com.mobilefuse.sdk; balík tried overený v adaptéri AppLovin)
+    Tracker("MobileFuse", "Lcom/mobilefuse/sdk/", TrackerKind.ADS),
     Tracker("Vungle", "Lcom/vungle/", TrackerKind.ADS),
     Tracker("Chartboost", "Lcom/chartboost/", TrackerKind.ADS),
     Tracker("AdColony", "Lcom/adcolony/", TrackerKind.ADS),
@@ -56,6 +62,8 @@ val TRACKERS = listOf(
     Tracker("Singular", "Lcom/singular/sdk/", TrackerKind.ATTRIBUTION),
     // v2.8: Appstack (docs.appstack.tech, Maven tech.appstack.android-sdk)
     Tracker("Appstack", "Lcom/appstack/attribution/", TrackerKind.ATTRIBUTION),
+    // v2.11: Linkrunner (docs.linkrunner.io: import io.linkrunner.sdk.LinkRunner; Maven io.linkrunner:android-sdk)
+    Tracker("Linkrunner", "Lio/linkrunner/sdk/", TrackerKind.ATTRIBUTION),
     Tracker("Tenjin", "Lcom/tenjin/", TrackerKind.ATTRIBUTION),
     Tracker("Airbridge", "Lco/ab180/airbridge/", TrackerKind.ATTRIBUTION),
     Tracker("Braze", "Lcom/braze/", TrackerKind.MARKETING),
@@ -213,7 +221,7 @@ val TRACKERS = listOf(
  * 7 = v2.5 (nové AdMob SDK libraries/ads/mobile/sdk/, 149 signatúr; skener číta prefixy do hĺbky 7)
  * 8 = v2.8 (Backtrace backtraceio/ namiesto com/backtraceio/, AdMost aj admost/, nový Appstack; 151 signatúr)
  */
-const val TRACKER_DB_VERSION = 8
+const val TRACKER_DB_VERSION = 9
 
 /** `res` = id textu v strings.xml. SK je v 3. páde, pretože veta znie „prístup k …". */
 data class PermGroup(val res: Int, val permissions: Set<String>) {

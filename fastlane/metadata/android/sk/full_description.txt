@@ -12,10 +12,12 @@ Audit nevie potvrdiť, že si hacknutý. Ukáže ti však znaky, ktoré útočn�
 * appky podpísané verejným, testovacím alebo zneužitým kľúčom, aj systém podpísaný takým kľúčom
 * vlastné certifikáty, cez ktoré sa dá čítať šifrovaná komunikácia
 * zámok obrazovky, bezpečnostnú aktualizáciu, ladenie USB a známe znaky rootu
+* súbor APK skontroluješ ešte pred inštaláciou: kto ho podpísal, o čo požiada a aké sledovacie knižnice má v kóde
+* kto drží kľúče: ktorá appka je predvolená pre SMS, klávesnicu, prehliadač či asistenta
 
 🔍 Čo appky vedia
 * povolenia zrozumiteľne, „presná poloha“ namiesto ACCESS_FINE_LOCATION; udelené, neudelené aj tie, ktoré appka dostala bez pýtania
-* 151 známych sledovacích knižníc (reklama, marketing, analytika, detekcia podvodov, hlásenie pádov); pri každej kto ju vlastní, odkiaľ je a na čo slúži
+* 155 známych sledovacích knižníc (reklama, marketing, analytika, detekcia podvodov, hlásenie pádov); pri každej kto ju vlastní, odkiaľ je a na čo slúži
 * appky zoradené podľa závažnosti, ku každej vysvetlenie a praktické kroky „Čo s tým“
 * história: po aktualizácii appky ukáže, čo pribudlo alebo ubudlo
 

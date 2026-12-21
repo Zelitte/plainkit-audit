@@ -12,10 +12,12 @@ Audit non può confermare che tu sia stato hackerato. Ti mostra però i segnali 
 * app firmate con una chiave pubblica, di test o usata in modo illecito, e un sistema firmato con una chiave simile
 * certificati personalizzati che permettono di leggere il traffico cifrato
 * blocco schermo, aggiornamento di sicurezza, debug USB e segnali noti di root
+* controllare un file APK prima di installarlo: chi l'ha firmato, cosa chiederà e quali librerie di tracciamento ha nel codice
+* chi ha le chiavi: quale app è predefinita per SMS, tastiera, browser o assistente
 
 🔍 Cosa possono fare le tue app
 * permessi in parole semplici, «posizione precisa» invece di ACCESS_FINE_LOCATION; concessi, non concessi e quelli che un'app ha ottenuto senza chiedere
-* 151 librerie di tracciamento note (pubblicità, marketing, analisi, rilevamento frodi, segnalazione dei crash); per ognuna, a chi appartiene, da dove viene e a cosa serve
+* 155 librerie di tracciamento note (pubblicità, marketing, analisi, rilevamento frodi, segnalazione dei crash); per ognuna, a chi appartiene, da dove viene e a cosa serve
 * app ordinate per gravità, ognuna con una spiegazione e passi pratici «Cosa puoi fare»
 * cronologia: dopo un aggiornamento mostra cosa è stato aggiunto o rimosso
 

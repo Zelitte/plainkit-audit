@@ -817,6 +817,10 @@ s('trk_human_security', 'HUMAN Security (USA) — overuje, že prevádzka z appk
 s('trk_rollbar', 'Rollbar (USA) — posiela vývojárovi hlásenia o chybách, pádoch a zamrznutiach (ANR) appky.', 'Rollbar (USA) — sends the developer reports about app errors, crashes and freezes (ANRs).', 'Rollbar (USA) — sendet dem Entwickler Berichte über Fehler, Abstürze und Hänger (ANRs) der App.', "Rollbar (États-Unis) — envoie au développeur des rapports sur les erreurs, les plantages et les blocages (ANR) de l'app.", 'Rollbar (EE. UU.) — envía al desarrollador informes sobre errores, fallos y bloqueos (ANR) de la app.', "Rollbar (USA) — invia allo sviluppatore segnalazioni su errori, crash e blocchi dell'app (ANR).")
 s('trk_backtrace', 'Sauce Labs (USA) — posiela vývojárovi hlásenia o pádoch a chybách, často v hrách.', 'Sauce Labs (USA) — sends the developer crash and error reports, often used in games.', 'Sauce Labs (USA) — sendet dem Entwickler Absturz- und Fehlerberichte, oft in Spielen eingesetzt.', "Sauce Labs (États-Unis) — envoie au développeur des rapports de plantages et d'erreurs, souvent utilisé dans les jeux.", 'Sauce Labs (EE. UU.) — envía al desarrollador informes de fallos y errores; se usa a menudo en juegos.', 'Sauce Labs (USA) — invia allo sviluppatore segnalazioni di crash ed errori, spesso usato nei giochi.')
 s('trk_appstack', "Appstack (USA) — zisťuje, z ktorej reklamy prišla inštalácia, a meria príjmy z appky.", "Appstack (USA) — attributes installs to ads and measures app revenue.", "Appstack (USA) — ordnet Installationen der Werbung zu und misst die Einnahmen der App.", "Appstack (États-Unis) — attribue les installations aux publicités et mesure les revenus de l'app.", "Appstack (EE. UU.) — atribuye las instalaciones a anuncios y mide los ingresos de la app.", "Appstack (USA) — attribuisce le installazioni agli annunci e misura i ricavi dell'app.")
+# v2.11
+s('trk_pubmatic', "PubMatic (USA) — predáva reklamný priestor v appke v aukcii v reálnom čase viacerým inzerentom naraz.", "PubMatic (USA) — sells the app's ad space in real-time auctions to many advertisers at once.", "PubMatic (USA) — verkauft die Werbeflächen der App in Echtzeit-Auktionen an viele Werbekunden gleichzeitig.", "PubMatic (États-Unis) — vend les espaces publicitaires de l'app aux enchères en temps réel à de nombreux annonceurs à la fois.", "PubMatic (EE. UU.) — vende el espacio publicitario de la app en subastas en tiempo real a muchos anunciantes a la vez.", "PubMatic (USA) — vende gli spazi pubblicitari dell'app in aste in tempo reale a molti inserzionisti contemporaneamente.")
+s('trk_mobilefuse', "MobileFuse (USA) — reklamná sieť, ktorá v appkách zobrazuje reklamy a predáva ich v aukcii.", "MobileFuse (USA) — ad network that shows ads in apps and sells them at auction.", "MobileFuse (USA) — Werbenetzwerk, das Anzeigen in Apps einblendet und sie versteigert.", "MobileFuse (États-Unis) — régie publicitaire qui affiche des pubs dans les apps et les vend aux enchères.", "MobileFuse (EE. UU.) — red publicitaria que muestra anuncios en las apps y los vende en subasta.", "MobileFuse (USA) — rete pubblicitaria che mostra annunci nelle app e li vende all'asta.")
+s('trk_linkrunner', "Linkrunner (India) — zisťuje, z ktorej reklamy prišla inštalácia, a meria výsledky kampaní.", "Linkrunner (India) — attributes installs to ads and measures campaign results.", "Linkrunner (Indien) — ordnet Installationen der Werbung zu und misst Kampagnenergebnisse.", "Linkrunner (Inde) — attribue les installations aux publicités et mesure les résultats des campagnes.", "Linkrunner (India) — atribuye las instalaciones a anuncios y mide los resultados de las campañas.", "Linkrunner (India) — attribuisce le installazioni agli annunci e misura i risultati delle campagne.")
 
 # ── v2.1: zdieľanie nálezu jednej appky (Zdenko, 5. 11. 2026) ──
 s("share_btn", "Zdieľať nález", "Share finding", "Befund teilen", "Partager le résultat", "Compartir resultado", "Condividi il risultato")
@@ -1572,6 +1576,148 @@ s("tip_21_b",
   "Cuando el teléfono pregunte qué hacer tras conectarlo a un USB ajeno, deja «solo carga» y no permitas la transferencia de datos.",
   "Quando il telefono chiede cosa fare dopo averlo collegato a una porta USB sconosciuta, lascia «solo ricarica» e non consentire il trasferimento dati.")
 
+# ── v2.11: kontrola súboru APK pred inštaláciou ──
+s("apk_button", "Skontrolovať súbor APK", "Check an APK file", "APK-Datei prüfen", "Vérifier un fichier APK", "Revisar un archivo APK", "Controlla un file APK")
+s("apk_button_sub", "Pred inštaláciou ukáže, čo v ňom je", "Shows what's inside before you install it", "Zeigt vor der Installation, was drin ist", "Montre ce qu'il contient avant l'installation", "Muestra qué contiene antes de instalarlo", "Mostra cosa contiene prima di installarlo")
+s("apk_title", "Kontrola súboru APK", "APK file check", "APK-Datei-Prüfung", "Vérification du fichier APK", "Revisión del archivo APK", "Controllo del file APK")
+s("apk_note",
+  "Audit nie je antivírus. Ukáže, čo súbor obsahuje a o čo požiada, ale nevie potvrdiť, že je bezpečný. Nič sa neodosiela ani neinštaluje; kópia súboru sa po zatvorení zmaže.",
+  "Audit is not an antivirus. It shows what the file contains and what it will ask for, but it can't confirm that it's safe. Nothing is sent or installed; the copy of the file is deleted when you close this.",
+  "Audit ist kein Virenscanner. Er zeigt, was die Datei enthält und was sie verlangen wird, kann aber nicht bestätigen, dass sie sicher ist. Nichts wird gesendet oder installiert; die Kopie der Datei wird beim Schließen gelöscht.",
+  "Audit n'est pas un antivirus. Il montre ce que contient le fichier et ce qu'il demandera, mais ne peut pas confirmer qu'il est sûr. Rien n'est envoyé ni installé ; la copie du fichier est supprimée à la fermeture.",
+  "Audit no es un antivirus. Muestra qué contiene el archivo y qué pedirá, pero no puede confirmar que sea seguro. No se envía ni se instala nada; la copia del archivo se borra al cerrar.",
+  "Audit non è un antivirus. Mostra cosa contiene il file e cosa chiederà, ma non può confermare che sia sicuro. Non viene inviato né installato nulla; la copia del file viene eliminata alla chiusura.")
+s("apk_reading", "Čítam súbor…", "Reading the file…", "Datei wird gelesen…", "Lecture du fichier…", "Leyendo el archivo…", "Lettura del file…")
+s("apk_error",
+  "Súbor sa nedá prečítať ako appka. Audit vie skontrolovať jeden súbor .apk, nie balíky .apks ani .xapk.",
+  "The file can't be read as an app. Audit can check a single .apk file, not .apks or .xapk bundles.",
+  "Die Datei lässt sich nicht als App lesen. Audit kann eine einzelne .apk-Datei prüfen, keine .apks- oder .xapk-Pakete.",
+  "Le fichier ne peut pas être lu comme une app. Audit peut vérifier un seul fichier .apk, pas les paquets .apks ni .xapk.",
+  "El archivo no se puede leer como una app. Audit puede revisar un solo archivo .apk, no paquetes .apks ni .xapk.",
+  "Il file non può essere letto come un'app. Audit può controllare un singolo file .apk, non pacchetti .apks o .xapk.")
+s("apk_version", "Verzia %1$s", "Version %1$s", "Version %1$s", "Version %1$s", "Versión %1$s", "Versione %1$s")
+s("apk_sig_title", "Podpis", "Signature", "Signatur", "Signature", "Firma", "Firma")
+s("apk_sig_test",
+  "Podpísaná verejným testovacím kľúčom Androidu. Takým kľúčom vie podpisovať ktokoľvek, takže nevieš, kto appku vytvoril.",
+  "Signed with a public Android test key. Anyone can sign with such a key, so you can't tell who made the app.",
+  "Mit einem öffentlichen Android-Testschlüssel signiert. Damit kann jeder signieren, du weißt also nicht, wer die App erstellt hat.",
+  "Signée avec une clé de test publique d'Android. N'importe qui peut signer avec, tu ne sais donc pas qui a créé l'app.",
+  "Firmada con una clave de prueba pública de Android. Cualquiera puede firmar con ella, así que no sabes quién creó la app.",
+  "Firmata con una chiave di test pubblica di Android. Chiunque può firmare con essa, quindi non sai chi ha creato l'app.")
+s("apk_sig_leaked",
+  "Podpísaná kľúčom výrobcu, ktorým bol podľa Googlu podpísaný malvér.",
+  "Signed with a manufacturer key that, according to Google, was used to sign malware.",
+  "Mit einem Herstellerschlüssel signiert, mit dem laut Google Schadsoftware signiert wurde.",
+  "Signée avec une clé de fabricant qui, selon Google, a servi à signer des logiciels malveillants.",
+  "Firmada con una clave de fabricante que, según Google, se usó para firmar malware.",
+  "Firmata con una chiave del produttore che, secondo Google, è stata usata per firmare malware.")
+s("apk_sig_debug",
+  "Podpísaná vývojárskym testovacím kľúčom. Takú appku Google Play neprijme a nevieš, kto ju vytvoril.",
+  "Signed with a developer test key. Google Play doesn't accept such apps, and you can't tell who made it.",
+  "Mit einem Entwickler-Testschlüssel signiert. Google Play nimmt solche Apps nicht an, und du weißt nicht, wer sie erstellt hat.",
+  "Signée avec une clé de test de développeur. Google Play n'accepte pas ces apps, et tu ne sais pas qui l'a créée.",
+  "Firmada con una clave de prueba de desarrollador. Google Play no acepta estas apps y no sabes quién la creó.",
+  "Firmata con una chiave di test da sviluppatore. Google Play non accetta queste app e non sai chi l'ha creata.")
+s("apk_sig_same",
+  "Rovnaký podpis ako appka %1$s, ktorú už máš nainštalovanú. Ide o verziu od toho istého autora.",
+  "Same signature as %1$s, which you already have installed. It's a version from the same author.",
+  "Gleiche Signatur wie %1$s, die du bereits installiert hast. Es ist eine Version vom selben Autor.",
+  "Même signature que %1$s, déjà installée. C'est une version du même auteur.",
+  "Misma firma que %1$s, que ya tienes instalada. Es una versión del mismo autor.",
+  "Stessa firma di %1$s, già installata. È una versione dello stesso autore.")
+s("apk_sig_other",
+  "Iný podpis ako appka %1$s, ktorú už máš. Android takú aktualizáciu odmietne. Ak ťa niekto nabáda pôvodnú appku najprv odinštalovať, je to podozrivé.",
+  "Different signature from %1$s, which you already have. Android will refuse such an update. If someone urges you to uninstall the original app first, that's suspicious.",
+  "Andere Signatur als %1$s, die du bereits hast. Android lehnt ein solches Update ab. Wenn dich jemand drängt, die Original-App zuerst zu deinstallieren, ist das verdächtig.",
+  "Signature différente de %1$s, déjà installée. Android refusera cette mise à jour. Si quelqu'un te pousse à désinstaller d'abord l'app d'origine, c'est suspect.",
+  "Firma distinta de %1$s, que ya tienes. Android rechazará esa actualización. Si alguien te insiste en desinstalar antes la app original, es sospechoso.",
+  "Firma diversa da %1$s, già installata. Android rifiuterà questo aggiornamento. Se qualcuno ti spinge a disinstallare prima l'app originale, è sospetto.")
+s("apk_twin",
+  "Volá sa rovnako ako systémová appka „%1$s“, ale je to iná appka. Takto sa často maskuje malvér.",
+  "It has the same name as the system app “%1$s”, but it's a different app. Malware often disguises itself this way.",
+  "Sie heißt genauso wie die System-App „%1$s“, ist aber eine andere App. So tarnt sich oft Schadsoftware.",
+  "Elle porte le même nom que l'app système « %1$s », mais c'est une autre app. Les logiciels malveillants se déguisent souvent ainsi.",
+  "Se llama igual que la app del sistema «%1$s», pero es otra app. El malware suele disfrazarse así.",
+  "Ha lo stesso nome dell'app di sistema «%1$s», ma è un'altra app. Il malware spesso si maschera così.")
+s("apk_cap_title", "O čo požiada", "What it will ask for", "Was sie verlangen wird", "Ce qu'elle demandera", "Qué pedirá", "Cosa chiederà")
+s("apk_a11y",
+  "Obsahuje službu dostupnosti. Ak ju zapneš, môže čítať obrazovku a ovládať telefón za teba.",
+  "Contains an accessibility service. If you turn it on, it can read the screen and control the phone for you.",
+  "Enthält einen Bedienungshilfe-Dienst. Wenn du ihn einschaltest, kann er den Bildschirm lesen und das Telefon für dich steuern.",
+  "Contient un service d'accessibilité. Si tu l'actives, il peut lire l'écran et contrôler le téléphone à ta place.",
+  "Contiene un servicio de accesibilidad. Si lo activas, puede leer la pantalla y controlar el teléfono por ti.",
+  "Contiene un servizio di accessibilità. Se lo attivi, può leggere lo schermo e controllare il telefono al posto tuo.")
+s("apk_notif",
+  "Chce čítať všetky upozornenia, aj kódy z SMS a správ.",
+  "Wants to read all notifications, including codes from SMS and messages.",
+  "Will alle Benachrichtigungen lesen, auch Codes aus SMS und Nachrichten.",
+  "Veut lire toutes les notifications, y compris les codes des SMS et des messages.",
+  "Quiere leer todas las notificaciones, también los códigos de SMS y mensajes.",
+  "Vuole leggere tutte le notifiche, anche i codici di SMS e messaggi.")
+s("apk_ime",
+  "Obsahuje klávesnicu. Ak ju zapneš, môže zbierať všetko, čo na nej píšeš, aj heslá.",
+  "Contains a keyboard. If you turn it on, it may collect everything you type with it, including passwords.",
+  "Enthält eine Tastatur. Wenn du sie einschaltest, kann sie alles erfassen, was du damit tippst, auch Passwörter.",
+  "Contient un clavier. Si tu l'actives, il peut collecter tout ce que tu tapes avec, y compris les mots de passe.",
+  "Contiene un teclado. Si lo activas, puede recopilar todo lo que escribes con él, también las contraseñas.",
+  "Contiene una tastiera. Se la attivi, può raccogliere tutto ciò che digiti con essa, anche le password.")
+s("apk_admin",
+  "Chce byť správcom zariadenia. Taká appka sa ťažšie odinštaluje.",
+  "Wants to be a device admin. Such an app is harder to uninstall.",
+  "Will Geräteadministrator werden. Eine solche App lässt sich schwerer deinstallieren.",
+  "Veut être administrateur de l'appareil. Une telle app est plus difficile à désinstaller.",
+  "Quiere ser administrador del dispositivo. Una app así es más difícil de desinstalar.",
+  "Vuole essere amministratore del dispositivo. Un'app così è più difficile da disinstallare.")
+s("apk_install", "Môže inštalovať ďalšie appky (s tvojím súhlasom).", "Can install other apps (with your consent).", "Kann weitere Apps installieren (mit deiner Zustimmung).", "Peut installer d'autres apps (avec ton accord).", "Puede instalar otras apps (con tu permiso).", "Può installare altre app (con il tuo consenso).")
+s("apk_overlay", "Môže kresliť cez iné appky.", "Can draw over other apps.", "Kann über anderen Apps einblenden.", "Peut s'afficher par-dessus d'autres apps.", "Puede mostrarse sobre otras apps.", "Può sovrapporsi ad altre app.")
+s("apk_combo",
+  "Služba dostupnosti spolu s kreslením cez appky alebo čítaním SMS je kombinácia, ktorú zneužíva bankový malvér. Potrebujú ju aj niektoré legitímne appky, napríklad správcovia hesiel.",
+  "An accessibility service together with drawing over apps or reading SMS is a combination abused by banking malware. Some legitimate apps, such as password managers, need it too.",
+  "Ein Bedienungshilfe-Dienst zusammen mit Einblenden über Apps oder SMS-Lesen ist eine Kombination, die Banking-Schadsoftware missbraucht. Auch manche seriöse Apps wie Passwortmanager brauchen sie.",
+  "Un service d'accessibilité combiné à l'affichage par-dessus les apps ou à la lecture des SMS est une combinaison exploitée par les malwares bancaires. Certaines apps légitimes, comme les gestionnaires de mots de passe, en ont aussi besoin.",
+  "Un servicio de accesibilidad junto con mostrarse sobre otras apps o leer SMS es una combinación que usa el malware bancario. Algunas apps legítimas, como los gestores de contraseñas, también la necesitan.",
+  "Un servizio di accessibilità insieme alla sovrapposizione ad altre app o alla lettura degli SMS è una combinazione sfruttata dal malware bancario. Anche alcune app legittime, come i gestori di password, ne hanno bisogno.")
+s("apk_perms", "Citlivé povolenia: %1$s", "Sensitive permissions: %1$s", "Sensible Berechtigungen: %1$s", "Autorisations sensibles : %1$s", "Permisos sensibles: %1$s", "Autorizzazioni sensibili: %1$s")
+s("apk_perms_none",
+  "Nežiada žiadne z citlivých povolení (poloha, kontakty, mikrofón, kamera, SMS a ďalšie).",
+  "Asks for none of the sensitive permissions (location, contacts, microphone, camera, SMS and others).",
+  "Verlangt keine der sensiblen Berechtigungen (Standort, Kontakte, Mikrofon, Kamera, SMS und weitere).",
+  "Ne demande aucune des autorisations sensibles (position, contacts, micro, caméra, SMS et autres).",
+  "No pide ninguno de los permisos sensibles (ubicación, contactos, micrófono, cámara, SMS y otros).",
+  "Non chiede nessuna delle autorizzazioni sensibili (posizione, contatti, microfono, fotocamera, SMS e altre).")
+s("apk_trackers_title", "Sledovacie knižnice", "Tracking libraries", "Tracking-Bibliotheken", "Bibliothèques de pistage", "Bibliotecas de rastreo", "Librerie di tracciamento")
+s("apk_trackers", "V kóde: %1$s", "In the code: %1$s", "Im Code: %1$s", "Dans le code : %1$s", "En el código: %1$s", "Nel codice: %1$s")
+s("apk_trackers_none",
+  "V kóde sa nenašla žiadna zo známych sledovacích knižníc. Zoznam nie je úplný.",
+  "None of the known tracking libraries were found in the code. The list isn't complete.",
+  "Im Code wurde keine der bekannten Tracking-Bibliotheken gefunden. Die Liste ist nicht vollständig.",
+  "Aucune des bibliothèques de pistage connues n'a été trouvée dans le code. La liste n'est pas complète.",
+  "No se encontró ninguna de las bibliotecas de rastreo conocidas en el código. La lista no es completa.",
+  "Nel codice non è stata trovata nessuna delle librerie di tracciamento note. L'elenco non è completo.")
+s("apk_nocode",
+  "Kód appky sa nedá prečítať, takže knižnice audit nevie zistiť.",
+  "The app's code can't be read, so Audit can't tell which libraries it uses.",
+  "Der Code der App lässt sich nicht lesen, daher kann Audit die Bibliotheken nicht feststellen.",
+  "Le code de l'app ne peut pas être lu, Audit ne peut donc pas savoir quelles bibliothèques elle utilise.",
+  "El código de la app no se puede leer, así que Audit no puede saber qué bibliotecas usa.",
+  "Il codice dell'app non può essere letto, quindi Audit non può sapere quali librerie usa.")
+
+# ── v2.11: tip 25 (NBÚ, Polícia SR + SLSP, ESET NGate) ──
+s("tip_25_t",
+  "Kartu k telefónu na pokyn neprikladaj",
+  "Don't hold your card to the phone on request",
+  "Halte deine Karte nicht auf Aufforderung ans Telefon",
+  "Ne colle pas ta carte au téléphone sur demande",
+  "No acerques la tarjeta al teléfono si te lo piden",
+  "Non avvicinare la carta al telefono su richiesta")
+s("tip_25_b",
+  "Ak ťa volajúci, správa alebo appka vyzve, aby si priložil platobnú kartu k telefónu a zadal PIN, je to podvod. Falošná appka tak prečíta kartu a útočník s ňou na diaľku platí alebo vyberá z bankomatu. Banka ani polícia to nikdy nežiada; polož a zavolaj banke na číslo z karty.",
+  "If a caller, message or app asks you to hold your payment card to the phone and enter your PIN, it's a scam. A fake app reads the card that way, and the attacker uses it remotely to pay or withdraw cash. Your bank and the police never ask for this; hang up and call your bank on the number on your card.",
+  "Wenn dich ein Anrufer, eine Nachricht oder eine App auffordert, deine Bankkarte ans Telefon zu halten und die PIN einzugeben, ist das Betrug. Eine gefälschte App liest so die Karte aus, und der Angreifer bezahlt damit aus der Ferne oder hebt Geld ab. Bank und Polizei verlangen das nie; leg auf und ruf deine Bank unter der Nummer auf der Karte an.",
+  "Si un appelant, un message ou une app te demande de coller ta carte bancaire au téléphone et de saisir ton code, c'est une arnaque. Une fausse app lit ainsi la carte, et l'escroc s'en sert à distance pour payer ou retirer de l'argent. Ta banque et la police ne le demandent jamais ; raccroche et appelle ta banque au numéro inscrit sur la carte.",
+  "Si alguien que te llama, un mensaje o una app te pide que acerques la tarjeta al teléfono y escribas el PIN, es una estafa. Una app falsa lee así la tarjeta y el atacante la usa a distancia para pagar o sacar dinero. Tu banco y la policía nunca lo piden; cuelga y llama al banco al número de la tarjeta.",
+  "Se chi ti chiama, un messaggio o un'app ti chiede di avvicinare la carta al telefono e inserire il PIN, è una truffa. Un'app falsa legge così la carta e il truffatore la usa a distanza per pagare o prelevare. La banca e la polizia non lo chiedono mai; riattacca e chiama la banca al numero sulla carta.")
+
 # ── v2.10: tip 24 (zdroje v audit-tipy.md) ──
 s("tip_24_t",
   "Dohodni si s rodinou bezpečnostné heslo",
@@ -1655,12 +1801,12 @@ s("news_hello",
   "Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.")
 # PRI KAŽDOM VYDANÍ PREPÍSAŤ: novinky danej verzie, odseky oddelené prázdnym riadkom (\n\n) = jedna bublina
 s("news_text",
-  "Nové vo v2.10: v Kontrole telefónu pribudlo „Kto drží kľúče“. Uvidíš, ktorá appka je predvolená pre prehliadač, SMS, telefón, klávesnicu, domovskú obrazovku a asistenta.\n\nAppky, ktoré prišli s telefónom, sa v „Môže ma niekto sledovať?“ už nemiešajú s tými, ktoré si inštaloval ty.\n\nA nový tip: ako sa brániť podvodníkom, ktorí sa do telefónu vydávajú za tvojich blízkych.",
-  "New in v2.10: Phone check now has “Who holds the keys”. You'll see which app is the default for the browser, SMS, phone, keyboard, home screen and assistant.\n\nIn “Could someone be spying on me?”, apps that came with the phone no longer mix with the ones you installed yourself.\n\nAnd a new tip: how to protect yourself from scammers who call pretending to be your family.",
-  "Neu in v2.10: Im Telefon-Check gibt es jetzt „Wer die Schlüssel hat“. Du siehst, welche App Standard für Browser, SMS, Telefon, Tastatur, Startbildschirm und Assistent ist.\n\nUnter „Kann mich jemand überwachen?“ mischen sich Apps, die mit dem Telefon kamen, nicht mehr unter die, die du selbst installiert hast.\n\nUnd ein neuer Tipp: wie du dich vor Betrügern schützt, die sich am Telefon als deine Angehörigen ausgeben.",
-  "Nouveau dans la v2.10 : la vérification du téléphone propose « Qui détient les clés ». Tu vois quelle app est utilisée par défaut pour le navigateur, les SMS, le téléphone, le clavier, l'écran d'accueil et l'assistant.\n\nDans « Quelqu'un peut-il m'espionner ? », les apps fournies avec le téléphone ne se mélangent plus avec celles que tu as installées.\n\nEt un nouveau conseil : comment te protéger des escrocs qui appellent en se faisant passer pour tes proches.",
-  "Novedad en la v2.10: la revisión del teléfono incluye «Quién tiene las llaves». Verás qué app es la predeterminada para el navegador, los SMS, el teléfono, el teclado, la pantalla de inicio y el asistente.\n\nEn «¿Alguien podría espiarme?», las apps que venían con el teléfono ya no se mezclan con las que instalaste tú.\n\nY un consejo nuevo: cómo protegerte de los estafadores que llaman haciéndose pasar por tu familia.",
-  "Novità della v2.10: il controllo del telefono ora ha «Chi ha le chiavi». Vedi quale app è predefinita per browser, SMS, telefono, tastiera, schermata Home e assistente.\n\nIn «Qualcuno potrebbe spiarmi?», le app arrivate con il telefono non si mescolano più con quelle che hai installato tu.\n\nE un nuovo consiglio: come difenderti dai truffatori che chiamano fingendosi tuoi familiari.")
+  "Nové vo v2.11: súbor APK si môžeš skontrolovať ešte pred inštaláciou. Ťukni na „Skontrolovať súbor APK“ na hlavnej obrazovke alebo ho do auditu pošli cez „Otvoriť v“ či „Zdieľať“.\n\nUkážem ti, kto ho podpísal, o čo požiada a aké sledovacie knižnice má v kóde. Antivírus nie som, takže ti nepoviem, že je bezpečný.\n\nSpoznám aj ďalšie reklamné a sledovacie knižnice a pribudol tip: kedy kartu k telefónu nikdy neprikladať.",
+  "New in v2.11: you can check an APK file before installing it. Tap “Check an APK file” on the main screen, or send it to Audit with “Open with” or “Share”.\n\nI'll show you who signed it, what it will ask for and which tracking libraries are in its code. I'm not an antivirus, so I won't tell you it's safe.\n\nI also recognise more ad and tracking libraries, and there's a new tip: when never to hold your card to the phone.",
+  "Neu in v2.11: Du kannst eine APK-Datei vor der Installation prüfen. Tippe auf dem Hauptbildschirm auf „APK-Datei prüfen“ oder schick sie Audit über „Öffnen mit“ oder „Teilen“.\n\nIch zeige dir, wer sie signiert hat, was sie verlangen wird und welche Tracking-Bibliotheken im Code stecken. Ich bin kein Virenscanner, darum sage ich dir nicht, dass sie sicher ist.\n\nIch erkenne außerdem weitere Werbe- und Tracking-Bibliotheken, und es gibt einen neuen Tipp: wann du deine Karte nie ans Telefon halten solltest.",
+  "Nouveau dans la v2.11 : tu peux vérifier un fichier APK avant de l'installer. Touche « Vérifier un fichier APK » sur l'écran principal, ou envoie-le à Audit avec « Ouvrir avec » ou « Partager ».\n\nJe te montre qui l'a signé, ce qu'il demandera et quelles bibliothèques de pistage se trouvent dans son code. Je ne suis pas un antivirus, je ne te dirai donc pas qu'il est sûr.\n\nJe reconnais aussi d'autres bibliothèques publicitaires et de pistage, et il y a un nouveau conseil : quand ne jamais coller ta carte au téléphone.",
+  "Novedad en la v2.11: puedes revisar un archivo APK antes de instalarlo. Toca «Revisar un archivo APK» en la pantalla principal o envíaselo a Audit con «Abrir con» o «Compartir».\n\nTe muestro quién lo firmó, qué pedirá y qué bibliotecas de rastreo lleva en el código. No soy un antivirus, así que no te diré que es seguro.\n\nAdemás reconozco más bibliotecas publicitarias y de rastreo, y hay un consejo nuevo: cuándo no acercar nunca la tarjeta al teléfono.",
+  "Novità della v2.11: puoi controllare un file APK prima di installarlo. Tocca «Controlla un file APK» nella schermata principale o invialo ad Audit con «Apri con» o «Condividi».\n\nTi mostro chi l'ha firmato, cosa chiederà e quali librerie di tracciamento ha nel codice. Non sono un antivirus, quindi non ti dirò che è sicuro.\n\nRiconosco anche altre librerie pubblicitarie e di tracciamento, e c'è un nuovo consiglio: quando non avvicinare mai la carta al telefono.")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL
