@@ -606,6 +606,8 @@
     <string name="apk_nocode">Le code de l\'app ne peut pas être lu ; Audit ne peut donc pas savoir quelles bibliothèques elle utilise.</string>
     <string name="tip_25_t">Ne pose pas ta carte contre le téléphone sur demande</string>
     <string name="tip_25_b">Si un appelant, un message ou une app te demande de coller ta carte bancaire au téléphone et de saisir ton code, c\'est une arnaque. Une fausse app lit ainsi la carte, et l\'escroc s\'en sert à distance pour payer ou retirer de l\'argent. Ta banque et la police ne le demandent jamais ; raccroche et appelle ta banque au numéro inscrit sur la carte.</string>
+    <string name="tip_26_t">N\'appelle pas le numéro d\'une alerte de paiement</string>
+    <string name="tip_26_b">Un SMS ou un e-mail frauduleux signale un paiement suspect et te donne un numéro à appeler tout de suite. C\'est un escroc qui répond, pas ta banque, même si le message semble venir de ta banque. Vérifie le paiement dans l\'app de ta banque et appelle-la au numéro inscrit sur ta carte ou sur son site.</string>
     <string name="tip_24_t">Choisis avec ta famille un mot secret</string>
     <string name="tip_24_b">Des escrocs se font passer pour un petit-enfant ou un enfant en détresse, et la voix comme le numéro peuvent être imités. Mets-toi d\'accord avec tes proches sur un mot que vous seuls connaissez et, face à une demande d\'argent inattendue, laisse l\'appelant le dire sans l\'aider. Plus sûr encore : raccroche et appelle le numéro enregistré.</string>
     <string name="def_title">Qui détient les clés</string>
@@ -632,7 +634,7 @@
     <string name="news_skip">Passer</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l\'écran pour continuer.</string>
-    <string name="news_text">Nouveau dans la v2.11 : tu peux vérifier un fichier APK avant de l\'installer. Touche « Vérifier un fichier APK » sur l\'écran principal, ou envoie-le à Audit avec « Ouvrir avec » ou « Partager ».\n\nJe te montre avec quelle clé il est signé, ce qu\'il demandera et quelles bibliothèques de pistage se trouvent dans son code. Je ne suis pas un antivirus, je ne te dirai donc pas qu\'il est sûr.\n\nJe reconnais aussi d\'autres bibliothèques publicitaires et de pistage, et il y a un nouveau conseil : quand ne jamais coller ta carte au téléphone.</string>
+    <string name="news_text">Nouveau dans la v2.12 : le haut de l\'écran principal défile maintenant, tu vois donc plus d\'apps à la fois. La recherche et le tri restent en haut, à portée de main. Merci à un utilisateur de GitHub pour l\'idée.\n\nIl y a aussi un nouveau conseil : pourquoi ne pas appeler le numéro d\'un message sur un paiement suspect.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorisation</item>
         <item quantity="many">%1$d autorisations</item>

@@ -51,6 +51,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -969,6 +970,7 @@ internal fun levelColor(level: Level?): Color = when (level) {
     null -> MaterialTheme.colorScheme.outline
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AppListScreen(
     s: S,
@@ -1317,194 +1319,12 @@ fun AppListScreen(
             }
         }
 
-        // ── rozsah: aplikácie / systémové / spolu ──
-        ScopeSwitch(
-            selected = listScope,
-            counts = counts,
-            labels = mapOf(
-                ListScope.APPS to appsLabel,
-                ListScope.SYSTEM to sysLabel,
-                ListScope.ALL to s.tileAll
-            ),
-            onSelect = { listScope = it }
-        )
-
-        // ── hľadanie ──
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = {
-                Text(
-                    s.searchLabel,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 14.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            },
-            singleLine = true,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
-            shape = RoundedCornerShape(3.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                cursorColor = MaterialTheme.colorScheme.primary
-            ),
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Default.Search,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp)
-                )
-            },
-            trailingIcon = {
-                if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = s.clear,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 10.dp)
-        )
-
-        // ── skenovanie ──
-        FxButton(
-            onClick = {
-                progress = 0
-                scope.launch {
-                    // čerstvý zoznam: aktuálne cesty k APK, aktuálne povolenia,
-                    // a aj appky nainštalované od spustenia Auditu
-                    val fresh = withContext(Dispatchers.IO) { loadApps(context) }
-                    AppCache.apps = fresh
-                    apps = fresh
-                    val target = fresh.filter { it.inScope(listScope) }
-                    // Celkový počet sa zapamätá pri štarte. Prepínač rozsahu
-                    // zostáva klikateľný a scanTarget sa z neho prepočítava, takže
-                    // prepnutím počas skenu by ukazovateľ ukazoval „300 / 150".
-                    scanTotal = target.size
-                    scanAllApps(
-                        ctx = context,
-                        apps = target,
-                        db = db,
-                        onResult = { pkg, result -> store(pkg, result) },
-                        onProgress = { done -> progress = done }
-                    )
-                    changes = db.dao().recentChanges()
-                    progress = null
-                }
-            },
-            enabled = progress == null && apps.isNotEmpty(),
-            shape = RoundedCornerShape(3.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 10.dp)
-        ) {
-            Text(
-                text = progress?.let { s.scanProgress(it, scanTotal) } ?: s.scanAll,
-                fontFamily = FontFamily.Monospace
-            )
-        }
-
-        val progressNow = progress
-        if (progressNow != null) {
-            val total = scanTotal.coerceAtLeast(1)
-            LinearProgressIndicator(
-                progress = { (progressNow.toFloat() / total).coerceIn(0f, 1f) },
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp)
-                    .padding(top = 4.dp)
-            )
-        }
-        // v1.8: kontrola telefónu a prehľad podľa povolení
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
-        ) {
-            FxOutlinedButton(
-                onClick = { showCheck = true },
-                modifier = Modifier.weight(1f)
-            ) { Text(s.navCheck, fontSize = 13.sp, textAlign = TextAlign.Center) }
-            FxOutlinedButton(
-                onClick = { showByPerm = true },
-                modifier = Modifier.weight(1f)
-            ) { Text(s.navByPerm, fontSize = 13.sp, textAlign = TextAlign.Center) }
-        }
-        // v2.8: tip na bezpečnosť (tip týždňa, okno s ďalší / predchádzajúci)
+        // v2.12 (GitHub issue #1): horná časť sa pri posúvaní odroluje, aby bolo vidieť viac appiek.
+        // Hľadanie, priebeh skenu a zoradenie ostávajú prilepené hore (stickyHeader).
+        // Stav okien a výber súboru sú mimo zoznamu, aby sa pri odrolovaní nezrušili.
         var showTips by remember { mutableStateOf(false) }
-        TipRow(s, modifier = Modifier.padding(top = 8.dp)) { showTips = true }
         if (showTips) TipDialog(s) { showTips = false }
-        // v2.11: kontrola súboru APK pred inštaláciou
-        ApkCheckRow(s, modifier = Modifier.padding(top = 8.dp))
-        // v1.7 zoradenie, v1.9 menu „Zoradiť a filtrovať": dve skupiny, dajú sa kombinovať.
-        // Zoradenie sa pamätá (Prefs), filter nie.
-        Box(modifier = Modifier.align(Alignment.End)) {
-            Column(horizontalAlignment = Alignment.End,
-                modifier = Modifier.clickable { sortMenuOpen = true }.padding(top = 8.dp, bottom = 4.dp)) {
-                Text(
-                    text = s.sortLabel + " " + s.sortName(sortMode) + " ▾",
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                if (listFilter != ListFilter.ALL) {
-                    Text(
-                        text = s.filterLabel + " " + s.filterName(listFilter) + " (" + visible.size + ")",
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.primary,
-                        textAlign = TextAlign.End
-                    )
-                }
-            }
-            DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
-                MenuHeader(s.menuSort)
-                SortMode.entries.forEach { m ->
-                    DropdownMenuItem(
-                        text = { Text((if (m == sortMode) "● " else "○ ") + s.sortName(m)) },
-                        onClick = {
-                            sortMode = m
-                            Prefs.setSort(context, m)
-                            sortMenuOpen = false
-                        }
-                    )
-                }
-                MenuHeader(s.menuShow)
-                ListFilter.entries.forEach { f ->
-                    DropdownMenuItem(
-                        text = { Text((if (f == listFilter) "● " else "○ ") + s.filterName(f)) },
-                        onClick = {
-                            listFilter = f
-                            sortMenuOpen = false
-                        }
-                    )
-                }
-            }
-        }
-        // v1.9: filter závislý od skenu pri neoskenovaných appkách — výrazne, nie šedým textom,
-        // aby krátky/prázdny zoznam nepôsobil ako „čisté".
-        if (listFilter.needsScan) {
-            val unscanned = scanTarget.count { it.packageName !in scanned }
-            if (unscanned > 0) {
-                Text(
-                    text = "⚠ " + s.filterUnscanned(unscanned),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = levelColor(Level.WARN),
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
-                )
-            }
-        }
+        val pickApk = rememberApkPicker()
 
         // Zmeny, z ktorých po odfiltrovaní vlastných povolení aplikácie nič
         // nezostalo, sa nezobrazujú — inak by na obrazovke visel prázdny rámček.
@@ -1518,6 +1338,206 @@ fun AppListScreen(
 
         // ── zoznam ──
         LazyColumn {
+            item(key = "top") {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    // ── rozsah: aplikácie / systémové / spolu ──
+                    ScopeSwitch(
+                        selected = listScope,
+                        counts = counts,
+                        labels = mapOf(
+                            ListScope.APPS to appsLabel,
+                            ListScope.SYSTEM to sysLabel,
+                            ListScope.ALL to s.tileAll
+                        ),
+                        onSelect = { listScope = it }
+                    )
+
+                    // ── skenovanie ──
+                    FxButton(
+                        onClick = {
+                            progress = 0
+                            scope.launch {
+                                // čerstvý zoznam: aktuálne cesty k APK, aktuálne povolenia,
+                                // a aj appky nainštalované od spustenia Auditu
+                                val fresh = withContext(Dispatchers.IO) { loadApps(context) }
+                                AppCache.apps = fresh
+                                apps = fresh
+                                val target = fresh.filter { it.inScope(listScope) }
+                                // Celkový počet sa zapamätá pri štarte. Prepínač rozsahu
+                                // zostáva klikateľný a scanTarget sa z neho prepočítava, takže
+                                // prepnutím počas skenu by ukazovateľ ukazoval „300 / 150".
+                                scanTotal = target.size
+                                scanAllApps(
+                                    ctx = context,
+                                    apps = target,
+                                    db = db,
+                                    onResult = { pkg, result -> store(pkg, result) },
+                                    onProgress = { done -> progress = done }
+                                )
+                                changes = db.dao().recentChanges()
+                                progress = null
+                            }
+                        },
+                        enabled = progress == null && apps.isNotEmpty(),
+                        shape = RoundedCornerShape(3.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 10.dp)
+                    ) {
+                        Text(
+                            text = progress?.let { s.scanProgress(it, scanTotal) } ?: s.scanAll,
+                            fontFamily = FontFamily.Monospace
+                        )
+                    }
+
+                    // v1.8: kontrola telefónu a prehľad podľa povolení
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                    ) {
+                        FxOutlinedButton(
+                            onClick = { showCheck = true },
+                            modifier = Modifier.weight(1f)
+                        ) { Text(s.navCheck, fontSize = 13.sp, textAlign = TextAlign.Center) }
+                        FxOutlinedButton(
+                            onClick = { showByPerm = true },
+                            modifier = Modifier.weight(1f)
+                        ) { Text(s.navByPerm, fontSize = 13.sp, textAlign = TextAlign.Center) }
+                    }
+                    // v2.8: tip na bezpečnosť (tip týždňa, okno s ďalší / predchádzajúci)
+                    TipRow(s, modifier = Modifier.padding(top = 8.dp)) { showTips = true }
+                    // v2.11: kontrola súboru APK pred inštaláciou
+                    ApkCheckRow(s, modifier = Modifier.padding(top = 8.dp), onPick = pickApk)
+                }
+            }
+            stickyHeader(key = "search") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.background)
+                        .padding(bottom = 2.dp)
+                ) {
+                    // ── hľadanie ──
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = {
+                            Text(
+                                s.searchLabel,
+                                fontFamily = FontFamily.Monospace,
+                                fontSize = 14.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        singleLine = true,
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
+                        shape = RoundedCornerShape(3.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                            cursorColor = MaterialTheme.colorScheme.primary
+                        ),
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        },
+                        trailingIcon = {
+                            if (query.isNotEmpty()) {
+                                IconButton(onClick = { query = "" }) {
+                                    Icon(
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = s.clear,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp)
+                    )
+
+                    val progressNow = progress
+                    if (progressNow != null) {
+                        val total = scanTotal.coerceAtLeast(1)
+                        LinearProgressIndicator(
+                            progress = { (progressNow.toFloat() / total).coerceIn(0f, 1f) },
+                            color = MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(4.dp)
+                                .padding(top = 4.dp)
+                        )
+                    }
+                    // v1.7 zoradenie, v1.9 menu „Zoradiť a filtrovať": dve skupiny, dajú sa kombinovať.
+                    // Zoradenie sa pamätá (Prefs), filter nie.
+                    Box(modifier = Modifier.align(Alignment.End)) {
+                        Column(horizontalAlignment = Alignment.End,
+                            modifier = Modifier.clickable { sortMenuOpen = true }.padding(top = 8.dp, bottom = 4.dp)) {
+                            Text(
+                                text = s.sortLabel + " " + s.sortName(sortMode) + " ▾",
+                                fontFamily = FontFamily.Monospace,
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            if (listFilter != ListFilter.ALL) {
+                                Text(
+                                    text = s.filterLabel + " " + s.filterName(listFilter) + " (" + visible.size + ")",
+                                    fontFamily = FontFamily.Monospace,
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textAlign = TextAlign.End
+                                )
+                            }
+                        }
+                        DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
+                            MenuHeader(s.menuSort)
+                            SortMode.entries.forEach { m ->
+                                DropdownMenuItem(
+                                    text = { Text((if (m == sortMode) "● " else "○ ") + s.sortName(m)) },
+                                    onClick = {
+                                        sortMode = m
+                                        Prefs.setSort(context, m)
+                                        sortMenuOpen = false
+                                    }
+                                )
+                            }
+                            MenuHeader(s.menuShow)
+                            ListFilter.entries.forEach { f ->
+                                DropdownMenuItem(
+                                    text = { Text((if (f == listFilter) "● " else "○ ") + s.filterName(f)) },
+                                    onClick = {
+                                        listFilter = f
+                                        sortMenuOpen = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+                    // v1.9: filter závislý od skenu pri neoskenovaných appkách — výrazne, nie šedým textom,
+                    // aby krátky/prázdny zoznam nepôsobil ako „čisté".
+                    if (listFilter.needsScan) {
+                        val unscanned = scanTarget.count { it.packageName !in scanned }
+                        if (unscanned > 0) {
+                            Text(
+                                text = "⚠ " + s.filterUnscanned(unscanned),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = levelColor(Level.WARN),
+                                textAlign = TextAlign.End,
+                                modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
+                            )
+                        }
+                    }
+
+                }
+            }
             if (shownChanges.isNotEmpty() && query.isBlank()) {
                 item {
                     Column(

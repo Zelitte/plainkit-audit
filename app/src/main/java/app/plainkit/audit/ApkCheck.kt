@@ -174,10 +174,17 @@ private fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
 
 /** Riadok na hlavnej obrazovke pod tipom — otvorí systémové okno na výber súboru. */
 @Composable
-internal fun ApkCheckRow(s: S, modifier: Modifier = Modifier) {
+internal fun rememberApkPicker(): () -> Unit {
+    // v2.12: výber súboru drží obrazovka, nie riadok — riadok je v posúvanom zozname
+    // a pri odrolovaní by sa s ním zrušil aj registrovaný launcher.
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) ApkCheckState.uri = uri
     }
+    return { runCatching { pick.launch(arrayOf(APK_MIME, "application/octet-stream")) } }
+}
+
+@Composable
+internal fun ApkCheckRow(s: S, modifier: Modifier = Modifier, onPick: () -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -185,7 +192,7 @@ internal fun ApkCheckRow(s: S, modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .border(1.dp, accent.copy(alpha = 0.33f), RoundedCornerShape(10.dp))
-            .clickable { runCatching { pick.launch(arrayOf(APK_MIME, "application/octet-stream")) } }
+            .clickable { onPick() }
             .padding(horizontal = 12.dp, vertical = 9.dp)
     ) {
         Text("📦", fontSize = 16.sp)

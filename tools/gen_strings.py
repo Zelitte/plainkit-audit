@@ -1670,6 +1670,22 @@ s("tip_25_b",
   "Si te llaman, o un mensaje o una app te piden que acerques la tarjeta al teléfono y escribas el PIN, es una estafa. Una app falsa lee así la tarjeta y el atacante la usa a distancia para pagar o sacar dinero. Tu banco y la policía nunca lo piden; cuelga y llama al banco al número de la tarjeta.",
   "Se una persona al telefono, un messaggio o un'app ti chiede di avvicinare la carta al telefono e inserire il PIN, è una truffa. Un'app falsa legge così la carta e il truffatore la usa a distanza per pagare o prelevare. La tua banca e le forze dell'ordine non te lo chiederanno mai; riattacca e chiama la banca al numero sulla carta.")
 
+# ── v2.12: tip 26 (zdroje v audit-tipy.md) ──
+s("tip_26_t",
+  "Na číslo zo správy o platbe nevolaj",
+  "Don't call the number in a payment alert",
+  "Ruf nicht die Nummer aus einer Zahlungswarnung an",
+  "N'appelle pas le numéro d'une alerte de paiement",
+  "No llames al número de un aviso de pago",
+  "Non chiamare il numero di un avviso di pagamento")
+s("tip_26_b",
+  "Podvodná SMS alebo e-mail hlási podozrivú platbu a dá ti číslo, na ktoré máš hneď zavolať. Ozve sa podvodník, nie banka, aj keď správa vyzerá, že prišla od banky. Platbu si pozri v bankovej appke a banke zavolaj na číslo z karty alebo z jej webu.",
+  "A scam text or email reports a suspicious payment and gives you a number to call right away. A scammer answers, not your bank, even if the message seems to come from your bank. Check the payment in your banking app and call your bank on the number on your card or its website.",
+  "Eine betrügerische SMS oder E-Mail meldet eine verdächtige Zahlung und nennt eine Nummer, die du sofort anrufen sollst. Dort meldet sich ein Betrüger, nicht deine Bank – auch wenn die Nachricht scheinbar von deiner Bank kommt. Prüfe die Zahlung in deiner Banking-App und ruf deine Bank unter der Nummer auf deiner Karte oder ihrer Website an.",
+  "Un SMS ou un e-mail frauduleux signale un paiement suspect et te donne un numéro à appeler tout de suite. C'est un escroc qui répond, pas ta banque, même si le message semble venir de ta banque. Vérifie le paiement dans l'app de ta banque et appelle-la au numéro inscrit sur ta carte ou sur son site.",
+  "Un SMS o correo fraudulento avisa de un cargo sospechoso y te da un número para llamar enseguida. Contesta un estafador, no tu banco, aunque el mensaje parezca venir de tu banco. Revisa el cargo en la app de tu banco y llámalo al número que aparece en tu tarjeta o en su web.",
+  "Un SMS o un'e-mail truffa segnala un pagamento sospetto e ti dà un numero da chiamare subito. Risponde un truffatore, non la tua banca, anche se il messaggio sembra arrivare dalla tua banca. Controlla il pagamento nell'app della banca e chiamala al numero sulla tua carta o sul suo sito.")
+
 # ── v2.10: tip 24 (zdroje v audit-tipy.md) ──
 s("tip_24_t",
   "Dohodni si s rodinou bezpečnostné heslo",
@@ -1753,12 +1769,12 @@ s("news_hello",
   "Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.")
 # PRI KAŽDOM VYDANÍ PREPÍSAŤ: novinky danej verzie, odseky oddelené prázdnym riadkom (\n\n) = jedna bublina
 s("news_text",
-  "Nové vo v2.11: súbor APK si môžeš skontrolovať ešte pred inštaláciou. Ťukni na „Skontrolovať súbor APK“ na hlavnej obrazovke alebo ho do auditu pošli cez „Otvoriť v“ či „Zdieľať“.\n\nUkážem ti, akým kľúčom je podpísaný, o čo požiada a aké sledovacie knižnice má v kóde. Antivírus nie som, takže ti nepoviem, že je bezpečný.\n\nSpoznám aj ďalšie reklamné a sledovacie knižnice a pribudol tip: kedy kartu k telefónu nikdy neprikladať.",
-  "New in v2.11: you can check an APK file before installing it. Tap “Check an APK file” on the main screen, or send it to Audit with “Open with” or “Share”.\n\nI'll show you what key it's signed with, what it will ask for and which tracking libraries are in its code. I'm not an antivirus, so I won't tell you it's safe.\n\nI also recognise more ad and tracking libraries, and there's a new tip: when never to hold your card to the phone.",
-  "Neu in v2.11: Du kannst eine APK-Datei vor der Installation prüfen. Tippe auf dem Hauptbildschirm auf „APK-Datei prüfen“ oder schick sie Audit über „Öffnen mit“ oder „Teilen“.\n\nIch zeige dir, mit welchem Schlüssel sie signiert ist, was sie verlangen wird und welche Tracking-Bibliotheken im Code stecken. Ich bin kein Virenscanner, darum sage ich dir nicht, dass sie sicher ist.\n\nIch erkenne außerdem weitere Werbe- und Tracking-Bibliotheken, und es gibt einen neuen Tipp: wann du deine Karte nie ans Telefon halten solltest.",
-  "Nouveau dans la v2.11 : tu peux vérifier un fichier APK avant de l'installer. Touche « Vérifier un fichier APK » sur l'écran principal, ou envoie-le à Audit avec « Ouvrir avec » ou « Partager ».\n\nJe te montre avec quelle clé il est signé, ce qu'il demandera et quelles bibliothèques de pistage se trouvent dans son code. Je ne suis pas un antivirus, je ne te dirai donc pas qu'il est sûr.\n\nJe reconnais aussi d'autres bibliothèques publicitaires et de pistage, et il y a un nouveau conseil : quand ne jamais coller ta carte au téléphone.",
-  "Novedad en la v2.11: puedes revisar un archivo APK antes de instalarlo. Toca «Revisar un archivo APK» en la pantalla principal o envíaselo a Audit con «Abrir con» o «Compartir».\n\nTe muestro con qué clave está firmado, qué pedirá y qué bibliotecas de rastreo lleva en el código. No soy un antivirus, así que no te diré que es seguro.\n\nAdemás reconozco más bibliotecas publicitarias y de rastreo, y hay un consejo nuevo: cuándo no acercar nunca la tarjeta al teléfono.",
-  "Novità della v2.11: puoi controllare un file APK prima di installarlo. Tocca «Controlla un file APK» nella schermata principale o invialo ad Audit con «Apri con» o «Condividi».\n\nTi mostro con quale chiave è firmato, cosa chiederà e quali librerie di tracciamento ha nel codice. Non sono un antivirus, quindi non ti dirò che è sicuro.\n\nRiconosco anche altre librerie pubblicitarie e di tracciamento, e c'è un nuovo consiglio: quando non avvicinare mai la carta al telefono.")
+  "Nové vo v2.12: horná časť hlavnej obrazovky sa pri posúvaní odroluje, takže vidíš viac appiek naraz. Hľadanie a zoradenie ostanú hore po ruke. Za nápad ďakujem používateľovi z GitHubu.\n\nPribudol aj tip: prečo nevolať na číslo zo správy o podozrivej platbe.",
+  "New in v2.12: the top of the main screen now scrolls away, so you see more apps at once. Search and sorting stay at the top, within reach. Thanks to a GitHub user for the idea.\n\nThere's also a new tip: why not to call the number in a message about a suspicious payment.",
+  "Neu in v2.12: Der obere Teil des Hauptbildschirms scrollt jetzt mit, so siehst du mehr Apps auf einmal. Suche und Sortierung bleiben oben griffbereit. Danke an einen GitHub-Nutzer für die Idee.\n\nAußerdem gibt es einen neuen Tipp: warum du die Nummer aus einer Nachricht über eine verdächtige Zahlung nicht anrufen solltest.",
+  "Nouveau dans la v2.12 : le haut de l'écran principal défile maintenant, tu vois donc plus d'apps à la fois. La recherche et le tri restent en haut, à portée de main. Merci à un utilisateur de GitHub pour l'idée.\n\nIl y a aussi un nouveau conseil : pourquoi ne pas appeler le numéro d'un message sur un paiement suspect.",
+  "Novedad en la v2.12: la parte superior de la pantalla principal ahora se desplaza, así ves más apps a la vez. La búsqueda y el orden se quedan arriba, a mano. Gracias a un usuario de GitHub por la idea.\n\nTambién hay un consejo nuevo: por qué no llamar al número de un mensaje sobre un cargo sospechoso.",
+  "Novità della v2.12: la parte alta della schermata principale ora scorre via, così vedi più app insieme. Ricerca e ordinamento restano in alto, a portata di mano. Grazie a un utente di GitHub per l'idea.\n\nC'è anche un nuovo consiglio: perché non chiamare il numero di un messaggio su un pagamento sospetto.")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL

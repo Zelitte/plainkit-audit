@@ -606,6 +606,8 @@
     <string name="apk_nocode">无法读取应用代码，因此 Audit 无法判断它使用了哪些库。</string>
     <string name="tip_25_t">别按要求把银行卡贴近手机</string>
     <string name="tip_25_b">如果来电者、消息或应用让你把银行卡贴近手机并输入 PIN，那就是诈骗。假应用会借此读取卡片，骗子再远程用它付款或在 ATM 取钱。银行和警察绝不会这样要求；请挂断，并拨打卡上的号码联系银行。</string>
+    <string name="tip_26_t">别拨打付款提醒里的号码</string>
+    <string name="tip_26_b">诈骗短信或邮件会说有一笔可疑付款，并给你一个号码让你马上打过去。接电话的是骗子，不是你的银行，即使消息看起来像是银行发的。请在银行应用里查看这笔付款，并拨打银行卡上或银行官网上的号码联系银行。</string>
     <string name="tip_24_t">和家人约定一个安全暗号</string>
     <string name="tip_24_b">骗子会冒充遇到麻烦的孙子或孩子，声音和号码都可以伪造。和最亲近的人约定一个只有你们知道的词；遇到突如其来的借钱请求时，让来电者说出暗号，不要给提示。更稳妥的做法是：挂断电话，再拨打你保存的号码。</string>
     <string name="def_title">谁掌握着钥匙</string>
@@ -632,7 +634,7 @@
     <string name="news_skip">跳过</string>
     <string name="news_robot_desc">plainkit. audit 机器人</string>
     <string name="news_hello">你好，我是 plainkit. audit 的机器人。每次更新后，我都会告诉你有哪些新内容。轻触屏幕继续。</string>
-    <string name="news_text">v2.11 的新内容：安装前就可以检查 APK 文件。在主屏幕点“检查 APK 文件”，或通过“打开方式”或“分享”把它发给 Audit。\n\n我会告诉你它用什么密钥签名、会请求什么，以及代码中有哪些追踪库。我不是杀毒软件，所以不会说它是安全的。\n\n我还能识别更多广告和追踪库，并新增一条提示：什么时候绝不要把银行卡贴近手机。</string>
+    <string name="news_text">v2.12 的新内容：主屏幕顶部现在会随滚动收起，你能一次看到更多应用。搜索和排序留在顶部，随手可用。感谢一位 GitHub 用户提供的想法。\n\n还有一条新提示：为什么不要拨打可疑付款消息里的号码。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>
