@@ -1,0 +1,6 @@
+🛡️ Più app in un colpo d'occhio
+* La parte alta della schermata principale ora scorre via, così vedi più app insieme
+* Ricerca e ordinamento restano in alto, a portata di mano
+* L'idea è arrivata da un utente su GitHub, grazie
+* 💡 Nuovo consiglio su un messaggio fraudolento che cerca di convincerti a chiamare un numero
+* Nessun nuovo permesso, sempre senza internet

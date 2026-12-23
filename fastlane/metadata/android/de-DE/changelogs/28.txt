@@ -1,0 +1,6 @@
+🛡️ Mehr Apps auf einen Blick
+* Der obere Teil des Hauptbildschirms wird beim Scrollen jetzt ausgeblendet, so siehst du mehr Apps auf einmal
+* Suche und Sortierung bleiben oben griffbereit
+* Die Idee kam von einem Nutzer auf GitHub, danke
+* 💡 Neuer Tipp zu einer Betrugsnachricht, die dich dazu bringen soll, eine bestimmte Nummer anzurufen
+* Keine neuen Berechtigungen, weiterhin ohne Internet

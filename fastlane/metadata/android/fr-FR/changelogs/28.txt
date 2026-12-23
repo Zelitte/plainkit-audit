@@ -1,0 +1,6 @@
+🛡️ Plus d'apps d'un coup d'œil
+* Le haut de l'écran principal disparaît maintenant quand tu fais défiler, tu vois donc plus d'apps à la fois
+* La recherche et le tri restent en haut, à portée de main
+* L'idée vient d'un utilisateur sur GitHub, merci
+* 💡 Nouveau conseil sur un message frauduleux qui cherche à te faire appeler un numéro
+* Aucune nouvelle autorisation, toujours sans internet

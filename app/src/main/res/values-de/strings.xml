@@ -606,7 +606,7 @@
     <string name="apk_nocode">Der Code der App lässt sich nicht lesen, daher kann Audit die Bibliotheken nicht feststellen.</string>
     <string name="tip_25_t">Halte deine Karte nicht auf Aufforderung ans Telefon</string>
     <string name="tip_25_b">Wenn dich ein Anrufer, eine Nachricht oder eine App auffordert, deine Bankkarte ans Telefon zu halten und die PIN einzugeben, ist das Betrug. Eine gefälschte App liest so die Karte aus, und der Angreifer bezahlt damit aus der Ferne oder hebt Geld ab. Deine Bank und die Polizei verlangen das nie; leg auf und ruf deine Bank unter der Nummer auf der Karte an.</string>
-    <string name="tip_26_t">Ruf nicht die Nummer aus einer Zahlungswarnung an</string>
+    <string name="tip_26_t">Ruf nicht die Nummer aus einer Nachricht über eine verdächtige Zahlung an</string>
     <string name="tip_26_b">Eine betrügerische SMS oder E-Mail meldet eine verdächtige Zahlung und nennt eine Nummer, die du sofort anrufen sollst. Dort meldet sich ein Betrüger, nicht deine Bank – auch wenn die Nachricht scheinbar von deiner Bank kommt. Prüfe die Zahlung in deiner Banking-App und ruf deine Bank unter der Nummer auf deiner Karte oder ihrer Website an.</string>
     <string name="tip_24_t">Vereinbare ein Familien-Codewort</string>
     <string name="tip_24_b">Betrüger geben sich als Enkel oder Kind in Not aus, Stimme und Nummer lassen sich fälschen. Vereinbare mit deinen Nächsten ein Wort, das nur ihr kennt, und lass es bei einer unerwarteten Bitte um Geld den Anrufer sagen, ohne Hinweise. Noch sicherer: auflegen und die gespeicherte Nummer anrufen.</string>
@@ -634,7 +634,7 @@
     <string name="news_skip">Überspringen</string>
     <string name="news_robot_desc">Roboter von plainkit. audit</string>
     <string name="news_hello">Hallo, ich bin der Roboter von plainkit. audit. Nach jedem Update erzähle ich dir, was neu ist. Tippe, dann geht\'s weiter.</string>
-    <string name="news_text">Neu in v2.12: Der obere Teil des Hauptbildschirms scrollt jetzt mit, so siehst du mehr Apps auf einmal. Suche und Sortierung bleiben oben griffbereit. Danke an einen GitHub-Nutzer für die Idee.\n\nAußerdem gibt es einen neuen Tipp: warum du die Nummer aus einer Nachricht über eine verdächtige Zahlung nicht anrufen solltest.</string>
+    <string name="news_text">Neu in v2.12: Der obere Teil des Hauptbildschirms wird beim Scrollen jetzt ausgeblendet, so siehst du mehr Apps auf einmal. Suche und Sortierung bleiben oben griffbereit. Danke an einen GitHub-Nutzer für die Idee.\n\nAußerdem gibt es einen neuen Tipp: warum du die Nummer aus einer Nachricht über eine verdächtige Zahlung nicht anrufen solltest.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d Berechtigung</item>
         <item quantity="other">%1$d Berechtigungen</item>

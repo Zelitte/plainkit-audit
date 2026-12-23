@@ -1,0 +1,6 @@
+🛡️ More apps at a glance
+* The top of the main screen now scrolls away, so you see more apps at once
+* Search and sorting stay at the top, within reach
+* The idea came from a user on GitHub, thank you
+* 💡 New tip about a scam message that wants you to call a number
+* No new permissions, still no internet

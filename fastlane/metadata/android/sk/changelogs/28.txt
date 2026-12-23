@@ -1,0 +1,6 @@
+🛡️ Viac appiek na jeden pohľad
+* Horná časť hlavnej obrazovky sa pri posúvaní odroluje, takže vidíš viac appiek naraz
+* Hľadanie a zoradenie ostanú hore po ruke
+* Nápad prišiel od používateľa na GitHube, ďakujem
+* 💡 Nový tip o podvodnej správe, ktorá chce, aby si niekam zavolal
+* Žiadne nové povolenia, stále bez internetu

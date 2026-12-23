@@ -1674,17 +1674,17 @@ s("tip_25_b",
 s("tip_26_t",
   "Na číslo zo správy o platbe nevolaj",
   "Don't call the number in a payment alert",
-  "Ruf nicht die Nummer aus einer Zahlungswarnung an",
+  "Ruf nicht die Nummer aus einer Nachricht über eine verdächtige Zahlung an",
   "N'appelle pas le numéro d'une alerte de paiement",
-  "No llames al número de un aviso de pago",
-  "Non chiamare il numero di un avviso di pagamento")
+  "No llames al número de una alerta sobre un cargo sospechoso",
+  "Non chiamare il numero di un avviso su un pagamento sospetto")
 s("tip_26_b",
   "Podvodná SMS alebo e-mail hlási podozrivú platbu a dá ti číslo, na ktoré máš hneď zavolať. Ozve sa podvodník, nie banka, aj keď správa vyzerá, že prišla od banky. Platbu si pozri v bankovej appke a banke zavolaj na číslo z karty alebo z jej webu.",
-  "A scam text or email reports a suspicious payment and gives you a number to call right away. A scammer answers, not your bank, even if the message seems to come from your bank. Check the payment in your banking app and call your bank on the number on your card or its website.",
+  "A scam text or email reports a suspicious payment and gives you a number to call right away. A scammer answers, not your bank, even if the message seems to come from your bank. Check the payment in your banking app and call your bank at the number printed on your card or listed on its website.",
   "Eine betrügerische SMS oder E-Mail meldet eine verdächtige Zahlung und nennt eine Nummer, die du sofort anrufen sollst. Dort meldet sich ein Betrüger, nicht deine Bank – auch wenn die Nachricht scheinbar von deiner Bank kommt. Prüfe die Zahlung in deiner Banking-App und ruf deine Bank unter der Nummer auf deiner Karte oder ihrer Website an.",
-  "Un SMS ou un e-mail frauduleux signale un paiement suspect et te donne un numéro à appeler tout de suite. C'est un escroc qui répond, pas ta banque, même si le message semble venir de ta banque. Vérifie le paiement dans l'app de ta banque et appelle-la au numéro inscrit sur ta carte ou sur son site.",
-  "Un SMS o correo fraudulento avisa de un cargo sospechoso y te da un número para llamar enseguida. Contesta un estafador, no tu banco, aunque el mensaje parezca venir de tu banco. Revisa el cargo en la app de tu banco y llámalo al número que aparece en tu tarjeta o en su web.",
-  "Un SMS o un'e-mail truffa segnala un pagamento sospetto e ti dà un numero da chiamare subito. Risponde un truffatore, non la tua banca, anche se il messaggio sembra arrivare dalla tua banca. Controlla il pagamento nell'app della banca e chiamala al numero sulla tua carta o sul suo sito.")
+  "Un SMS ou un e-mail frauduleux signale un paiement suspect et te donne un numéro à appeler tout de suite. C'est un escroc qui répond, pas ta banque, même si le message semble venir de ta banque. Vérifie le paiement dans l'app de ta banque et appelle ta banque au numéro inscrit sur ta carte ou sur son site.",
+  "Un SMS o correo fraudulento avisa de un cargo sospechoso y te da un número para llamar enseguida. Contesta un estafador, no tu banco, aunque el mensaje parezca venir de tu banco. Revisa el cargo en la app de tu banco y llama a tu banco al número que aparece en tu tarjeta o en su web.",
+  "Un SMS o un'e-mail truffa segnala un pagamento sospetto e ti dà un numero da chiamare subito. Risponde un truffatore, non la tua banca, anche se il messaggio sembra arrivare dalla tua banca. Controlla il pagamento nell'app della banca e chiama la banca al numero sulla tua carta o sul suo sito.")
 
 # ── v2.10: tip 24 (zdroje v audit-tipy.md) ──
 s("tip_24_t",
@@ -1771,10 +1771,10 @@ s("news_hello",
 s("news_text",
   "Nové vo v2.12: horná časť hlavnej obrazovky sa pri posúvaní odroluje, takže vidíš viac appiek naraz. Hľadanie a zoradenie ostanú hore po ruke. Za nápad ďakujem používateľovi z GitHubu.\n\nPribudol aj tip: prečo nevolať na číslo zo správy o podozrivej platbe.",
   "New in v2.12: the top of the main screen now scrolls away, so you see more apps at once. Search and sorting stay at the top, within reach. Thanks to a GitHub user for the idea.\n\nThere's also a new tip: why not to call the number in a message about a suspicious payment.",
-  "Neu in v2.12: Der obere Teil des Hauptbildschirms scrollt jetzt mit, so siehst du mehr Apps auf einmal. Suche und Sortierung bleiben oben griffbereit. Danke an einen GitHub-Nutzer für die Idee.\n\nAußerdem gibt es einen neuen Tipp: warum du die Nummer aus einer Nachricht über eine verdächtige Zahlung nicht anrufen solltest.",
-  "Nouveau dans la v2.12 : le haut de l'écran principal défile maintenant, tu vois donc plus d'apps à la fois. La recherche et le tri restent en haut, à portée de main. Merci à un utilisateur de GitHub pour l'idée.\n\nIl y a aussi un nouveau conseil : pourquoi ne pas appeler le numéro d'un message sur un paiement suspect.",
-  "Novedad en la v2.12: la parte superior de la pantalla principal ahora se desplaza, así ves más apps a la vez. La búsqueda y el orden se quedan arriba, a mano. Gracias a un usuario de GitHub por la idea.\n\nTambién hay un consejo nuevo: por qué no llamar al número de un mensaje sobre un cargo sospechoso.",
-  "Novità della v2.12: la parte alta della schermata principale ora scorre via, così vedi più app insieme. Ricerca e ordinamento restano in alto, a portata di mano. Grazie a un utente di GitHub per l'idea.\n\nC'è anche un nuovo consiglio: perché non chiamare il numero di un messaggio su un pagamento sospetto.")
+  "Neu in v2.12: Der obere Teil des Hauptbildschirms wird beim Scrollen jetzt ausgeblendet, so siehst du mehr Apps auf einmal. Suche und Sortierung bleiben oben griffbereit. Danke an einen GitHub-Nutzer für die Idee.\n\nAußerdem gibt es einen neuen Tipp: warum du die Nummer aus einer Nachricht über eine verdächtige Zahlung nicht anrufen solltest.",
+  "Nouveau dans la v2.12 : le haut de l'écran principal disparaît maintenant quand tu fais défiler, tu vois donc plus d'apps à la fois. La recherche et le tri restent en haut, à portée de main. Merci à un utilisateur de GitHub pour l'idée.\n\nIl y a aussi un nouveau conseil : pourquoi il ne faut pas appeler le numéro indiqué dans un message signalant un paiement suspect.",
+  "Novedad en la v2.12: la parte superior de la pantalla principal ahora desaparece al desplazarte, así ves más apps a la vez. La búsqueda y el orden se quedan arriba, a mano. Gracias a un usuario de GitHub por la idea.\n\nTambién hay un consejo nuevo: por qué no debes llamar al número de un mensaje sobre un cargo sospechoso.",
+  "Novità della v2.12: la parte alta della schermata principale ora scorre via, così vedi più app insieme. Ricerca e ordinamento restano in alto, a portata di mano. Grazie a un utente di GitHub per l'idea.\n\nC'è anche un nuovo consiglio: perché non devi chiamare il numero di un messaggio su un pagamento sospetto.")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL

@@ -606,8 +606,8 @@
     <string name="apk_nocode">El código de la app no se puede leer, así que Audit no puede saber qué bibliotecas usa.</string>
     <string name="tip_25_t">No acerques la tarjeta al teléfono si te lo piden</string>
     <string name="tip_25_b">Si te llaman, o un mensaje o una app te piden que acerques la tarjeta al teléfono y escribas el PIN, es una estafa. Una app falsa lee así la tarjeta y el atacante la usa a distancia para pagar o sacar dinero. Tu banco y la policía nunca lo piden; cuelga y llama al banco al número de la tarjeta.</string>
-    <string name="tip_26_t">No llames al número de un aviso de pago</string>
-    <string name="tip_26_b">Un SMS o correo fraudulento avisa de un cargo sospechoso y te da un número para llamar enseguida. Contesta un estafador, no tu banco, aunque el mensaje parezca venir de tu banco. Revisa el cargo en la app de tu banco y llámalo al número que aparece en tu tarjeta o en su web.</string>
+    <string name="tip_26_t">No llames al número de una alerta sobre un cargo sospechoso</string>
+    <string name="tip_26_b">Un SMS o correo fraudulento avisa de un cargo sospechoso y te da un número para llamar enseguida. Contesta un estafador, no tu banco, aunque el mensaje parezca venir de tu banco. Revisa el cargo en la app de tu banco y llama a tu banco al número que aparece en tu tarjeta o en su web.</string>
     <string name="tip_24_t">Acuerda una palabra clave con tu familia</string>
     <string name="tip_24_b">Los estafadores se hacen pasar por un nieto o un hijo en apuros, y la voz y el número se pueden imitar. Acuerda con los tuyos una palabra que solo conozcáis vosotros y, ante una petición de dinero inesperada, que la diga quien llama, sin pistas. Aún más seguro: cuelga y llama al número que tienes guardado.</string>
     <string name="def_title">Quién tiene las llaves</string>
@@ -634,7 +634,7 @@
     <string name="news_skip">Omitir</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.</string>
-    <string name="news_text">Novedad en la v2.12: la parte superior de la pantalla principal ahora se desplaza, así ves más apps a la vez. La búsqueda y el orden se quedan arriba, a mano. Gracias a un usuario de GitHub por la idea.\n\nTambién hay un consejo nuevo: por qué no llamar al número de un mensaje sobre un cargo sospechoso.</string>
+    <string name="news_text">Novedad en la v2.12: la parte superior de la pantalla principal ahora desaparece al desplazarte, así ves más apps a la vez. La búsqueda y el orden se quedan arriba, a mano. Gracias a un usuario de GitHub por la idea.\n\nTambién hay un consejo nuevo: por qué no debes llamar al número de un mensaje sobre un cargo sospechoso.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permiso</item>
         <item quantity="many">%1$d permisos</item>

@@ -608,7 +608,7 @@
     <string name="tip_25_t">Don\'t hold your card to the phone on request</string>
     <string name="tip_25_b">If a caller, message or app asks you to hold your payment card to the phone and enter your PIN, it\'s a scam. A fake app reads the card that way, and the attacker uses it remotely to pay or withdraw cash. Your bank and the police never ask for this; hang up and call your bank on the number on your card.</string>
     <string name="tip_26_t">Don\'t call the number in a payment alert</string>
-    <string name="tip_26_b">A scam text or email reports a suspicious payment and gives you a number to call right away. A scammer answers, not your bank, even if the message seems to come from your bank. Check the payment in your banking app and call your bank on the number on your card or its website.</string>
+    <string name="tip_26_b">A scam text or email reports a suspicious payment and gives you a number to call right away. A scammer answers, not your bank, even if the message seems to come from your bank. Check the payment in your banking app and call your bank at the number printed on your card or listed on its website.</string>
     <string name="tip_24_t">Agree on a family safe word</string>
     <string name="tip_24_b">Scammers pose as a grandchild or a child in trouble, and both the voice and the number can be faked. Agree with your family on a word only you know, and when someone unexpectedly asks for money, let the caller say it, don\'t give hints. Safer still: hang up and call the number you have saved.</string>
     <string name="def_title">Who holds the keys</string>

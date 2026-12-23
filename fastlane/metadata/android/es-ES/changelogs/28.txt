@@ -1,0 +1,6 @@
+🛡️ Más apps de un vistazo
+* La parte superior de la pantalla principal ahora desaparece al desplazarte, así ves más apps a la vez
+* La búsqueda y el orden se quedan arriba, a mano
+* La idea vino de un usuario en GitHub, gracias
+* 💡 Nuevo consejo sobre un mensaje fraudulento que quiere que llames a un número
+* Sin permisos nuevos, sigue sin internet
