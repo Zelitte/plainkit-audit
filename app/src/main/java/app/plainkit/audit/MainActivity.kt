@@ -273,7 +273,7 @@ private fun codeOf(pkg: PackageInfo): Long =
     if (Build.VERSION.SDK_INT >= 28) pkg.longVersionCode
     else @Suppress("DEPRECATION") pkg.versionCode.toLong()
 
-private suspend fun loadApps(ctx: Context): List<AppEntry> = coroutineScope {
+internal suspend fun loadApps(ctx: Context): List<AppEntry> = coroutineScope {
     val pm = ctx.packageManager
     // v1.8.1: záznamy sa skladajú paralelne → mapa musí zniesť viac vlákien
     val uidCache = java.util.concurrent.ConcurrentHashMap<Int, Pair<List<String>, String?>>()
@@ -1378,7 +1378,8 @@ fun AppListScreen(
                                 progress = null
                             }
                         },
-                        enabled = progress == null && apps.isNotEmpty(),
+                        // v2.13 (Muse): nie počas jednotlivého skenu — ten istý balík by skenovali dve vlákna
+                        enabled = progress == null && scanning == null && apps.isNotEmpty(),
                         shape = RoundedCornerShape(3.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1653,7 +1654,9 @@ fun AppListScreen(
                             // obe by prečítali tú istú základňu a tú istú zmenu
                             // by zapísali dvakrát. Rozbaliť riadok sa dá, výsledok
                             // doň doplní bežiaci sken, keď naň príde rad.
-                            if (progress == null &&
+                            // v2.13 (Muse 24. 12.): ani počas iného jednotlivého skenu
+                            // (rozbaliť–zbaliť–rozbaliť spustilo dva skeny toho istého balíka).
+                            if (progress == null && scanning == null &&
                                 expanded == app.packageName &&
                                 !scanned.containsKey(app.packageName)
                             ) {

@@ -1614,6 +1614,13 @@ s("apk_sig_debug",
   "Firmata con una chiave di test da sviluppatore. Google Play non accetta queste app e non sai chi l'ha creata.")
 s("apk_sig_same", "Podpísaná tým istým kľúčom ako appka %1$s, ktorú už máš nainštalovanú.", "Signed with the same key as %1$s, which you already have installed.", "Mit demselben Schlüssel signiert wie %1$s, die du bereits installiert hast.", "Signée avec la même clé que %1$s, déjà installée.", "Firmada con la misma clave que %1$s, que ya tienes instalada.", "Firmata con la stessa chiave di %1$s, già installata.")
 s("apk_sig_other", "Podpísaná iným kľúčom ako appka %1$s, ktorú už máš. Android takú aktualizáciu odmietne. Ak ťa niekto nabáda pôvodnú appku najprv odinštalovať, je to podozrivé.", "Signed with a different key from %1$s, which you already have. Android will refuse such an update. If someone urges you to uninstall the original app first, that's suspicious.", "Mit einem anderen Schlüssel signiert als %1$s, die du bereits hast. Android lehnt ein solches Update ab. Wenn dich jemand drängt, die Original-App zuerst zu deinstallieren, ist das verdächtig.", "Signée avec une autre clé que %1$s, déjà installée. Android refusera cette mise à jour. Si quelqu'un te pousse à désinstaller d'abord l'app d'origine, c'est suspect.", "Firmada con otra clave distinta de %1$s, que ya tienes. Android rechazará esa actualización. Si alguien insiste en que desinstales antes la app original, es sospechoso.", "Firmata con una chiave diversa da %1$s, già installata. Android rifiuterà questo aggiornamento. Se qualcuno ti spinge a disinstallare prima l'app originale, è sospetto.")
+s("apk_sig_unknown",
+  "Nepodarilo sa porovnať podpis s appkou %1$s, ktorú už máš. Nevieme povedať, či je to ten istý kľúč.",
+  "Couldn't compare the signature with %1$s, which you already have. We can't tell whether it's the same key.",
+  "Die Signatur konnte nicht mit %1$s verglichen werden, die du bereits hast. Ob es derselbe Schlüssel ist, lässt sich nicht sagen.",
+  "Impossible de comparer la signature avec %1$s, déjà installée. On ne peut pas dire si c'est la même clé.",
+  "No se pudo comparar la firma con %1$s, que ya tienes. No se puede saber si es la misma clave.",
+  "Non è stato possibile confrontare la firma con %1$s, già installata. Non si può dire se sia la stessa chiave.")
 s("apk_twin", "Volá sa rovnako ako systémová appka „%1$s“, ale je to iná appka. Takto sa môže maskovať malvér.", "It has the same name as the system app “%1$s”, but it's a different app. Malware can disguise itself this way.", "Sie heißt genauso wie die System-App „%1$s“, ist aber eine andere App. So kann sich Schadsoftware tarnen.", "Elle porte le même nom que l'app système « %1$s », mais c'est une autre app. Un logiciel malveillant peut se déguiser ainsi.", "Se llama igual que la app del sistema «%1$s», pero es otra app. El malware puede disfrazarse así.", "Ha lo stesso nome dell'app di sistema «%1$s», ma è un'altra app. Il malware può mascherarsi così.")
 s("apk_cap_title", "O čo požiada", "What it will ask for", "Was sie verlangen wird", "Ce qu'elle demandera", "Qué pedirá", "Cosa chiederà")
 s("apk_a11y", "Obsahuje službu dostupnosti. Ak ju zapneš, môže podľa svojho nastavenia čítať obsah obrazovky a ovládať telefón za teba.", "Contains an accessibility service. If you turn it on, depending on how it's set up, it can read the screen content and control the phone for you.", "Enthält einen Bedienungshilfe-Dienst. Wenn du ihn einschaltest, kann er je nach Einrichtung den Bildschirminhalt lesen und das Telefon für dich steuern.", "Contient un service d'accessibilité. Si tu l'actives, selon sa configuration, il peut lire le contenu de l'écran et contrôler le téléphone à ta place.", "Contiene un servicio de accesibilidad. Si lo activas, según cómo esté configurado, puede leer el contenido de la pantalla y controlar el teléfono por ti.", "Contiene un servizio di accessibilità. Se lo attivi, a seconda di come è configurato, può leggere il contenuto dello schermo e controllare il telefono al posto tuo.")
@@ -1685,6 +1692,99 @@ s("tip_26_b",
   "Un SMS ou un e-mail frauduleux signale un paiement suspect et te donne un numéro à appeler tout de suite. C'est un escroc qui répond, pas ta banque, même si le message semble venir de ta banque. Vérifie le paiement dans l'app de ta banque et appelle ta banque au numéro inscrit sur ta carte ou sur son site.",
   "Un SMS o correo fraudulento avisa de un cargo sospechoso y te da un número para llamar enseguida. Contesta un estafador, no tu banco, aunque el mensaje parezca venir de tu banco. Revisa el cargo en la app de tu banco y llama a tu banco al número que aparece en tu tarjeta o en su web.",
   "Un SMS o un'e-mail truffa segnala un pagamento sospetto e ti dà un numero da chiamare subito. Risponde un truffatore, non la tua banca, anche se il messaggio sembra arrivare dalla tua banca. Controlla il pagamento nell'app della banca e chiama la banca al numero sulla tua carta o sul suo sito.")
+
+# ── v2.13: tip 27 a zdroje tipov (variant A, len názov; zdroje v audit-tipy.md) ──
+s("tip_27_t",
+  "Pri QR kóde si najprv prečítaj adresu",
+  "Read the address before opening a QR code",
+  "Lies bei einem QR-Code zuerst die Adresse",
+  "Lis l'adresse d'un QR code avant de l'ouvrir",
+  "Lee la dirección de un código QR antes de abrirla",
+  "Leggi l'indirizzo di un codice QR prima di aprirlo")
+s("tip_27_b",
+  "Podvodníci prelepujú QR kódy na parkomatoch alebo lepia na autá nálepky s QR kódom ako od úradu. Po naskenovaní si prečítaj adresu, ktorú ti telefón ukáže, ešte predtým, než ju otvoríš. Ak si nie si istý, nezadávaj kartu ani osobné údaje a radšej otvor appku alebo web sám.",
+  "Scammers stick fake QR codes over the real ones on parking meters, or put QR stickers on cars that look like they're from an authority. After scanning, read the address your phone shows you before you open it. If you're not sure, don't enter your card or personal details, and open the app or website yourself instead.",
+  "Betrüger überkleben QR-Codes an Parkautomaten oder kleben QR-Aufkleber an Autos, die wie von einer Behörde aussehen. Lies nach dem Scannen die Adresse, die dein Telefon anzeigt, bevor du sie öffnest. Wenn du unsicher bist, gib keine Karten- oder persönlichen Daten ein und öffne die App oder Website lieber selbst.",
+  "Des escrocs collent de faux QR codes sur les horodateurs ou des autocollants avec QR code sur les voitures, comme s'ils venaient d'une administration. Après le scan, lis l'adresse que ton téléphone affiche avant de l'ouvrir. En cas de doute, ne saisis ni ta carte ni tes données personnelles, et ouvre plutôt l'app ou le site toi-même.",
+  "Los estafadores pegan códigos QR falsos sobre los de los parquímetros o ponen en los coches pegatinas con QR que parecen de una administración. Después de escanear, lee la dirección que te muestra el teléfono antes de abrirla. Si no estás seguro, no introduzcas la tarjeta ni datos personales, y abre tú mismo la app o la web.",
+  "I truffatori incollano codici QR falsi sui parcometri o attaccano sulle auto adesivi con QR che sembrano di un ente pubblico. Dopo la scansione, leggi l'indirizzo che il telefono ti mostra prima di aprirlo. Se non sei sicuro, non inserire la carta né dati personali e apri tu stesso l'app o il sito.")
+s("tip_source",
+  "Zdroj: %1$s",
+  "Source: %1$s",
+  "Quelle: %1$s",
+  "Source : %1$s",
+  "Fuente: %1$s",
+  "Fonte: %1$s")
+s("src_google",
+  "Google Pomocník",
+  "Google Help",
+  "Google-Hilfe",
+  "Aide Google",
+  "Ayuda de Google",
+  "Guida di Google")
+s("src_google_notes",
+  "Google, poznámky k aktualizáciám systému",
+  "Google System Release Notes",
+  "Google-Systemversionshinweise",
+  "Notes de version du système Google",
+  "Notas de la versión del sistema de Google",
+  "Note di rilascio del sistema Google")
+s("src_vendor",
+  "pomocník výrobcu (Xiaomi, Huawei)",
+  "manufacturer help (Xiaomi, Huawei)",
+  "Hilfe des Herstellers (Xiaomi, Huawei)",
+  "aide du fabricant (Xiaomi, Huawei)",
+  "ayuda del fabricante (Xiaomi, Huawei)",
+  "guida del produttore (Xiaomi, Huawei)")
+s("src_nsa",
+  "NSA (USA)",
+  "NSA (USA)",
+  "NSA (USA)",
+  "NSA (États-Unis)",
+  "NSA (EE. UU.)",
+  "NSA (USA)")
+s("src_bsi",
+  "BSI (Nemecko)",
+  "BSI (Germany)",
+  "BSI",
+  "BSI (Allemagne)",
+  "BSI (Alemania)",
+  "BSI (Germania)")
+s("src_eba",
+  "EBA (Európsky orgán pre bankovníctvo)",
+  "EBA (European Banking Authority)",
+  "EBA (Europäische Bankenaufsichtsbehörde)",
+  "ABE (Autorité bancaire européenne)",
+  "ABE (Autoridad Bancaria Europea)",
+  "ABE (Autorità bancaria europea)")
+s("src_skcert",
+  "SK-CERT",
+  "SK-CERT (Slovakia)",
+  "SK-CERT (Slowakei)",
+  "SK-CERT (Slovaquie)",
+  "SK-CERT (Eslovaquia)",
+  "SK-CERT (Slovacchia)")
+s("src_csirt",
+  "CSIRT.SK",
+  "CSIRT.SK (Slovakia)",
+  "CSIRT.SK (Slowakei)",
+  "CSIRT.SK (Slovaquie)",
+  "CSIRT.SK (Eslovaquia)",
+  "CSIRT.SK (Slovacchia)")
+s("src_nbu",
+  "NBÚ",
+  "NBÚ (Slovak National Security Authority)",
+  "NBÚ (Slowakische Nationale Sicherheitsbehörde)",
+  "NBÚ (Autorité nationale de sécurité slovaque)",
+  "NBÚ (Autoridad Nacional de Seguridad de Eslovaquia)",
+  "NBÚ (Autorità nazionale per la sicurezza slovacca)")
+s("src_police",
+  "Polícia SR",
+  "Slovak Police",
+  "Slowakische Polizei",
+  "Police slovaque",
+  "Policía de Eslovaquia",
+  "Polizia slovacca")
 
 # ── v2.10: tip 24 (zdroje v audit-tipy.md) ──
 s("tip_24_t",
@@ -1769,12 +1869,12 @@ s("news_hello",
   "Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.")
 # PRI KAŽDOM VYDANÍ PREPÍSAŤ: novinky danej verzie, odseky oddelené prázdnym riadkom (\n\n) = jedna bublina
 s("news_text",
-  "Nové vo v2.12: horná časť hlavnej obrazovky sa pri posúvaní odroluje, takže vidíš viac appiek naraz. Hľadanie a zoradenie ostanú hore po ruke. Za nápad ďakujem používateľovi z GitHubu.\n\nPribudol aj tip: prečo nevolať na číslo zo správy o podozrivej platbe.",
-  "New in v2.12: the top of the main screen now scrolls away, so you see more apps at once. Search and sorting stay at the top, within reach. Thanks to a GitHub user for the idea.\n\nThere's also a new tip: why not to call the number in a message about a suspicious payment.",
-  "Neu in v2.12: Der obere Teil des Hauptbildschirms wird beim Scrollen jetzt ausgeblendet, so siehst du mehr Apps auf einmal. Suche und Sortierung bleiben oben griffbereit. Danke an einen GitHub-Nutzer für die Idee.\n\nAußerdem gibt es einen neuen Tipp: warum du die Nummer aus einer Nachricht über eine verdächtige Zahlung nicht anrufen solltest.",
-  "Nouveau dans la v2.12 : le haut de l'écran principal disparaît maintenant quand tu fais défiler, tu vois donc plus d'apps à la fois. La recherche et le tri restent en haut, à portée de main. Merci à un utilisateur de GitHub pour l'idée.\n\nIl y a aussi un nouveau conseil : pourquoi il ne faut pas appeler le numéro indiqué dans un message signalant un paiement suspect.",
-  "Novedad en la v2.12: la parte superior de la pantalla principal ahora desaparece al desplazarte, así ves más apps a la vez. La búsqueda y el orden se quedan arriba, a mano. Gracias a un usuario de GitHub por la idea.\n\nTambién hay un consejo nuevo: por qué no debes llamar al número de un mensaje sobre un cargo sospechoso.",
-  "Novità della v2.12: la parte alta della schermata principale ora scorre via, così vedi più app insieme. Ricerca e ordinamento restano in alto, a portata di mano. Grazie a un utente di GitHub per l'idea.\n\nC'è anche un nuovo consiglio: perché non devi chiamare il numero di un messaggio su un pagamento sospetto.")
+  "Nové vo v2.13: pri každom tipe vidíš, z akého zdroja vychádza. Pribudol aj tip o QR kódoch.\n\nOpravil som niekoľko chýb, ktoré našla kontrola kódu. Napríklad appka, ktorú nainštalovala iná appka a potom sa zmazala, sa už neschová medzi appky, ktoré prišli s telefónom.\n\nMáš nápad alebo tip? Napíš ho do hodnotenia v obchode alebo na GitHub, kde sa o ňom dá aj debatovať.",
+  "New in v2.13: every tip now shows which source it's based on. There's also a new tip about QR codes.\n\nI've fixed several bugs found in a code review. For example, an app installed by another app that then deleted itself no longer hides among the apps that came with the phone.\n\nGot an idea or a tip? Write it in a review in the store or on GitHub, where it can also be discussed.",
+  "Neu in v2.13: Bei jedem Tipp siehst du jetzt, auf welcher Quelle er beruht. Außerdem gibt es einen neuen Tipp zu QR-Codes.\n\nIch habe einige Fehler behoben, die bei einer Codeprüfung gefunden wurden. Zum Beispiel versteckt sich eine App, die von einer anderen App installiert wurde, die sich danach selbst gelöscht hat, nicht mehr unter den Apps, die mit dem Telefon kamen.\n\nHast du eine Idee oder einen Tipp? Schreib ihn in eine Bewertung im Store oder auf GitHub, wo man auch darüber diskutieren kann.",
+  "Nouveau dans la v2.13 : chaque conseil indique maintenant sur quelle source il s'appuie. Il y a aussi un nouveau conseil sur les QR codes.\n\nJ'ai corrigé plusieurs bugs trouvés lors d'une relecture du code. Par exemple, une app installée par une autre app qui s'est ensuite supprimée ne se cache plus parmi les apps fournies avec le téléphone.\n\nTu as une idée ou un conseil ? Écris-le dans un avis sur le store ou sur GitHub, où l'on peut aussi en discuter.",
+  "Novedad en la v2.13: cada consejo indica ahora en qué fuente se basa. También hay un consejo nuevo sobre los códigos QR.\n\nHe corregido varios errores encontrados en una revisión del código. Por ejemplo, una app instalada por otra app que después se borró ya no se esconde entre las apps que venían con el teléfono.\n\n¿Tienes una idea o un consejo? Escríbelo en una reseña en la tienda o en GitHub, donde también se puede debatir.",
+  "Novità della v2.13: ogni consiglio ora indica su quale fonte si basa. C'è anche un nuovo consiglio sui codici QR.\n\nHo corretto diversi errori trovati in una revisione del codice. Ad esempio, un'app installata da un'altra app che poi si è cancellata non si nasconde più tra le app arrivate con il telefono.\n\nHai un'idea o un consiglio? Scrivilo in una recensione nello store o su GitHub, dove se ne può anche discutere.")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL

@@ -26,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +43,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.File
 
 /*
@@ -57,7 +58,10 @@ import java.io.File
 object ApkCheckState { var uri by mutableStateOf<Uri?>(null) }
 
 private const val APK_MIME = "application/vnd.android.package-archive"
-private const val CHECK_FILE = "apkcheck.apk"
+private const val CHECK_FILE = "apkcheck.apk" // do v2.12 spoločný súbor; v2.13 len upratanie
+private const val CHECK_DIR = "apkcheck"
+/** v2.13 (Muse 24. 12.): strop kopírovania — nekonečný stream cez „Zdieľať" by zaplnil úložisko. */
+private const val MAX_APK_BYTES = 1L shl 30 // 1 GiB
 
 /** Z intentu „Otvoriť v" (VIEW) alebo „Zdieľať" (SEND) vytiahne URI súboru APK. */
 @Suppress("DEPRECATION")
@@ -79,7 +83,8 @@ internal class ApkReport(
     val sigNote: SigNote,
     /** Nainštalovaná appka s tým istým balíkom: meno a či má rovnaký podpis. */
     val installedLabel: String?,
-    val installedSameSigner: Boolean,
+    /** true = ten istý kľúč, false = iný kľúč, null = nepodarilo sa porovnať (v2.13). */
+    val installedSameSigner: Boolean?,
     /** Meno systémovej appky, za ktorú by sa súbor mohol vydávať. */
     val twinOf: String?,
     val a11y: Boolean,
@@ -94,15 +99,49 @@ internal class ApkReport(
     val codeReadable: Boolean
 )
 
-@Suppress("DEPRECATION")
-private fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
-    val pm = ctx.packageManager
-    val file = File(ctx.cacheDir, CHECK_FILE)
+/**
+ * v2.13 (Muse 24. 12.): každá kontrola má vlastný dočasný súbor, ktorý sa zmaže hneď po analýze.
+ * Do v2.12 išlo všetko do jedného `apkcheck.apk` — zatvorenie okna počas kopírovania a hneď ďalšia
+ * kontrola mohli zapisovať do toho istého súboru (podpis z jedného, trackery z druhého).
+ */
+private suspend fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
+    val dir = File(ctx.cacheDir, CHECK_DIR).apply { mkdirs() }
+    runCatching { File(ctx.cacheDir, CHECK_FILE).delete() }
+    // zvyšky po zabitom procese (staršie ako 10 min — bežiacu kontrolu nechať tak)
     runCatching {
-        ctx.contentResolver.openInputStream(uri)?.use { input ->
-            file.outputStream().use { input.copyTo(it) }
-        } ?: return null
-    }.onFailure { file.delete(); return null }
+        val old = System.currentTimeMillis() - 10 * 60 * 1000
+        dir.listFiles()?.forEach { if (it.lastModified() < old) it.delete() }
+    }
+    val file = runCatching { File.createTempFile("check", ".apk", dir) }.getOrNull() ?: return null
+    try {
+        val ok = runCatching {
+            ctx.contentResolver.openInputStream(uri)?.use { input ->
+                file.outputStream().use { out ->
+                    val buf = ByteArray(64 * 1024)
+                    var total = 0L
+                    while (true) {
+                        currentCoroutineContext().ensureActive() // zatvorené okno = koniec kopírovania
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        total += n
+                        if (total > MAX_APK_BYTES) return@use false
+                        out.write(buf, 0, n)
+                    }
+                    true
+                }
+            } ?: false
+        }.getOrDefault(false)
+        if (!ok) return null
+        currentCoroutineContext().ensureActive()
+        return analyzeFile(ctx, file, s)
+    } finally {
+        runCatching { file.delete() }
+    }
+}
+
+@Suppress("DEPRECATION")
+private fun analyzeFile(ctx: Context, file: File, s: S): ApkReport? {
+    val pm = ctx.packageManager
 
     val flags = PackageManager.GET_PERMISSIONS or PackageManager.GET_SERVICES or
         PackageManager.GET_RECEIVERS or
@@ -111,7 +150,8 @@ private fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
     val ai = pi.applicationInfo ?: return null
     ai.sourceDir = file.path
     ai.publicSourceDir = file.path
-    val label = runCatching { ai.loadLabel(pm).toString() }.getOrDefault(pi.packageName)
+    // v2.13: názov zo súboru čistiť (nový riadok by vložil do výsledku falošný riadok)
+    val label = LabelCache.clean(runCatching { ai.loadLabel(pm).toString() }.getOrDefault(pi.packageName))
 
     // podpis súboru
     val certs: List<ByteArray> = runCatching {
@@ -139,9 +179,13 @@ private fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
 
     // už nainštalovaná appka s tým istým balíkom
     val installed = runCatching { pm.getApplicationInfo(pi.packageName, 0) }.getOrNull()
-    val installedLabel = installed?.let { runCatching { it.loadLabel(pm).toString() }.getOrDefault(pi.packageName) }
-    val installedSame = installed != null && shas.isNotEmpty() &&
-        signerShas(pm, pi.packageName).let { cur -> cur.isNotEmpty() && lineage.containsAll(cur) }
+    val installedLabel = installed?.let { LabelCache.clean(runCatching { it.loadLabel(pm).toString() }.getOrDefault(pi.packageName)) }
+    // v2.13 (Muse): keď podpis súboru alebo nainštalovanej appky nevieme prečítať, nevieme porovnať
+    // (null) — nie „iný kľúč".
+    val installedSame: Boolean? = if (installed == null) null else {
+        val cur = signerShas(pm, pi.packageName)
+        if (shas.isEmpty() || cur.isEmpty()) null else lineage.containsAll(cur)
+    }
 
     // menovec systémovej appky (iný balík, rovnaký názov bez ohľadu na veľkosť písmen)
     val twinOf = if (installed != null) null else runCatching {
@@ -166,7 +210,7 @@ private fun analyze(ctx: Context, uri: Uri, s: S): ApkReport? {
     val trackers = scanApkFile(file.path) { d, _ -> dex = d }
 
     return ApkReport(
-        label, pi.packageName, pi.versionName ?: "", shas.firstOrNull(), sigNote,
+        label, pi.packageName, LabelCache.clean(pi.versionName ?: ""), shas.firstOrNull(), sigNote,
         installedLabel, installedSame, twinOf, a11y, notif, ime, admin, installs, overlay, sms,
         groups, trackers, dex
     )
@@ -214,9 +258,6 @@ internal fun ApkCheckOverlay(s: S) {
     LaunchedEffect(uri) {
         val r = withContext(Dispatchers.IO) { runCatching { analyze(ctx, uri, s) }.getOrNull() }
         if (r == null) failed = true else report = r
-    }
-    DisposableEffect(uri) {
-        onDispose { runCatching { File(ctx.cacheDir, CHECK_FILE).delete() } }
     }
     val close: () -> Unit = { ApkCheckState.uri = null }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
@@ -276,8 +317,11 @@ private fun ApkReportView(s: S, r: ApkReport) {
         SigNote.NONE -> {}
     }
     if (r.installedLabel != null) {
-        if (r.installedSameSigner) Finding(Level.OK, s.apkSigSame(r.installedLabel))
-        else Finding(Level.ALERT, s.apkSigOther(r.installedLabel))
+        when (r.installedSameSigner) {
+            true -> Finding(Level.OK, s.apkSigSame(r.installedLabel))
+            false -> Finding(Level.ALERT, s.apkSigOther(r.installedLabel))
+            null -> Finding(Level.INFO, s.apkSigUnknown(r.installedLabel))
+        }
     }
     if (r.twinOf != null) Finding(Level.ALERT, s.apkTwin(r.twinOf))
     r.sha?.let { Text(groupHex(it), fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = muted,

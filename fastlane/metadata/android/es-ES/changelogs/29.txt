@@ -1,0 +1,6 @@
+🛡️ Consejos con fuente y comprobaciones más precisas
+* Cada consejo de seguridad indica en qué fuente se basa
+* 💡 Nuevo consejo sobre los códigos QR en parquímetros y coches
+* Una app instalada por otra app que después se borró ya no se esconde entre las apps que venían con el teléfono
+* Correcciones en la comprobación de archivos APK, el análisis y los Ajustes
+* ¿Tienes una idea? Escríbela en una reseña o en GitHub

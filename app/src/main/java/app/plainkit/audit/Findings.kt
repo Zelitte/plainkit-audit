@@ -375,7 +375,8 @@ fun buildFindings(
         out.add(Finding(Level.INFO, s.fraud(names(fraud))))
     }
 
-    if (crash.isNotEmpty() && marketing.isEmpty() && analytics.isEmpty()) {
+    // v2.13 (Muse): „len hlásenie pádov" neplatí, ak je tam aj fraud knižnica
+    if (crash.isNotEmpty() && marketing.isEmpty() && analytics.isEmpty() && fraud.isEmpty()) {
         out.add(Finding(Level.INFO, s.crashOnly(names(crash))))
     }
 

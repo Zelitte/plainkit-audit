@@ -589,6 +589,7 @@
     <string name="apk_sig_debug">使用开发者测试密钥签名。Google Play 不接受这类应用，你也无法知道是谁做的。</string>
     <string name="apk_sig_same">与你已安装的 %1$s 使用同一个密钥签名。</string>
     <string name="apk_sig_other">与你已安装的 %1$s 使用不同的密钥签名。Android 会拒绝这样的更新。如果有人催你先卸载原来的应用，这很可疑。</string>
+    <string name="apk_sig_unknown">无法将签名与你已安装的 %1$s 进行比较，无法判断是否为同一密钥。</string>
     <string name="apk_twin">它与系统应用“%1$s”同名，但其实是另一个应用。恶意软件可能以这种方式伪装。</string>
     <string name="apk_cap_title">它会请求什么</string>
     <string name="apk_a11y">包含无障碍服务。一旦开启，视其设置而定，它可以读取屏幕内容并替你操作手机。</string>
@@ -608,6 +609,19 @@
     <string name="tip_25_b">如果来电者、消息或应用让你把银行卡贴近手机并输入 PIN，那就是诈骗。假应用会借此读取卡片，骗子再远程用它付款或在 ATM 取钱。银行和警察绝不会这样要求；请挂断，并拨打卡上的号码联系银行。</string>
     <string name="tip_26_t">别拨打付款提醒里的号码</string>
     <string name="tip_26_b">诈骗短信或邮件会说有一笔可疑付款，并给你一个号码让你马上打过去。接电话的是骗子，不是你的银行，即使消息看起来像是银行发的。请在银行应用里查看这笔付款，并拨打银行卡上或银行官网上的号码联系银行。</string>
+    <string name="tip_27_t">打开二维码前先看清网址</string>
+    <string name="tip_27_b">骗子会在停车收费机上贴假的二维码，或在汽车上贴看似来自政府部门的二维码贴纸。扫码后，先看清手机显示的网址，再决定是否打开。如果不确定，不要输入银行卡或个人信息，最好自己打开相关应用或网站。</string>
+    <string name="tip_source">来源：%1$s</string>
+    <string name="src_google">Google 帮助</string>
+    <string name="src_google_notes">Google 系统版本说明</string>
+    <string name="src_vendor">制造商帮助（小米、华为）</string>
+    <string name="src_nsa">美国国家安全局（NSA）</string>
+    <string name="src_bsi">德国联邦信息安全办公室（BSI）</string>
+    <string name="src_eba">欧洲银行管理局（EBA）</string>
+    <string name="src_skcert">斯洛伐克 SK-CERT</string>
+    <string name="src_csirt">斯洛伐克 CSIRT.SK</string>
+    <string name="src_nbu">斯洛伐克国家安全局（NBÚ）</string>
+    <string name="src_police">斯洛伐克警方</string>
     <string name="tip_24_t">和家人约定一个安全暗号</string>
     <string name="tip_24_b">骗子会冒充遇到麻烦的孙子或孩子，声音和号码都可以伪造。和最亲近的人约定一个只有你们知道的词；遇到突如其来的借钱请求时，让来电者说出暗号，不要给提示。更稳妥的做法是：挂断电话，再拨打你保存的号码。</string>
     <string name="def_title">谁掌握着钥匙</string>
@@ -634,7 +648,7 @@
     <string name="news_skip">跳过</string>
     <string name="news_robot_desc">plainkit. audit 机器人</string>
     <string name="news_hello">你好，我是 plainkit. audit 的机器人。每次更新后，我都会告诉你有哪些新内容。轻触屏幕继续。</string>
-    <string name="news_text">v2.12 的新内容：主屏幕顶部现在会随滚动收起，你能一次看到更多应用。搜索和排序留在顶部，随手可用。感谢一位 GitHub 用户提供的想法。\n\n还有一条新提示：为什么不要拨打可疑付款消息里的号码。</string>
+    <string name="news_text">v2.13 的新内容：每条提示现在都会显示它依据的来源。还新增了一条关于二维码的提示。\n\n我修复了代码审查中发现的几个问题。例如，由另一个应用安装、而该应用随后自行删除的应用，不会再藏在手机自带的应用里。\n\n有想法或提示？可以写在应用商店的评价里，也可以发到 GitHub，在那里还能一起讨论。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

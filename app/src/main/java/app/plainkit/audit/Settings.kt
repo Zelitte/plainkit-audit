@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
+import androidx.activity.compose.BackHandler
 
 private val LINK = Color(0xFF00D4E8)
 
@@ -69,8 +70,12 @@ fun SettingsScreen(
         if (focusDns && dnsY >= 0) scroll.animateScrollTo(dnsY)
     }
 
+    // v2.13 (Muse 24. 12.): systémové „späť" vráti na zoznam (inak zatvorilo appku)
+    BackHandler { onBack() }
+
     fun open(url: String) {
-        context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+        // v2.13: telefón bez prehliadača by appku zhodil
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
     }
 
     val pulse = rememberInfiniteTransition(label = "link")
@@ -568,7 +573,9 @@ private fun debugDefaultsReport(ctx: android.content.Context): String {
             ?.activityInfo?.packageName
     }
     sb.append("— NESYSTÉMOVÉ APPKY —\n")
-    sb.append("balík | inštalátor | init | orig | UPD | FACTORY | sigSYS | priečinok\n")
+    sb.append("balík | inštalátor | init | orig | UPD | FACTORY | sigSYS | Δh od systému (v2.13) | priečinok\n")
+    val sysT = systemInstallTime(pm)
+    sb.append("systém nainštalovaný: ${java.util.Date(sysT)}\n")
     val sys = runCatching { signerShas(pm, "android").toSet() }.getOrDefault(emptySet())
     val apps = runCatching { pm.getInstalledApplications(0) }.getOrDefault(emptyList())
         .filter { it.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM == 0 }
@@ -588,8 +595,9 @@ private fun debugDefaultsReport(ctx: android.content.Context): String {
         }.getOrDefault(false)
         val sigSys = runCatching { signerShas(pm, pkg).any { it in sys } }.getOrDefault(false)
         val dir = a.sourceDir?.split('/')?.take(3)?.joinToString("/") ?: "?"
+        val dh = runCatching { (pm.getPackageInfo(pkg, 0).firstInstallTime - sysT) / 3_600_000 }.getOrDefault(-1L)
         fun sh(x: String?) = x?.substringAfterLast('.') ?: "-"
-        sb.append("$pkg | ${sh(inst)} | ${sh(init)} | ${sh(orig)} | ${if (upd) "U" else "-"} | ${if (factory) "F" else "-"} | ${if (sigSys) "S" else "-"} | $dir\n")
+        sb.append("$pkg | ${sh(inst)} | ${sh(init)} | ${sh(orig)} | ${if (upd) "U" else "-"} | ${if (factory) "F" else "-"} | ${if (sigSys) "S" else "-"} | $dh | $dir\n")
     }
     sb.append("spolu ${apps.size}")
     return sb.toString()

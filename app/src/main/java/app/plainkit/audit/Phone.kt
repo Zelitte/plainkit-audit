@@ -1,5 +1,8 @@
 package app.plainkit.audit
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.LaunchedEffect
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
@@ -233,7 +236,7 @@ fun phoneChecks(ctx: Context, apps: List<AppEntry>, s: S, onByPerm: () -> Unit):
             val sha = sha256Hex(der)
             when (keyKind(sha)) {
                 KeyKind.TEST -> true
-                KeyKind.LEAKED -> sha !in sysSet && installerOfPkg(pm, a.packageName) != "com.android.vending"
+                KeyKind.LEAKED -> sha !in sysSet && installerOfPkg(pm, a.packageName) !in KNOWN_STORES
                 null -> isDebugCert(der)
             }
         }
@@ -284,18 +287,37 @@ internal class SpyRow(
  * alebo ak je podpísaná kľúčom systému. Overené 18. 12. na Redmi (Android 15): kompas, nahrávanie
  * obrazovky, kalkulačka, Mi Shop, WPS = init null; fm, mediaeditor, midrop = podpis systému. vivo: žiadne.
  * Android < 11: len podpis systému.
+ * v2.13 (Muse 24. 12.): initiatingPackageName je null aj vtedy, keď sa inštalujúca appka medzitým
+ * odinštalovala (dokumentácia InstallSourceInfo) — dropper by tak svoju appku schoval medzi
+ * „prišli s telefónom“. Preto init null platí len pri appke nainštalovanej zároveň so systémom
+ * (prvé zapnutie / obnovenie továrenských nastavení, čas balíka „android“), s rezervou PRELOAD_WINDOW.
+ * Neskôr nainštalovaná appka s init null sa ukáže ako bežná (radšej falošný poplach než skrytá hrozba).
  */
-internal fun isPreloaded(pm: PackageManager, a: AppEntry, sysShas: Set<String>): Boolean {
+private const val PRELOAD_WINDOW_MS = 48L * 60 * 60 * 1000
+
+/** Čas, keď sa nainštaloval systém (prvé zapnutie); 0 = nevieme. */
+internal fun systemInstallTime(pm: PackageManager): Long =
+    runCatching { pm.getPackageInfo("android", 0).firstInstallTime }.getOrDefault(0L)
+
+internal fun isPreloaded(
+    pm: PackageManager, a: AppEntry, sysShas: Set<String>,
+    sysTime: Long = systemInstallTime(pm)
+): Boolean {
     if (a.isSystem || a.isWebApk) return false
-    val initNull = Build.VERSION.SDK_INT >= 30 && runCatching {
+    if (signerShas(pm, a.packageName).any { it in sysShas }) return true
+    if (Build.VERSION.SDK_INT < 30 || sysTime <= 0L) return false
+    val initNull = runCatching {
         pm.getInstallSourceInfo(a.packageName).initiatingPackageName == null
     }.getOrDefault(false)
-    return initNull || signerShas(pm, a.packageName).any { it in sysShas }
+    if (!initNull) return false
+    val first = runCatching { pm.getPackageInfo(a.packageName, 0).firstInstallTime }.getOrDefault(0L)
+    return first in 1..(sysTime + PRELOAD_WINDOW_MS)
 }
 
 internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
     val pm = ctx.packageManager
     val sysShas = runCatching { signerShas(pm, "android").toSet() }.getOrDefault(emptySet())
+    val sysTime = systemInstallTime(pm)
     return apps.mapNotNull { a ->
         val powers = buildList {
             if (Cap.A11Y in a.caps) add(s.capA11yShort)
@@ -307,7 +329,7 @@ internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
         val overlay = OVERLAY_PERM in a.granted && OVERLAY_PERM in a.specialKnown
         val sms = a.granted.firstOrNull { it in SMS_PERMS }
         if (powers.isEmpty()) return@mapNotNull null
-        val pre = isPreloaded(pm, a, sysShas)
+        val pre = isPreloaded(pm, a, sysShas, sysTime)
         val combo = !a.isSystem && !pre && !a.isWebApk && Cap.A11Y in a.caps && (overlay || sms != null)
         val noIcon = !a.isSystem && !pre && !a.isWebApk && runCatching {
             pm.getLaunchIntentForPackage(a.packageName) == null &&
@@ -422,9 +444,17 @@ fun CheckScreen(
 ) {
     val context = LocalContext.current
     var tick by remember { mutableIntStateOf(0) }
-    val items = remember(tick, apps, s) { phoneChecks(context, apps, s, onByPerm) }
-    val spy = remember(tick, apps, s) { spyRows(context, apps, s) }
-    val roles = remember(tick, apps, s) { defaultRoles(context, apps, s) }
+    // v2.13 (Muse 24. 12.): „Skontrolovať znova" načíta appky nanovo — povolenia a právomoci
+    // (caps, granted) sa inak brali zo snímky pri štarte a vypnutá dostupnosť by ďalej svietila.
+    var fresh by remember { mutableStateOf<List<AppEntry>?>(null) }
+    LaunchedEffect(tick) {
+        if (tick > 0) fresh = withContext(Dispatchers.IO) { runCatching { loadApps(context) }.getOrNull() }
+            ?.also { AppCache.apps = it } ?: fresh
+    }
+    val cur = fresh ?: apps
+    val items = remember(tick, cur, s) { phoneChecks(context, cur, s, onByPerm) }
+    val spy = remember(tick, cur, s) { spyRows(context, cur, s) }
+    val roles = remember(tick, cur, s) { defaultRoles(context, cur, s) }
     var spyAll by remember { mutableStateOf(false) }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
 

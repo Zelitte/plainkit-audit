@@ -1,0 +1,6 @@
+🛡️ Tipps mit Quelle und genauere Prüfungen
+* Bei jedem Sicherheitstipp siehst du, auf welcher Quelle er beruht
+* 💡 Neuer Tipp zu QR-Codes an Parkautomaten und Autos
+* Eine App, die von einer anderen App installiert wurde, die sich danach selbst gelöscht hat, versteckt sich nicht mehr unter den Apps, die mit dem Telefon kamen
+* Korrekturen bei der APK-Prüfung, beim Scannen und in den Einstellungen
+* Eine Idee? Schreib sie in eine Bewertung oder auf GitHub

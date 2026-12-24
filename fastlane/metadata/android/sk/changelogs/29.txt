@@ -1,0 +1,6 @@
+🛡️ Tipy so zdrojom a presnejšie kontroly
+* Pri každom tipe na bezpečnosť vidíš, z akého zdroja vychádza
+* 💡 Nový tip o QR kódoch na parkomatoch a autách
+* Appka, ktorú nainštalovala iná appka a potom sa zmazala, sa už neschová medzi appky, ktoré prišli s telefónom
+* Opravy v kontrole súboru APK, pri skenovaní a v Nastaveniach
+* Máš nápad? Napíš ho do hodnotenia alebo na GitHub

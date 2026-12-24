@@ -37,7 +37,7 @@ import java.util.Calendar
 
 /*
  * v2.8: tipy na bezpečnosť (Zdenko, 14. 12. 2026). Offline, bez povolení. Len rady, ktoré appka
- * sama nevie skontrolovať; zdroje sú v claude/audit-tipy.md (v appke sa neukazujú).
+ * sama nevie skontrolovať; zdroje sú v claude/audit-tipy.md. v2.13: pod tipom riadok „Zdroj: …“ (TIP_SRC).
  * V každej aktualizácii pridať aspoň jeden nový tip — stačí nový pár textov a riadok nižšie.
  */
 
@@ -72,8 +72,44 @@ internal val TIP_RES: List<Pair<Int, Int>> = listOf(
     // v2.11
     R.string.tip_25_t to R.string.tip_25_b,
     // v2.12
-    R.string.tip_26_t to R.string.tip_26_b
+    R.string.tip_26_t to R.string.tip_26_b,
+    // v2.13
+    R.string.tip_27_t to R.string.tip_27_b
 )
+
+/**
+ * v2.13 (Zdenko 24. 12., variant A): zdroj ku každému tipu — len názov, informačne.
+ * Poradie = TIP_RES. Pri novom tipe pridať aj sem (kontroluje to require nižšie).
+ */
+internal val TIP_SRC: List<Int> = listOf(
+    R.string.src_nsa,          // 1 reštart
+    R.string.src_vendor,       // 2 plánované vypnutie
+    R.string.src_google_notes, // 3 reštart po 3 dňoch
+    R.string.src_google,       // 4 krádež
+    R.string.src_google,       // 5 hľadanie zariadenia
+    R.string.src_bsi,          // 6 PIN SIM
+    R.string.src_google,       // 7 dvojstupňové overenie
+    R.string.src_google,       // 8 kde si prihlásený
+    R.string.src_eba,          // 9 kód z SMS
+    R.string.src_google,       // 10 zamknutá obrazovka
+    R.string.src_csirt,        // 11 rovnaké heslo
+    R.string.src_skcert,       // 12 appky z obchodu
+    R.string.src_google,       // 13 Play Protect
+    R.string.src_skcert,       // 14 aktualizácie
+    R.string.src_skcert,       // 15 nepoužívané appky
+    R.string.src_google,       // 16 odoberanie povolení
+    R.string.src_google,       // 17 zelená bodka
+    R.string.src_google,       // 18 kamera a mikrofón
+    R.string.src_skcert,       // 19 odkazy v SMS
+    R.string.src_skcert,       // 20 verejná Wi-Fi
+    R.string.src_skcert,       // 21 cudzia nabíjačka
+    R.string.src_eba,          // 22 zdieľanie obrazovky
+    R.string.src_google,       // 23 neznámy lokátor
+    R.string.src_police,       // 24 rodinné heslo
+    R.string.src_nbu,          // 25 karta k telefónu
+    R.string.src_nbu,          // 26 číslo zo správy
+    R.string.src_csirt         // 27 QR kód
+).also { require(it.size == TIP_RES.size) { "TIP_SRC a TIP_RES musia mať rovnakú dĺžku" } }
 
 private val T_ACCENT = Color(0xFF00D4E8)
 private val T_BG = Color(0xFF0A0F14)
@@ -168,6 +204,13 @@ internal fun TipDialog(s: S, onClose: () -> Unit) {
                         lineHeight = 21.sp,
                         color = Color(0xFFC9D4DD),
                         modifier = Modifier.padding(top = 10.dp)
+                    )
+                    Text(
+                        s.tipSource(s.str(TIP_SRC[i])),
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 12.dp)
                     )
                 }
                 Row(
