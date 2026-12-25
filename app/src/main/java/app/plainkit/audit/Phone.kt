@@ -283,7 +283,8 @@ internal class SpyRow(
 /**
  * v2.10: prišla appka s telefónom, hoci nemá FLAG_SYSTEM? (predinštalované odstrániteľné appky výrobcu)
  * Áno, ak inštaláciu nespustila žiadna appka (initiatingPackageName == null — systém pri prvom zapnutí;
- * toto políčko vyplní systém, appka si ho nevie podvrhnúť; adb = „shell", ručná inštalácia = správca súborov)
+ * toto políčko vyplní systém, appka si ho nevie podvrhnúť; ručná inštalácia = správca súborov;
+ * OPRAVA v2.13: aj inštalácia cez adb má podľa dokumentácie init null, nie „shell")
  * alebo ak je podpísaná kľúčom systému. Overené 18. 12. na Redmi (Android 15): kompas, nahrávanie
  * obrazovky, kalkulačka, Mi Shop, WPS = init null; fm, mediaeditor, midrop = podpis systému. vivo: žiadne.
  * Android < 11: len podpis systému.
@@ -292,7 +293,12 @@ internal class SpyRow(
  * „prišli s telefónom“. Preto init null platí len pri appke nainštalovanej zároveň so systémom
  * (prvé zapnutie / obnovenie továrenských nastavení, čas balíka „android“), s rezervou PRELOAD_WINDOW.
  * Neskôr nainštalovaná appka s init null sa ukáže ako bežná (radšej falošný poplach než skrytá hrozba).
+ * Muse 25. 12. (druhá vrstva): kombinácia dostupnosť + kreslenie/SMS sa potláča LEN pri podpise systému,
+ * nie pri „prišla s telefónom“ podľa času — je to vzor bankového malvéru, falošný poplach je lacnejší.
  */
+internal fun isSystemSigned(pm: PackageManager, pkg: String, sysShas: Set<String>): Boolean =
+    signerShas(pm, pkg).any { it in sysShas }
+
 private const val PRELOAD_WINDOW_MS = 48L * 60 * 60 * 1000
 
 /** Čas, keď sa nainštaloval systém (prvé zapnutie); 0 = nevieme. */
@@ -304,7 +310,7 @@ internal fun isPreloaded(
     sysTime: Long = systemInstallTime(pm)
 ): Boolean {
     if (a.isSystem || a.isWebApk) return false
-    if (signerShas(pm, a.packageName).any { it in sysShas }) return true
+    if (isSystemSigned(pm, a.packageName, sysShas)) return true
     if (Build.VERSION.SDK_INT < 30 || sysTime <= 0L) return false
     val initNull = runCatching {
         pm.getInstallSourceInfo(a.packageName).initiatingPackageName == null
@@ -330,7 +336,8 @@ internal fun spyRows(ctx: Context, apps: List<AppEntry>, s: S): List<SpyRow> {
         val sms = a.granted.firstOrNull { it in SMS_PERMS }
         if (powers.isEmpty()) return@mapNotNull null
         val pre = isPreloaded(pm, a, sysShas, sysTime)
-        val combo = !a.isSystem && !pre && !a.isWebApk && Cap.A11Y in a.caps && (overlay || sms != null)
+        val sysSigned = pre && isSystemSigned(pm, a.packageName, sysShas)
+        val combo = !a.isSystem && !sysSigned && !a.isWebApk && Cap.A11Y in a.caps && (overlay || sms != null)
         val noIcon = !a.isSystem && !pre && !a.isWebApk && runCatching {
             pm.getLaunchIntentForPackage(a.packageName) == null &&
                 pm.getLeanbackLaunchIntentForPackage(a.packageName) == null
