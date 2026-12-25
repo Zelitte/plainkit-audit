@@ -589,7 +589,7 @@
     <string name="apk_sig_debug">Signée avec une clé de test de développeur. Google Play n\'accepte pas ces apps, et tu ne sais pas qui l\'a créée.</string>
     <string name="apk_sig_same">Signée avec la même clé que %1$s, déjà installée.</string>
     <string name="apk_sig_other">Signée avec une autre clé que %1$s, déjà installée. Android refusera cette mise à jour. Si quelqu\'un te pousse à désinstaller d\'abord l\'app d\'origine, c\'est suspect.</string>
-    <string name="apk_sig_unknown">Impossible de comparer la signature avec %1$s, déjà installée. On ne peut pas dire si c\'est la même clé.</string>
+    <string name="apk_sig_unknown">Impossible de comparer la clé de signature avec celle de l\'application %1$s déjà installée. On ne peut pas dire si c\'est la même clé.</string>
     <string name="apk_twin">Elle porte le même nom que l\'app système « %1$s », mais c\'est une autre app. Un logiciel malveillant peut se déguiser ainsi.</string>
     <string name="apk_cap_title">Ce qu\'elle demandera</string>
     <string name="apk_a11y">Contient un service d\'accessibilité. Si tu l\'actives, selon sa configuration, il peut lire le contenu de l\'écran et contrôler le téléphone à ta place.</string>
@@ -609,8 +609,8 @@
     <string name="tip_25_b">Si un appelant, un message ou une app te demande de coller ta carte bancaire au téléphone et de saisir ton code, c\'est une arnaque. Une fausse app lit ainsi la carte, et l\'escroc s\'en sert à distance pour payer ou retirer de l\'argent. Ta banque et la police ne le demandent jamais ; raccroche et appelle ta banque au numéro inscrit sur la carte.</string>
     <string name="tip_26_t">N\'appelle pas le numéro d\'une alerte de paiement</string>
     <string name="tip_26_b">Un SMS ou un e-mail frauduleux signale un paiement suspect et te donne un numéro à appeler tout de suite. C\'est un escroc qui répond, pas ta banque, même si le message semble venir de ta banque. Vérifie le paiement dans l\'app de ta banque et appelle ta banque au numéro inscrit sur ta carte ou sur son site.</string>
-    <string name="tip_27_t">Lis l\'adresse d\'un QR code avant de l\'ouvrir</string>
-    <string name="tip_27_b">Des escrocs collent de faux QR codes sur les horodateurs ou des autocollants avec QR code sur les voitures, comme s\'ils venaient d\'une administration. Après le scan, lis l\'adresse que ton téléphone affiche avant de l\'ouvrir. En cas de doute, ne saisis ni ta carte ni tes données personnelles, et ouvre plutôt l\'app ou le site toi-même.</string>
+    <string name="tip_27_t">Vérifie l\'adresse web avant d\'ouvrir le lien d\'un QR code</string>
+    <string name="tip_27_b">Des escrocs collent de faux QR codes sur les horodateurs ou des autocollants avec QR code sur les voitures, comme s\'ils venaient d\'une administration. Après le scan, vérifie l\'adresse web affichée par ton téléphone avant d\'ouvrir le lien. En cas de doute, ne saisis ni ta carte ni tes données personnelles, et ouvre plutôt l\'app ou le site toi-même.</string>
     <string name="tip_source">Source : %1$s</string>
     <string name="src_google">Aide Google</string>
     <string name="src_google_notes">Notes de version du système Google</string>
@@ -648,7 +648,7 @@
     <string name="news_skip">Passer</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l\'écran pour continuer.</string>
-    <string name="news_text">Nouveau dans la v2.13 : chaque conseil indique maintenant sur quelle source il s\'appuie. Il y a aussi un nouveau conseil sur les QR codes.\n\nJ\'ai corrigé plusieurs bugs trouvés lors d\'une relecture du code. Par exemple, une app installée par une autre app qui s\'est ensuite supprimée ne se cache plus parmi les apps fournies avec le téléphone.\n\nTu as une idée ou un conseil ? Écris-le dans un avis sur le store ou sur GitHub, où l\'on peut aussi en discuter.</string>
+    <string name="news_text">Nouveau dans la v2.13 : chaque conseil indique maintenant sur quelle source il s\'appuie. Il y a aussi un nouveau conseil sur les QR codes.\n\nJ\'ai corrigé plusieurs bugs trouvés lors d\'une relecture du code. Par exemple, une app installée par une autre app qui s\'est ensuite désinstallée n\'est plus considérée comme fournie avec le téléphone.\n\nTu as une idée ou un conseil ? Écris-le dans un avis sur le store ou sur GitHub, où l\'on peut aussi en discuter.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorisation</item>
         <item quantity="many">%1$d autorisations</item>

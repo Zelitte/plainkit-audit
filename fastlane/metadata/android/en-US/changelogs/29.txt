@@ -1,6 +1,6 @@
 🛡️ Tips with sources and more accurate checks
 * Every security tip now shows which source it's based on
 * 💡 New tip about QR codes on parking meters and cars
-* An app installed by another app that then deleted itself no longer hides among the apps that came with the phone
+* An app installed by another app that later uninstalled itself is no longer treated as an app that came with the phone
 * Fixes in the APK file check, scanning and Settings
 * Got an idea? Write it in a review or on GitHub

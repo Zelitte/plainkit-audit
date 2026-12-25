@@ -589,7 +589,7 @@
     <string name="apk_sig_debug">Firmada con una clave de prueba de desarrollador. Google Play no acepta estas apps y no sabes quién la creó.</string>
     <string name="apk_sig_same">Firmada con la misma clave que %1$s, que ya tienes instalada.</string>
     <string name="apk_sig_other">Firmada con otra clave distinta de %1$s, que ya tienes. Android rechazará esa actualización. Si alguien insiste en que desinstales antes la app original, es sospechoso.</string>
-    <string name="apk_sig_unknown">No se pudo comparar la firma con %1$s, que ya tienes. No se puede saber si es la misma clave.</string>
+    <string name="apk_sig_unknown">No se pudo comparar la clave de firma con la de %1$s, que ya tienes. No se puede saber si es la misma clave.</string>
     <string name="apk_twin">Se llama igual que la app del sistema «%1$s», pero es otra app. El malware puede disfrazarse así.</string>
     <string name="apk_cap_title">Qué pedirá</string>
     <string name="apk_a11y">Contiene un servicio de accesibilidad. Si lo activas, según cómo esté configurado, puede leer el contenido de la pantalla y controlar el teléfono por ti.</string>
@@ -609,8 +609,8 @@
     <string name="tip_25_b">Si te llaman, o un mensaje o una app te piden que acerques la tarjeta al teléfono y escribas el PIN, es una estafa. Una app falsa lee así la tarjeta y el atacante la usa a distancia para pagar o sacar dinero. Tu banco y la policía nunca lo piden; cuelga y llama al banco al número de la tarjeta.</string>
     <string name="tip_26_t">No llames al número de una alerta sobre un cargo sospechoso</string>
     <string name="tip_26_b">Un SMS o correo fraudulento avisa de un cargo sospechoso y te da un número para llamar enseguida. Contesta un estafador, no tu banco, aunque el mensaje parezca venir de tu banco. Revisa el cargo en la app de tu banco y llama a tu banco al número que aparece en tu tarjeta o en su web.</string>
-    <string name="tip_27_t">Lee la dirección de un código QR antes de abrirla</string>
-    <string name="tip_27_b">Los estafadores pegan códigos QR falsos sobre los de los parquímetros o ponen en los coches pegatinas con QR que parecen de una administración. Después de escanear, lee la dirección que te muestra el teléfono antes de abrirla. Si no estás seguro, no introduzcas la tarjeta ni datos personales, y abre tú mismo la app o la web.</string>
+    <string name="tip_27_t">Comprueba la dirección web antes de abrir el enlace de un código QR</string>
+    <string name="tip_27_b">Los estafadores pegan códigos QR falsos sobre los de los parquímetros o ponen en los coches pegatinas con QR que parecen de una administración. Después de escanear, comprueba la dirección web que te muestra el teléfono antes de abrir el enlace. Si no estás seguro, no introduzcas la tarjeta ni datos personales, y abre tú mismo la app o la web.</string>
     <string name="tip_source">Fuente: %1$s</string>
     <string name="src_google">Ayuda de Google</string>
     <string name="src_google_notes">Notas de la versión del sistema de Google</string>
@@ -648,7 +648,7 @@
     <string name="news_skip">Omitir</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.</string>
-    <string name="news_text">Novedad en la v2.13: cada consejo indica ahora en qué fuente se basa. También hay un consejo nuevo sobre los códigos QR.\n\nHe corregido varios errores encontrados en una revisión del código. Por ejemplo, una app instalada por otra app que después se borró ya no se esconde entre las apps que venían con el teléfono.\n\n¿Tienes una idea o un consejo? Escríbelo en una reseña en la tienda o en GitHub, donde también se puede debatir.</string>
+    <string name="news_text">Novedad en la v2.13: cada consejo indica ahora en qué fuente se basa. También hay un consejo nuevo sobre los códigos QR.\n\nHe corregido varios errores encontrados en una revisión del código. Por ejemplo, una app instalada por otra app que después se desinstaló ya no se considera una app que venía con el teléfono.\n\n¿Tienes una idea o un consejo? Escríbelo en una reseña en la tienda o en GitHub, donde también se puede debatir.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permiso</item>
         <item quantity="many">%1$d permisos</item>

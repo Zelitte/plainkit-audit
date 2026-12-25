@@ -590,7 +590,7 @@
     <string name="apk_sig_debug">Signed with a developer test key. Google Play doesn\'t accept such apps, and you can\'t tell who made it.</string>
     <string name="apk_sig_same">Signed with the same key as %1$s, which you already have installed.</string>
     <string name="apk_sig_other">Signed with a different key from %1$s, which you already have. Android will refuse such an update. If someone urges you to uninstall the original app first, that\'s suspicious.</string>
-    <string name="apk_sig_unknown">Couldn\'t compare the signature with %1$s, which you already have. We can\'t tell whether it\'s the same key.</string>
+    <string name="apk_sig_unknown">Couldn\'t compare the signing key with the one used by %1$s, which you already have. We can\'t tell whether it\'s the same key.</string>
     <string name="apk_twin">It has the same name as the system app “%1$s”, but it\'s a different app. Malware can disguise itself this way.</string>
     <string name="apk_cap_title">What it will ask for</string>
     <string name="apk_a11y">Contains an accessibility service. If you turn it on, depending on how it\'s set up, it can read the screen content and control the phone for you.</string>
@@ -610,8 +610,8 @@
     <string name="tip_25_b">If a caller, message or app asks you to hold your payment card to the phone and enter your PIN, it\'s a scam. A fake app reads the card that way, and the attacker uses it remotely to pay or withdraw cash. Your bank and the police never ask for this; hang up and call your bank on the number on your card.</string>
     <string name="tip_26_t">Don\'t call the number in a payment alert</string>
     <string name="tip_26_b">A scam text or email reports a suspicious payment and gives you a number to call right away. A scammer answers, not your bank, even if the message seems to come from your bank. Check the payment in your banking app and call your bank at the number printed on your card or listed on its website.</string>
-    <string name="tip_27_t">Read the address before opening a QR code</string>
-    <string name="tip_27_b">Scammers stick fake QR codes over the real ones on parking meters, or put QR stickers on cars that look like they\'re from an authority. After scanning, read the address your phone shows you before you open it. If you\'re not sure, don\'t enter your card or personal details, and open the app or website yourself instead.</string>
+    <string name="tip_27_t">Check the web address before opening a QR code link</string>
+    <string name="tip_27_b">Scammers stick fake QR codes over the real ones on parking meters, or put QR stickers on cars that look like they\'re from an authority. After scanning, check the web address your phone shows you before you open the link. If you\'re not sure, don\'t enter your card or personal details, and open the app or website yourself instead.</string>
     <string name="tip_source">Source: %1$s</string>
     <string name="src_google">Google Help</string>
     <string name="src_google_notes">Google System Release Notes</string>
@@ -649,7 +649,7 @@
     <string name="news_skip">Skip</string>
     <string name="news_robot_desc">plainkit. audit robot</string>
     <string name="news_hello">Hi, I\'m the plainkit. audit robot. After every update I\'ll tell you what\'s new. Tap and I\'ll go on.</string>
-    <string name="news_text">New in v2.13: every tip now shows which source it\'s based on. There\'s also a new tip about QR codes.\n\nI\'ve fixed several bugs found in a code review. For example, an app installed by another app that then deleted itself no longer hides among the apps that came with the phone.\n\nGot an idea or a tip? Write it in a review in the store or on GitHub, where it can also be discussed.</string>
+    <string name="news_text">New in v2.13: every tip now shows which source it\'s based on. There\'s also a new tip about QR codes.\n\nI\'ve fixed several bugs found in a code review. For example, an app installed by another app that later uninstalled itself is no longer treated as an app that came with the phone.\n\nGot an idea or a tip? Write it in a review in the store or on GitHub, where it can also be discussed.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permission</item>
         <item quantity="other">%1$d permissions</item>

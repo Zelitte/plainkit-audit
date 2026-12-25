@@ -589,7 +589,7 @@
     <string name="apk_sig_debug">Mit einem Entwickler-Testschlüssel signiert. Google Play nimmt solche Apps nicht an, und du weißt nicht, wer sie erstellt hat.</string>
     <string name="apk_sig_same">Mit demselben Schlüssel signiert wie %1$s, die du bereits installiert hast.</string>
     <string name="apk_sig_other">Mit einem anderen Schlüssel signiert als %1$s, die du bereits hast. Android lehnt ein solches Update ab. Wenn dich jemand drängt, die Original-App zuerst zu deinstallieren, ist das verdächtig.</string>
-    <string name="apk_sig_unknown">Die Signatur konnte nicht mit %1$s verglichen werden, die du bereits hast. Ob es derselbe Schlüssel ist, lässt sich nicht sagen.</string>
+    <string name="apk_sig_unknown">Der Signaturschlüssel konnte nicht mit dem der bereits installierten App %1$s verglichen werden. Ob es derselbe Schlüssel ist, lässt sich nicht sagen.</string>
     <string name="apk_twin">Sie heißt genauso wie die System-App „%1$s“, ist aber eine andere App. So kann sich Schadsoftware tarnen.</string>
     <string name="apk_cap_title">Was sie verlangen wird</string>
     <string name="apk_a11y">Enthält einen Bedienungshilfe-Dienst. Wenn du ihn einschaltest, kann er je nach Einrichtung den Bildschirminhalt lesen und das Telefon für dich steuern.</string>
@@ -609,11 +609,11 @@
     <string name="tip_25_b">Wenn dich ein Anrufer, eine Nachricht oder eine App auffordert, deine Bankkarte ans Telefon zu halten und die PIN einzugeben, ist das Betrug. Eine gefälschte App liest so die Karte aus, und der Angreifer bezahlt damit aus der Ferne oder hebt Geld ab. Deine Bank und die Polizei verlangen das nie; leg auf und ruf deine Bank unter der Nummer auf der Karte an.</string>
     <string name="tip_26_t">Ruf nicht die Nummer aus einer Nachricht über eine verdächtige Zahlung an</string>
     <string name="tip_26_b">Eine betrügerische SMS oder E-Mail meldet eine verdächtige Zahlung und nennt eine Nummer, die du sofort anrufen sollst. Dort meldet sich ein Betrüger, nicht deine Bank – auch wenn die Nachricht scheinbar von deiner Bank kommt. Prüfe die Zahlung in deiner Banking-App und ruf deine Bank unter der Nummer auf deiner Karte oder ihrer Website an.</string>
-    <string name="tip_27_t">Lies bei einem QR-Code zuerst die Adresse</string>
-    <string name="tip_27_b">Betrüger überkleben QR-Codes an Parkautomaten oder kleben QR-Aufkleber an Autos, die wie von einer Behörde aussehen. Lies nach dem Scannen die Adresse, die dein Telefon anzeigt, bevor du sie öffnest. Wenn du unsicher bist, gib keine Karten- oder persönlichen Daten ein und öffne die App oder Website lieber selbst.</string>
+    <string name="tip_27_t">Prüfe die Webadresse, bevor du einen QR-Code-Link öffnest</string>
+    <string name="tip_27_b">Betrüger überkleben QR-Codes an Parkautomaten oder kleben QR-Aufkleber an Autos, die wie von einer Behörde aussehen. Prüfe nach dem Scannen die Webadresse, die dein Telefon anzeigt, bevor du den Link öffnest. Wenn du unsicher bist, gib keine Karten- oder persönlichen Daten ein und öffne die App oder Website lieber selbst.</string>
     <string name="tip_source">Quelle: %1$s</string>
     <string name="src_google">Google-Hilfe</string>
-    <string name="src_google_notes">Google-Systemversionshinweise</string>
+    <string name="src_google_notes">Google-Systemupdates: Versionshinweise</string>
     <string name="src_vendor">Hilfe des Herstellers (Xiaomi, Huawei)</string>
     <string name="src_nsa">NSA (USA)</string>
     <string name="src_bsi">BSI</string>
@@ -648,7 +648,7 @@
     <string name="news_skip">Überspringen</string>
     <string name="news_robot_desc">Roboter von plainkit. audit</string>
     <string name="news_hello">Hallo, ich bin der Roboter von plainkit. audit. Nach jedem Update erzähle ich dir, was neu ist. Tippe, dann geht\'s weiter.</string>
-    <string name="news_text">Neu in v2.13: Bei jedem Tipp siehst du jetzt, auf welcher Quelle er beruht. Außerdem gibt es einen neuen Tipp zu QR-Codes.\n\nIch habe einige Fehler behoben, die bei einer Codeprüfung gefunden wurden. Zum Beispiel versteckt sich eine App, die von einer anderen App installiert wurde, die sich danach selbst gelöscht hat, nicht mehr unter den Apps, die mit dem Telefon kamen.\n\nHast du eine Idee oder einen Tipp? Schreib ihn in eine Bewertung im Store oder auf GitHub, wo man auch darüber diskutieren kann.</string>
+    <string name="news_text">Neu in v2.13: Bei jedem Tipp siehst du jetzt, auf welcher Quelle er beruht. Außerdem gibt es einen neuen Tipp zu QR-Codes.\n\nIch habe einige Fehler behoben, die bei einer Codeprüfung gefunden wurden. Zum Beispiel gilt eine App, die von einer anderen App installiert wurde, die sich danach selbst deinstalliert hat, nicht mehr als App, die mit dem Telefon kam.\n\nHast du eine Idee oder einen Tipp? Schreib ihn in eine Bewertung im Store oder auf GitHub, wo man auch darüber diskutieren kann.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d Berechtigung</item>
         <item quantity="other">%1$d Berechtigungen</item>

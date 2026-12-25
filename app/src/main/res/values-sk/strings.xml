@@ -589,7 +589,7 @@
     <string name="apk_sig_debug">Podpísaná vývojárskym testovacím kľúčom. Takú appku Google Play neprijme a nevieš, kto ju vytvoril.</string>
     <string name="apk_sig_same">Podpísaná tým istým kľúčom ako appka %1$s, ktorú už máš nainštalovanú.</string>
     <string name="apk_sig_other">Podpísaná iným kľúčom ako appka %1$s, ktorú už máš. Android takú aktualizáciu odmietne. Ak ťa niekto nabáda pôvodnú appku najprv odinštalovať, je to podozrivé.</string>
-    <string name="apk_sig_unknown">Nepodarilo sa porovnať podpis s appkou %1$s, ktorú už máš. Nevieme povedať, či je to ten istý kľúč.</string>
+    <string name="apk_sig_unknown">Nepodarilo sa porovnať podpisový kľúč s kľúčom appky %1$s, ktorú už máš. Nevieme povedať, či ide o ten istý kľúč.</string>
     <string name="apk_twin">Volá sa rovnako ako systémová appka „%1$s“, ale je to iná appka. Takto sa môže maskovať malvér.</string>
     <string name="apk_cap_title">O čo požiada</string>
     <string name="apk_a11y">Obsahuje službu dostupnosti. Ak ju zapneš, môže podľa svojho nastavenia čítať obsah obrazovky a ovládať telefón za teba.</string>
@@ -609,8 +609,8 @@
     <string name="tip_25_b">Ak ťa volajúci, správa alebo appka vyzve, aby si priložil platobnú kartu k telefónu a zadal PIN, je to podvod. Falošná appka tak prečíta kartu a útočník s ňou na diaľku platí alebo vyberá z bankomatu. Banka ani polícia to nikdy nežiada; polož a zavolaj banke na číslo z karty.</string>
     <string name="tip_26_t">Na číslo zo správy o platbe nevolaj</string>
     <string name="tip_26_b">Podvodná SMS alebo e-mail hlási podozrivú platbu a dá ti číslo, na ktoré máš hneď zavolať. Ozve sa podvodník, nie banka, aj keď správa vyzerá, že prišla od banky. Platbu si pozri v bankovej appke a banke zavolaj na číslo z karty alebo z jej webu.</string>
-    <string name="tip_27_t">Pri QR kóde si najprv prečítaj adresu</string>
-    <string name="tip_27_b">Podvodníci prelepujú QR kódy na parkomatoch alebo lepia na autá nálepky s QR kódom ako od úradu. Po naskenovaní si prečítaj adresu, ktorú ti telefón ukáže, ešte predtým, než ju otvoríš. Ak si nie si istý, nezadávaj kartu ani osobné údaje a radšej otvor appku alebo web sám.</string>
+    <string name="tip_27_t">Pri QR kóde si najprv skontroluj adresu</string>
+    <string name="tip_27_b">Podvodníci prelepujú QR kódy na parkomatoch alebo lepia na autá nálepky s QR kódom ako od úradu. Po naskenovaní si pred otvorením skontroluj adresu, ktorú ti telefón ukáže. Ak si nie si istý, nezadávaj kartu ani osobné údaje a radšej otvor appku alebo web sám.</string>
     <string name="tip_source">Zdroj: %1$s</string>
     <string name="src_google">Google Pomocník</string>
     <string name="src_google_notes">Google, poznámky k aktualizáciám systému</string>
@@ -648,7 +648,7 @@
     <string name="news_skip">Preskočiť</string>
     <string name="news_robot_desc">Robot plainkit. audit</string>
     <string name="news_hello">Ahoj, som robot z plainkit. audit. Po každej aktualizácii ti poviem, čo je nové. Ťukni a pokračujem.</string>
-    <string name="news_text">Nové vo v2.13: pri každom tipe vidíš, z akého zdroja vychádza. Pribudol aj tip o QR kódoch.\n\nOpravil som niekoľko chýb, ktoré našla kontrola kódu. Napríklad appka, ktorú nainštalovala iná appka a potom sa zmazala, sa už neschová medzi appky, ktoré prišli s telefónom.\n\nMáš nápad alebo tip? Napíš ho do hodnotenia v obchode alebo na GitHub, kde sa o ňom dá aj debatovať.</string>
+    <string name="news_text">Nové vo v2.13: pri každom tipe vidíš, z akého zdroja vychádza. Pribudol aj tip o QR kódoch.\n\nOpravil som niekoľko chýb, ktoré našla kontrola kódu. Napríklad appka nainštalovaná inou appkou, ktorá sa potom sama odinštalovala, sa už nebude považovať za appku, ktorá prišla s telefónom.\n\nMáš nápad alebo tip? Napíš ho do hodnotenia v obchode alebo na GitHub, kde sa o ňom dá aj debatovať.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d povolenie</item>
         <item quantity="few">%1$d povolenia</item>

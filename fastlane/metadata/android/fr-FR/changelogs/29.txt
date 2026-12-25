@@ -1,6 +1,6 @@
 🛡️ Conseils avec source et vérifications plus précises
 * Chaque conseil de sécurité indique sur quelle source il s'appuie
 * 💡 Nouveau conseil sur les QR codes sur les horodateurs et les voitures
-* Une app installée par une autre app qui s'est ensuite supprimée ne se cache plus parmi les apps fournies avec le téléphone
+* Une app installée par une autre app qui s'est ensuite désinstallée n'est plus considérée comme fournie avec le téléphone
 * Corrections dans la vérification des fichiers APK, l'analyse et les Paramètres
 * Une idée ? Écris-la dans un avis ou sur GitHub

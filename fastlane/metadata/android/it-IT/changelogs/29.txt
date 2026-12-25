@@ -1,6 +1,6 @@
 🛡️ Consigli con fonte e controlli più precisi
 * Ogni consiglio di sicurezza indica su quale fonte si basa
 * 💡 Nuovo consiglio sui codici QR su parcometri e auto
-* Un'app installata da un'altra app che poi si è cancellata non si nasconde più tra le app arrivate con il telefono
+* Un'app installata da un'altra app che poi si è disinstallata non viene più considerata un'app arrivata con il telefono
 * Correzioni nel controllo dei file APK, nella scansione e nelle Impostazioni
 * Hai un'idea? Scrivila in una recensione o su GitHub
