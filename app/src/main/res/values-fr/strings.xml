@@ -648,7 +648,7 @@
     <string name="news_skip">Passer</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l\'écran pour continuer.</string>
-    <string name="trk_google_ima">Google (États-Unis) — diffuse et mesure les publicités dans les vidéos (Interactive Media Ads) ; selon Google, collecte aussi des identifiants de l\'appareil.</string>
+    <string name="trk_google_ima">Google (États-Unis) — diffuse et mesure les publicités dans les vidéos (Interactive Media Ads) ; selon Google, la bibliothèque collecte aussi des identifiants de l\'appareil.</string>
     <string name="trk_npaw">NPAW (Espagne) — mesure le visionnage des vidéos : ce que tu regardes, combien de temps et en quelle qualité (Youbora).</string>
     <string name="no_trackers_own_code">Les traceurs sont des bibliothèques d\'autres entreprises. Ce que l\'app collecte pour sa propre entreprise ne se reconnaît pas dans le code — consulte sa section « Sécurité des données » sur Google Play.</string>
     <string name="wait_for_scan">Attends la fin de l\'analyse.</string>
