@@ -1,0 +1,6 @@
+🛡️ Más bibliotecas reconocidas y quitar permisos más rápido
+* La auditoría reconoce 160 bibliotecas, entre las nuevas los anuncios en vídeo de Google y la medición de la visualización de vídeos
+* En apps sin rastreadores conocidos, una explicación de lo que la auditoría no ve
+* Botón Quitar permisos en apps con un acceso sensible concedido
+* 💡 Consejo nuevo antes de vender el teléfono
+* Correcciones al girar la pantalla, al exportar CSV y al borrar análisis

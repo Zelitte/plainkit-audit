@@ -976,12 +976,12 @@ s("why_scale",
 # ── v2.5: čo s tým, história zmien, export CSV ──
 s("todo_title", "ČO S TÝM", "WHAT YOU CAN DO", "WAS DU TUN KANNST", "CE QUE TU PEUX FAIRE", "QUÉ PUEDES HACER", "COSA PUOI FARE")
 s("todo_revoke",
-  "Ak appka prístup %1$s na svoju prácu nepotrebuje, odober ho: Otvoriť nastavenia aplikácie → Povolenia.",
-  "If the app doesn't need access to %1$s to do its job, take it away: Open app settings → Permissions.",
-  "Braucht die App diesen Zugriff (%1$s) nicht für ihre Aufgabe, entzieh ihn: App-Einstellungen öffnen → Berechtigungen.",
-  "Si l'app n'a pas besoin de cet accès (%1$s) pour fonctionner, retire-le : Ouvrir les paramètres de l'app → Autorisations.",
-  "Si la app no necesita este acceso (%1$s) para funcionar, quítaselo: Abrir ajustes de la app → Permisos.",
-  "Se l'app non ha bisogno di questo accesso (%1$s) per funzionare, toglilo: Apri impostazioni dell'app → Autorizzazioni.")
+  "Ak appka prístup %1$s na svoju prácu nepotrebuje, odober ho: Odobrať povolenia → Povolenia.",
+  "If the app doesn't need access to %1$s to do its job, take it away: Remove permissions → Permissions.",
+  "Braucht die App diesen Zugriff (%1$s) nicht für ihre Aufgabe, entzieh ihn: Berechtigungen entziehen → Berechtigungen.",
+  "Si l'app n'a pas besoin de cet accès (%1$s) pour fonctionner, retire-le : Retirer des autorisations → Autorisations.",
+  "Si la app no necesita este acceso (%1$s) para funcionar, quítaselo: Quitar permisos → Permisos.",
+  "Se l'app non ha bisogno di questo accesso (%1$s) per funzionare, toglilo: Rimuovi autorizzazioni → Autorizzazioni.")
 s("todo_location",
   "Pri polohe často stačí „len počas používania aplikácie“ a od Androidu 12 aj vypnutá presná poloha.",
   "For location, “only while using the app” is often enough, and from Android 12 you can also turn off precise location.",
@@ -1867,14 +1867,59 @@ s("news_hello",
   "Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l'écran pour continuer.",
   "Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.",
   "Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.")
+# ── v2.14 ──
+s("trk_google_ima",
+  "Google (USA) — prehráva reklamy vo videách a meria ich (Interactive Media Ads); podľa Googlu zbiera aj identifikátory zariadenia.",
+  "Google (USA) — plays and measures ads in videos (Interactive Media Ads); according to Google it also collects device identifiers.",
+  "Google (USA) — spielt Werbung in Videos aus und misst sie (Interactive Media Ads); laut Google erfasst es auch Gerätekennungen.",
+  "Google (États-Unis) — diffuse et mesure les publicités dans les vidéos (Interactive Media Ads) ; selon Google, collecte aussi des identifiants de l'appareil.",
+  "Google (EE. UU.) — reproduce y mide anuncios en vídeos (Interactive Media Ads); según Google, también recopila identificadores del dispositivo.",
+  "Google (USA) — riproduce e misura gli annunci nei video (Interactive Media Ads); secondo Google raccoglie anche identificatori del dispositivo.")
+s("trk_npaw",
+  "NPAW (Španielsko) — meria sledovanie videa: čo pozeráš, ako dlho a v akej kvalite (Youbora).",
+  "NPAW (Spain) — measures video viewing: what you watch, for how long and in what quality (Youbora).",
+  "NPAW (Spanien) — misst, wie Videos angesehen werden: was du schaust, wie lange und in welcher Qualität (Youbora).",
+  "NPAW (Espagne) — mesure le visionnage des vidéos : ce que tu regardes, combien de temps et en quelle qualité (Youbora).",
+  "NPAW (España) — mide cómo se ven los vídeos: qué ves, durante cuánto tiempo y con qué calidad (Youbora).",
+  "NPAW (Spagna) — misura la visione dei video: cosa guardi, per quanto tempo e con quale qualità (Youbora).")
+s("no_trackers_own_code",
+  "Trackery sú knižnice cudzích firiem. Čo appka zbiera pre vlastnú firmu, sa v kóde rozoznať nedá — pozri jej „Bezpečnosť údajov“ v Obchode Play.",
+  "Trackers are libraries from other companies. What the app collects for its own company can't be recognized in the code — see its “Data safety” section on Google Play.",
+  "Tracker sind Bibliotheken fremder Firmen. Was die App für das eigene Unternehmen erhebt, lässt sich im Code nicht erkennen — sieh dir ihre „Datensicherheit“ bei Google Play an.",
+  "Les traceurs sont des bibliothèques d'autres entreprises. Ce que l'app collecte pour sa propre entreprise ne se reconnaît pas dans le code — consulte sa section « Sécurité des données » sur Google Play.",
+  "Los rastreadores son bibliotecas de otras empresas. Lo que la app recopila para su propia empresa no se puede reconocer en el código: consulta su sección «Seguridad de los datos» en Google Play.",
+  "I tracker sono librerie di altre aziende. Ciò che l'app raccoglie per la propria azienda non si riconosce nel codice — guarda la sua sezione «Sicurezza dei dati» su Google Play.")
+s("wait_for_scan",
+  "Počkaj, kým skončí skenovanie.",
+  "Wait until the scan finishes.",
+  "Warte, bis der Scan fertig ist.",
+  "Attends la fin de l'analyse.",
+  "Espera a que termine el análisis.",
+  "Aspetta che l'analisi finisca.")
+s("revoke_perms", "Odobrať povolenia", "Remove permissions", "Berechtigungen entziehen", "Retirer des autorisations", "Quitar permisos", "Rimuovi autorizzazioni")
+s("tip_28_t",
+  "Pred predajom telefón obnov do výrobných nastavení",
+  "Factory reset your phone before you sell it",
+  "Setze dein Telefon vor dem Verkauf auf Werkseinstellungen zurück",
+  "Rétablis la configuration d'usine avant de vendre ton téléphone",
+  "Restablece el estado de fábrica antes de vender el teléfono",
+  "Ripristina le impostazioni di fabbrica prima di vendere il telefono")
+s("tip_28_b",
+  "Než starý telefón predáš, daruješ alebo odnesieš do zberu, zálohuj si, čo chceš ponechať, a vyber SIM aj pamäťovú kartu. Potom obnov výrobné nastavenia, mazať fotky a appky po jednom nestačí. V nastaveniach telefónu vyhľadaj „obnoviť“, „reset“ alebo „vymazať“ (napíš to do vyhľadávacieho políčka) alebo pozri návod k telefónu. Predtým si over, že poznáš heslo k účtu Google.",
+  "Before you sell, give away or recycle your old phone, back up what you want to keep and take out the SIM and memory card. Then do a factory reset; deleting photos and apps one by one isn't enough. In your phone's settings, search for “reset” or “factory” (type it into the search box) or check the phone's manual. Before that, make sure you know your Google Account password.",
+  "Bevor du dein altes Telefon verkaufst, verschenkst oder entsorgst, sichere, was du behalten willst, und nimm SIM- und Speicherkarte heraus. Setze es dann auf Werkseinstellungen zurück; Fotos und Apps einzeln zu löschen reicht nicht. Suche in den Einstellungen nach „zurücksetzen“ (ins Suchfeld eingeben) oder sieh in der Anleitung des Telefons nach. Prüfe vorher, ob du das Passwort deines Google-Kontos kennst.",
+  "Avant de vendre, donner ou recycler ton ancien téléphone, sauvegarde ce que tu veux garder et retire la carte SIM et la carte mémoire. Rétablis ensuite la configuration d'usine ; supprimer photos et apps une par une ne suffit pas. Dans les paramètres, recherche « réinitialiser » ou « usine » (tape-le dans le champ de recherche) ou consulte le manuel du téléphone. Avant cela, vérifie que tu connais le mot de passe de ton compte Google.",
+  "Antes de vender, regalar o reciclar tu teléfono viejo, haz una copia de lo que quieras conservar y saca la SIM y la tarjeta de memoria. Después restablece el estado de fábrica; borrar fotos y apps una a una no basta. En los ajustes, busca «restablecer» (escríbelo en el cuadro de búsqueda) o consulta el manual del teléfono. Antes, comprueba que sabes la contraseña de tu cuenta de Google.",
+  "Prima di vendere, regalare o riciclare il vecchio telefono, fai il backup di ciò che vuoi tenere e togli la SIM e la scheda di memoria. Poi ripristina le impostazioni di fabbrica; cancellare foto e app una alla volta non basta. Nelle impostazioni cerca «ripristina» (scrivilo nel campo di ricerca) o consulta il manuale del telefono. Prima verifica di conoscere la password del tuo account Google.")
+
 # PRI KAŽDOM VYDANÍ PREPÍSAŤ: novinky danej verzie, odseky oddelené prázdnym riadkom (\n\n) = jedna bublina
 s("news_text",
-  "Nové vo v2.13: pri každom tipe vidíš, z akého zdroja vychádza. Pribudol aj tip o QR kódoch.\n\nOpravil som niekoľko chýb, ktoré našla kontrola kódu. Napríklad appka nainštalovaná inou appkou, ktorá sa potom sama odinštalovala, sa už nebude považovať za appku, ktorá prišla s telefónom.\n\nMáš nápad alebo tip? Napíš ho do hodnotenia v obchode alebo na GitHub, kde sa o ňom dá aj debatovať.",
-  "New in v2.13: every tip now shows which source it's based on. There's also a new tip about QR codes.\n\nI've fixed several bugs found in a code review. For example, an app installed by another app that later uninstalled itself is no longer treated as an app that came with the phone.\n\nGot an idea or a tip? Write it in a review in the store or on GitHub, where it can also be discussed.",
-  "Neu in v2.13: Bei jedem Tipp siehst du jetzt, auf welcher Quelle er beruht. Außerdem gibt es einen neuen Tipp zu QR-Codes.\n\nIch habe einige Fehler behoben, die bei einer Codeprüfung gefunden wurden. Zum Beispiel gilt eine App, die von einer anderen App installiert wurde, die sich danach selbst deinstalliert hat, nicht mehr als App, die mit dem Telefon kam.\n\nHast du eine Idee oder einen Tipp? Schreib ihn in eine Bewertung im Store oder auf GitHub, wo man auch darüber diskutieren kann.",
-  "Nouveau dans la v2.13 : chaque conseil indique maintenant sur quelle source il s'appuie. Il y a aussi un nouveau conseil sur les QR codes.\n\nJ'ai corrigé plusieurs bugs trouvés lors d'une relecture du code. Par exemple, une app installée par une autre app qui s'est ensuite désinstallée n'est plus considérée comme fournie avec le téléphone.\n\nTu as une idée ou un conseil ? Écris-le dans un avis sur le store ou sur GitHub, où l'on peut aussi en discuter.",
-  "Novedad en la v2.13: cada consejo indica ahora en qué fuente se basa. También hay un consejo nuevo sobre los códigos QR.\n\nHe corregido varios errores encontrados en una revisión del código. Por ejemplo, una app instalada por otra app que después se desinstaló ya no se considera una app que venía con el teléfono.\n\n¿Tienes una idea o un consejo? Escríbelo en una reseña en la tienda o en GitHub, donde también se puede debatir.",
-  "Novità della v2.13: ogni consiglio ora indica su quale fonte si basa. C'è anche un nuovo consiglio sui codici QR.\n\nHo corretto diversi errori trovati in una revisione del codice. Ad esempio, un'app installata da un'altra app che poi si è disinstallata non viene più considerata un'app arrivata con il telefono.\n\nHai un'idea o un consiglio? Scrivilo in una recensione nello store o su GitHub, dove se ne può anche discutere.")
+  "Nové vo v2.14: audit pozná ďalšie knižnice, napríklad reklamy vo videách od Googlu a meranie sledovania videa. Spolu ich je 160.\n\nKeď appka nemá žiadny známy tracker, pripomeniem, čo audit nevidí: čo appka zbiera pre vlastnú firmu, nájdeš v jej „Bezpečnosti údajov“ v Obchode Play.\n\nPri appke s udeleným citlivým prístupom je teraz tlačidlo Odobrať povolenia. Pribudol aj tip, ako pripraviť telefón na predaj.\n\nMáš nápad alebo tip? Napíš ho do hodnotenia v obchode alebo na GitHub, kde sa o ňom dá aj debatovať.",
+  "New in v2.14: the audit knows more libraries, for example Google's video ads and video viewing analytics. That makes 160 in total.\n\nWhen an app has no known tracker, I'll remind you what the audit can't see: what the app collects for its own company is listed in its “Data safety” section on Google Play.\n\nApps with sensitive access granted now have a Remove permissions button. There's also a new tip on getting your phone ready to sell.\n\nGot an idea or a tip? Write it in a review in the store or on GitHub, where it can also be discussed.",
+  "Neu in v2.14: Der Audit kennt weitere Bibliotheken, zum Beispiel Videowerbung von Google und die Messung, wie Videos angesehen werden. Insgesamt sind es 160.\n\nWenn eine App keinen bekannten Tracker hat, erinnere ich dich daran, was der Audit nicht sieht: Was die App für das eigene Unternehmen erhebt, steht in ihrem Abschnitt „Datensicherheit“ bei Google Play.\n\nBei Apps mit erteiltem sensiblem Zugriff gibt es jetzt die Schaltfläche Berechtigungen entziehen. Außerdem gibt es einen neuen Tipp, wie du dein Telefon für den Verkauf vorbereitest.\n\nHast du eine Idee oder einen Tipp? Schreib ihn in eine Bewertung im Store oder auf GitHub, wo man auch darüber diskutieren kann.",
+  "Nouveau dans la v2.14 : l'audit reconnaît d'autres bibliothèques, par exemple les publicités vidéo de Google et la mesure du visionnage des vidéos. Cela fait 160 au total.\n\nQuand une app n'a aucun traceur connu, je te rappelle ce que l'audit ne voit pas : ce que l'app collecte pour sa propre entreprise figure dans sa section « Sécurité des données » sur Google Play.\n\nLes apps avec un accès sensible accordé ont maintenant un bouton Retirer des autorisations. Il y a aussi un nouveau conseil pour préparer ton téléphone avant de le vendre.\n\nTu as une idée ou un conseil ? Écris-le dans un avis sur le store ou sur GitHub, où l'on peut aussi en discuter.",
+  "Novedad en la v2.14: la auditoría reconoce más bibliotecas, por ejemplo los anuncios en vídeo de Google y la medición de cómo se ven los vídeos. Son 160 en total.\n\nCuando una app no tiene ningún rastreador conocido, te recordaré lo que la auditoría no ve: lo que la app recopila para su propia empresa aparece en su sección «Seguridad de los datos» en Google Play.\n\nLas apps con un acceso sensible concedido tienen ahora un botón Quitar permisos. También hay un consejo nuevo para preparar el teléfono antes de venderlo.\n\n¿Tienes una idea o un consejo? Escríbelo en una reseña en la tienda o en GitHub, donde también se puede debatir.",
+  "Novità della v2.14: l'audit riconosce altre librerie, ad esempio gli annunci video di Google e la misurazione della visione dei video. In totale sono 160.\n\nQuando un'app non ha tracker noti, ti ricordo cosa l'audit non vede: ciò che l'app raccoglie per la propria azienda è indicato nella sua sezione «Sicurezza dei dati» su Google Play.\n\nLe app con un accesso sensibile concesso hanno ora il pulsante Rimuovi autorizzazioni. C'è anche un nuovo consiglio per preparare il telefono prima di venderlo.\n\nHai un'idea o un consiglio? Scrivila in una recensione nello store o su GitHub, dove se ne può anche discutere.")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_zh import ZH, ZH_PL

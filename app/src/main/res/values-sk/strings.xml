@@ -486,7 +486,7 @@
     <string name="why_ok">Bez známych trackerov a bez udeleného prístupu k citlivým údajom, alebo appka nemá prístup na internet.</string>
     <string name="why_scale">Poradie: %1$s › %2$s › %3$s › %4$s. Rozhoduje najvážnejší nález.</string>
     <string name="todo_title">ČO S TÝM</string>
-    <string name="todo_revoke">Ak appka prístup %1$s na svoju prácu nepotrebuje, odober ho: Otvoriť nastavenia aplikácie → Povolenia.</string>
+    <string name="todo_revoke">Ak appka prístup %1$s na svoju prácu nepotrebuje, odober ho: Odobrať povolenia → Povolenia.</string>
     <string name="todo_location">Pri polohe často stačí „len počas používania aplikácie“ a od Androidu 12 aj vypnutá presná poloha.</string>
     <string name="todo_ad_id">Reklamnú knižnicu z appky odstrániť nevieš. Ak ti telefón ponúka zmazanie reklamného ID (Nastavenia → Google → Reklamy), appky ťa budú ťažšie prepájať medzi sebou.</string>
     <string name="todo_caps">Ak si appke dostupnosť alebo prístup k notifikáciám nezapol vedome a nepotrebuješ ich, vypni ich v nastaveniach telefónu. Ak máš podozrenie, že ťa niekto sleduje, prečítaj si najprv časť „Môže ma niekto sledovať?“ v Kontrole telefónu.</string>
@@ -648,7 +648,14 @@
     <string name="news_skip">Preskočiť</string>
     <string name="news_robot_desc">Robot plainkit. audit</string>
     <string name="news_hello">Ahoj, som robot z plainkit. audit. Po každej aktualizácii ti poviem, čo je nové. Ťukni a pokračujem.</string>
-    <string name="news_text">Nové vo v2.13: pri každom tipe vidíš, z akého zdroja vychádza. Pribudol aj tip o QR kódoch.\n\nOpravil som niekoľko chýb, ktoré našla kontrola kódu. Napríklad appka nainštalovaná inou appkou, ktorá sa potom sama odinštalovala, sa už nebude považovať za appku, ktorá prišla s telefónom.\n\nMáš nápad alebo tip? Napíš ho do hodnotenia v obchode alebo na GitHub, kde sa o ňom dá aj debatovať.</string>
+    <string name="trk_google_ima">Google (USA) — prehráva reklamy vo videách a meria ich (Interactive Media Ads); podľa Googlu zbiera aj identifikátory zariadenia.</string>
+    <string name="trk_npaw">NPAW (Španielsko) — meria sledovanie videa: čo pozeráš, ako dlho a v akej kvalite (Youbora).</string>
+    <string name="no_trackers_own_code">Trackery sú knižnice cudzích firiem. Čo appka zbiera pre vlastnú firmu, sa v kóde rozoznať nedá — pozri jej „Bezpečnosť údajov“ v Obchode Play.</string>
+    <string name="wait_for_scan">Počkaj, kým skončí skenovanie.</string>
+    <string name="revoke_perms">Odobrať povolenia</string>
+    <string name="tip_28_t">Pred predajom telefón obnov do výrobných nastavení</string>
+    <string name="tip_28_b">Než starý telefón predáš, daruješ alebo odnesieš do zberu, zálohuj si, čo chceš ponechať, a vyber SIM aj pamäťovú kartu. Potom obnov výrobné nastavenia, mazať fotky a appky po jednom nestačí. V nastaveniach telefónu vyhľadaj „obnoviť“, „reset“ alebo „vymazať“ (napíš to do vyhľadávacieho políčka) alebo pozri návod k telefónu. Predtým si over, že poznáš heslo k účtu Google.</string>
+    <string name="news_text">Nové vo v2.14: audit pozná ďalšie knižnice, napríklad reklamy vo videách od Googlu a meranie sledovania videa. Spolu ich je 160.\n\nKeď appka nemá žiadny známy tracker, pripomeniem, čo audit nevidí: čo appka zbiera pre vlastnú firmu, nájdeš v jej „Bezpečnosti údajov“ v Obchode Play.\n\nPri appke s udeleným citlivým prístupom je teraz tlačidlo Odobrať povolenia. Pribudol aj tip, ako pripraviť telefón na predaj.\n\nMáš nápad alebo tip? Napíš ho do hodnotenia v obchode alebo na GitHub, kde sa o ňom dá aj debatovať.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d povolenie</item>
         <item quantity="few">%1$d povolenia</item>

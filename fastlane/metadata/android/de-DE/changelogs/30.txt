@@ -1,0 +1,6 @@
+🛡️ Mehr erkannte Bibliotheken und schneller Berechtigungen entziehen
+* Der Audit erkennt 160 Bibliotheken, neu sind zum Beispiel Videowerbung von Google und die Messung der Videonutzung
+* Bei Apps ohne bekannte Tracker eine Erklärung, was der Audit nicht sieht
+* Schaltfläche Berechtigungen entziehen bei Apps mit erteiltem sensiblem Zugriff
+* 💡 Neuer Tipp vor dem Verkauf des Telefons
+* Korrekturen beim Drehen des Bildschirms, beim CSV-Export und beim Löschen von Scans

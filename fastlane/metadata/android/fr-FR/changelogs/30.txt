@@ -1,0 +1,6 @@
+🛡️ Plus de bibliothèques reconnues et retrait des autorisations plus rapide
+* L'audit reconnaît 160 bibliothèques, dont les publicités vidéo de Google et la mesure du visionnage des vidéos
+* Pour les apps sans traceur connu, une explication de ce que l'audit ne voit pas
+* Un bouton Retirer des autorisations pour les apps avec un accès sensible accordé
+* 💡 Nouveau conseil avant de vendre ton téléphone
+* Corrections pour la rotation de l'écran, l'export CSV et l'effacement des analyses

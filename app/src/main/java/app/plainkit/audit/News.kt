@@ -30,6 +30,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -102,7 +103,7 @@ private fun newsAutoShow(ctx: Context): Boolean {
 @Composable
 fun NewsOverlay(s: S) {
     val ctx = LocalContext.current
-    var auto by remember { mutableStateOf(false) }
+    var auto by rememberSaveable { mutableStateOf(false) } // v2.14: prežije otočenie
     LaunchedEffect(Unit) {
         if (newsAutoShow(ctx)) {
             // pri sviatočnom pozdrave počkať, kým dobehne (~3 s)
@@ -122,7 +123,7 @@ private fun NewsDialog(s: S, onClose: () -> Unit) {
     val panels = remember(s) {
         listOf(s.newsHello) + s.newsText.split("\n\n").map { it.trim() }.filter { it.isNotEmpty() }
     }
-    var page by remember { mutableStateOf(0) }
+    var page by rememberSaveable { mutableStateOf(0) }
     var shown by remember { mutableStateOf(0) }
     val full = panels[page]
     val typing = !still && shown < full.length

@@ -33,7 +33,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import java.util.Calendar
 
 /*
  * v2.8: tipy na bezpečnosť (Zdenko, 14. 12. 2026). Offline, bez povolení. Len rady, ktoré appka
@@ -74,7 +73,9 @@ internal val TIP_RES: List<Pair<Int, Int>> = listOf(
     // v2.12
     R.string.tip_26_t to R.string.tip_26_b,
     // v2.13
-    R.string.tip_27_t to R.string.tip_27_b
+    R.string.tip_27_t to R.string.tip_27_b,
+    // v2.14: predaj telefónu (Claude agent 28. 12.; hľadané slová overil Zdenko na Redmi a vivo)
+    R.string.tip_28_t to R.string.tip_28_b
 )
 
 /**
@@ -108,16 +109,19 @@ internal val TIP_SRC: List<Int> = listOf(
     R.string.src_police,       // 24 rodinné heslo
     R.string.src_nbu,          // 25 karta k telefónu
     R.string.src_nbu,          // 26 číslo zo správy
-    R.string.src_csirt         // 27 QR kód
+    R.string.src_csirt,        // 27 QR kód
+    R.string.src_google        // 28 predaj telefónu (Android Pomocník 6088915; NCSC, BSI)
 ).also { require(it.size == TIP_RES.size) { "TIP_SRC a TIP_RES musia mať rovnakú dĺžku" } }
 
 private val T_ACCENT = Color(0xFF00D4E8)
 private val T_BG = Color(0xFF0A0F14)
 private val T_LINE = Color(0x5500D4E8)
 
-/** Tip týždňa: každý týždeň iný, v rámci týždňa rovnaký (nič sa neukladá). */
+/** Tip týždňa: každý týždeň iný, v rámci týždňa rovnaký (nič sa neukladá).
+ * v2.14 (Muse 26. 12.): týždne od epochy, nie WEEK_OF_YEAR — tie sa pri prelome rokov
+ * vracajú na 1 a jeden tip by sa preskočil alebo zopakoval. */
 internal fun tipOfWeek(count: Int): Int =
-    if (count <= 0) 0 else Calendar.getInstance().get(Calendar.WEEK_OF_YEAR) % count
+    if (count <= 0) 0 else Math.floorMod((System.currentTimeMillis() / (7L * 24 * 60 * 60 * 1000)).toInt(), count)
 
 /** Riadok na hlavnej obrazovke: výrazný, ale nie ako ďalšie veľké tlačidlo. */
 @Composable

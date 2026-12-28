@@ -147,7 +147,10 @@ internal val TRACKER_INFO: Map<String, Int> = mapOf(
     // v2.11
     "PubMatic" to R.string.trk_pubmatic,
     "MobileFuse" to R.string.trk_mobilefuse,
-    "Linkrunner" to R.string.trk_linkrunner
+    "Linkrunner" to R.string.trk_linkrunner,
+    // v2.14
+    "Google IMA" to R.string.trk_google_ima,
+    "NPAW Youbora" to R.string.trk_npaw
 )
 
 /** Staré mená v Room → súčasné (v2.0 zlúčené duplicity). Bez toho by appka po aktualizácii

@@ -1102,12 +1102,22 @@ fun AppListScreen(
         ActivityResultContracts.CreateDocument("text/csv")
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val ok = runCatching {
-            val csv = exportCsv(apps, scanned, noCode, jsCode, unwired, s)
-            context.contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray(Charsets.UTF_8)) }
-                ?: error("no stream")
-        }.isSuccess
-        android.widget.Toast.makeText(context, if (ok) s.exportDone else s.exportFailed, android.widget.Toast.LENGTH_SHORT).show()
+        // v2.14 (Muse 26. 12.): mimo hlavného vlákna, nad snímkou dát (pri plnom zozname inak sekne UI)
+        val snapApps = apps.toList()
+        val snapScanned = scanned.toMap()
+        val snapNoCode = noCode.toSet()
+        val snapJs = jsCode.toSet()
+        val snapUnwired = unwired.toMap()
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    val csv = exportCsv(snapApps, snapScanned, snapNoCode, snapJs, snapUnwired, s)
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray(Charsets.UTF_8)) }
+                        ?: error("no stream")
+                }.isSuccess
+            }
+            android.widget.Toast.makeText(context, if (ok) s.exportDone else s.exportFailed, android.widget.Toast.LENGTH_SHORT).show()
+        }
     }
 
     // v2.7: report do PDF — kreslí sa mimo hlavného vlákna (Kontrola telefónu číta podpisy appiek)
@@ -1145,6 +1155,11 @@ fun AppListScreen(
                 }
             },
             onClearScans = {
+                // v2.14 (Muse 26. 12.): počas skenu nemazať — bežiaci sken by uložil výsledky späť
+                if (progress != null || scanning != null) {
+                    android.widget.Toast.makeText(context, s.waitForScan, android.widget.Toast.LENGTH_SHORT).show()
+                    return@SettingsScreen
+                }
                 scope.launch {
                     db.dao().clearScans()
                     db.dao().clearChanges()
@@ -2041,7 +2056,12 @@ fun AppListScreen(
                                             )
                                         )
                                     }
-                                }) { Text(s.openSettings, fontSize = 13.sp) }
+                                }) {
+                                    // v2.14: pri udelenom citlivom prístupe je hlavnou akciou odobrať povolenia
+                                    // (priamo na obrazovku povolení cudzej appky Android nepustí — vedie do nastavení appky)
+                                    val sensitive = SENSITIVE.any { g -> app.permissions.any { it in g.permissions && it in app.granted } }
+                                    Text(if (sensitive) s.revokePerms + " ▸" else s.openSettings, fontSize = 13.sp)
+                                }
                                 // v1.8: bežné appky sa dajú odinštalovať priamo (potvrdzuje Android)
                                 if (!app.isSystem && app.packageName != context.packageName) {
                                     FxTextButton(onClick = {

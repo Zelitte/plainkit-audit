@@ -487,7 +487,7 @@
     <string name="why_ok">No known trackers and no granted access to sensitive data, or the app has no internet access.</string>
     <string name="why_scale">Order: %1$s › %2$s › %3$s › %4$s. The most serious finding decides.</string>
     <string name="todo_title">WHAT YOU CAN DO</string>
-    <string name="todo_revoke">If the app doesn\'t need access to %1$s to do its job, take it away: Open app settings → Permissions.</string>
+    <string name="todo_revoke">If the app doesn\'t need access to %1$s to do its job, take it away: Remove permissions → Permissions.</string>
     <string name="todo_location">For location, “only while using the app” is often enough, and from Android 12 you can also turn off precise location.</string>
     <string name="todo_ad_id">You can\'t remove the ad library from the app. If your phone lets you delete the advertising ID (Settings → Google → Ads), it gets harder for apps to link your activity across apps.</string>
     <string name="todo_caps">If you didn\'t knowingly turn on accessibility or notification access for this app and don\'t need it, turn it off in your phone\'s settings. If you suspect someone is watching you, first read “Could someone be spying on me?” in the phone check.</string>
@@ -649,7 +649,14 @@
     <string name="news_skip">Skip</string>
     <string name="news_robot_desc">plainkit. audit robot</string>
     <string name="news_hello">Hi, I\'m the plainkit. audit robot. After every update I\'ll tell you what\'s new. Tap and I\'ll go on.</string>
-    <string name="news_text">New in v2.13: every tip now shows which source it\'s based on. There\'s also a new tip about QR codes.\n\nI\'ve fixed several bugs found in a code review. For example, an app installed by another app that later uninstalled itself is no longer treated as an app that came with the phone.\n\nGot an idea or a tip? Write it in a review in the store or on GitHub, where it can also be discussed.</string>
+    <string name="trk_google_ima">Google (USA) — plays and measures ads in videos (Interactive Media Ads); according to Google it also collects device identifiers.</string>
+    <string name="trk_npaw">NPAW (Spain) — measures video viewing: what you watch, for how long and in what quality (Youbora).</string>
+    <string name="no_trackers_own_code">Trackers are libraries from other companies. What the app collects for its own company can\'t be recognized in the code — see its “Data safety” section on Google Play.</string>
+    <string name="wait_for_scan">Wait until the scan finishes.</string>
+    <string name="revoke_perms">Remove permissions</string>
+    <string name="tip_28_t">Factory reset your phone before you sell it</string>
+    <string name="tip_28_b">Before you sell, give away or recycle your old phone, back up what you want to keep and take out the SIM and memory card. Then do a factory reset; deleting photos and apps one by one isn\'t enough. In your phone\'s settings, search for “reset” or “factory” (type it into the search box) or check the phone\'s manual. Before that, make sure you know your Google Account password.</string>
+    <string name="news_text">New in v2.14: the audit knows more libraries, for example Google\'s video ads and video viewing analytics. That makes 160 in total.\n\nWhen an app has no known tracker, I\'ll remind you what the audit can\'t see: what the app collects for its own company is listed in its “Data safety” section on Google Play.\n\nApps with sensitive access granted now have a Remove permissions button. There\'s also a new tip on getting your phone ready to sell.\n\nGot an idea or a tip? Write it in a review in the store or on GitHub, where it can also be discussed.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permission</item>
         <item quantity="other">%1$d permissions</item>

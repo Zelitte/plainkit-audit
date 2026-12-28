@@ -12,6 +12,8 @@ val TRACKERS = listOf(
     // sa pri prechode odstraňuje, takže appka nemusí mať gms/ads/ vôbec). Musí byť ZA
     // starým prefixom: distinctBy(name) si nechá prvý → pri oboch sa kontroluje manifest.
     Tracker("Google AdMob", "Lcom/google/android/libraries/ads/mobile/sdk/", TrackerKind.ADS),
+    // v2.14: Google IMA — reklamy vo videu (O2 TV: 218 tried, AD_ID); samostatný balík, prefix AdMob ho nechytí
+    Tracker("Google IMA", "Lcom/google/ads/interactivemedia/", TrackerKind.ADS),
     Tracker("Meta Audience Network", "Lcom/facebook/ads/", TrackerKind.ADS),
     Tracker("Unity Ads", "Lcom/unity3d/ads/", TrackerKind.ADS),
     Tracker("Unity Mediation", "Lcom/unity3d/mediation/", TrackerKind.ADS),
@@ -114,6 +116,9 @@ val TRACKERS = listOf(
     Tracker("PostHog", "Lcom/posthog/", TrackerKind.ANALYTICS),
     Tracker("Optimizely", "Lcom/optimizely/ab/", TrackerKind.ANALYTICS),
     Tracker("Apptentive", "Lcom/apptentive/android/", TrackerKind.ANALYTICS),
+    // v2.14: poistka — SDK 6+ (Kotlin) má hlavný kód v apptentive.com.android; staré triedy
+    // com.apptentive.android.sdk zatiaľ obsahuje kvôli migrácii (zdrojový kód výrobcu, 11/2026)
+    Tracker("Apptentive", "Lapptentive/com/android/", TrackerKind.ANALYTICS),
     Tracker("Smartlook", "Lcom/smartlook/", TrackerKind.ANALYTICS),
     Tracker("FullStory", "Lcom/fullstory/", TrackerKind.ANALYTICS),
     Tracker("UXCam", "Lcom/uxcam/", TrackerKind.ANALYTICS),
@@ -179,6 +184,12 @@ val TRACKERS = listOf(
     Tracker("AppDynamics", "Lcom/appdynamics/", TrackerKind.ANALYTICS),
     Tracker("Dynatrace", "Lcom/dynatrace/", TrackerKind.ANALYTICS),
     Tracker("Elastic APM", "Lco/elastic/apm/", TrackerKind.ANALYTICS),
+    // v2.14: nový EDOT Android SDK (OpenTelemetry) má triedy len v co.elastic.otel.android
+    Tracker("Elastic APM", "Lco/elastic/otel/", TrackerKind.ANALYTICS),
+    // v2.14: NPAW (Youbora) — analytika prehrávania videa; Exodus pozná len starý youbora,
+    // nové SDK je v com.npaw.analytics (O2 TV: 233 tried)
+    Tracker("NPAW Youbora", "Lcom/npaw/youbora/", TrackerKind.ANALYTICS),
+    Tracker("NPAW Youbora", "Lcom/npaw/analytics/", TrackerKind.ANALYTICS),
     Tracker("GameAnalytics", "Lcom/gameanalytics/", TrackerKind.ANALYTICS),
     Tracker("Crittercism", "Lcom/crittercism/", TrackerKind.ANALYTICS),
 
@@ -220,8 +231,10 @@ val TRACKERS = listOf(
  * 6 = v2.0 (zlúčené duplicity: Yandex Metrica→AppMetrica, Appboy→Braze, Piwik→Matomo, PerimeterX→HUMAN Security)
  * 7 = v2.5 (nové AdMob SDK libraries/ads/mobile/sdk/, 149 signatúr; skener číta prefixy do hĺbky 7)
  * 8 = v2.8 (Backtrace backtraceio/ namiesto com/backtraceio/, AdMost aj admost/, nový Appstack; 151 signatúr)
+ * 9 = v2.11 (PubMatic, MobileFuse, ironSource poistka, Linkrunner…; 155 signatúr)
+ * 10 = v2.14 (Google IMA, NPAW Youbora, Elastic EDOT, Apptentive SDK 6+; 160 signatúr)
  */
-const val TRACKER_DB_VERSION = 9
+const val TRACKER_DB_VERSION = 10
 
 /** `res` = id textu v strings.xml. SK je v 3. páde, pretože veta znie „prístup k …". */
 data class PermGroup(val res: Int, val permissions: Set<String>) {
@@ -391,7 +404,8 @@ fun buildFindings(
         // časť, ktorú skener vidí — preto nie zelené OK.
         out.add(Finding(
             if (grantedGroups.isEmpty() && !jsCode) Level.OK else Level.INFO,
-            if (grantedGroups.isEmpty()) s.noTrackers else s.noTrackersButGranted(grantedText)
+            // v2.14: veta o vlastnom kóde firmy — v tom istom náleze, aby sa nezmenila úroveň
+            (if (grantedGroups.isEmpty()) s.noTrackers else s.noTrackersButGranted(grantedText)) + " " + s.noTrackersOwnCode
         ))
     }
 

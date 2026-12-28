@@ -1,0 +1,6 @@
+🛡️ More libraries recognized and a quicker way to remove permissions
+* The audit recognizes 160 libraries, new ones include Google's video ads and video viewing analytics
+* For apps without known trackers, an explanation of what the audit can't see
+* A Remove permissions button for apps with sensitive access granted
+* 💡 New tip before selling your phone
+* Fixes for screen rotation, CSV export and clearing scans

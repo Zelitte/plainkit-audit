@@ -486,7 +486,7 @@
     <string name="why_ok">Aucun traceur connu et aucun accès accordé aux données sensibles, ou l\'app n\'a pas accès à Internet.</string>
     <string name="why_scale">Ordre : %1$s › %2$s › %3$s › %4$s. C\'est la constatation la plus grave qui compte.</string>
     <string name="todo_title">CE QUE TU PEUX FAIRE</string>
-    <string name="todo_revoke">Si l\'app n\'a pas besoin de cet accès (%1$s) pour fonctionner, retire-le : Ouvrir les paramètres de l\'app → Autorisations.</string>
+    <string name="todo_revoke">Si l\'app n\'a pas besoin de cet accès (%1$s) pour fonctionner, retire-le : Retirer des autorisations → Autorisations.</string>
     <string name="todo_location">Pour la localisation, « seulement pendant l\'utilisation de l\'app » suffit souvent, et depuis Android 12 tu peux aussi désactiver la position précise.</string>
     <string name="todo_ad_id">Tu ne peux pas retirer la bibliothèque publicitaire de l\'app. Si ton téléphone permet de supprimer l\'identifiant publicitaire (Paramètres → Google → Annonces), les apps auront plus de mal à relier ton activité d\'une app à l\'autre.</string>
     <string name="todo_caps">Si tu n\'as pas activé sciemment l\'accessibilité ou l\'accès aux notifications pour cette app et que tu n\'en as pas besoin, désactive-les dans les paramètres du téléphone. Si tu soupçonnes qu\'on te surveille, lis d\'abord « Quelqu\'un peut-il m\'espionner ? » dans la vérification du téléphone.</string>
@@ -648,7 +648,14 @@
     <string name="news_skip">Passer</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Salut, je suis le robot de plainkit. audit. Après chaque mise à jour, je te dis ce qui est nouveau. Touche l\'écran pour continuer.</string>
-    <string name="news_text">Nouveau dans la v2.13 : chaque conseil indique maintenant sur quelle source il s\'appuie. Il y a aussi un nouveau conseil sur les QR codes.\n\nJ\'ai corrigé plusieurs bugs trouvés lors d\'une relecture du code. Par exemple, une app installée par une autre app qui s\'est ensuite désinstallée n\'est plus considérée comme fournie avec le téléphone.\n\nTu as une idée ou un conseil ? Écris-le dans un avis sur le store ou sur GitHub, où l\'on peut aussi en discuter.</string>
+    <string name="trk_google_ima">Google (États-Unis) — diffuse et mesure les publicités dans les vidéos (Interactive Media Ads) ; selon Google, collecte aussi des identifiants de l\'appareil.</string>
+    <string name="trk_npaw">NPAW (Espagne) — mesure le visionnage des vidéos : ce que tu regardes, combien de temps et en quelle qualité (Youbora).</string>
+    <string name="no_trackers_own_code">Les traceurs sont des bibliothèques d\'autres entreprises. Ce que l\'app collecte pour sa propre entreprise ne se reconnaît pas dans le code — consulte sa section « Sécurité des données » sur Google Play.</string>
+    <string name="wait_for_scan">Attends la fin de l\'analyse.</string>
+    <string name="revoke_perms">Retirer des autorisations</string>
+    <string name="tip_28_t">Rétablis la configuration d\'usine avant de vendre ton téléphone</string>
+    <string name="tip_28_b">Avant de vendre, donner ou recycler ton ancien téléphone, sauvegarde ce que tu veux garder et retire la carte SIM et la carte mémoire. Rétablis ensuite la configuration d\'usine ; supprimer photos et apps une par une ne suffit pas. Dans les paramètres, recherche « réinitialiser » ou « usine » (tape-le dans le champ de recherche) ou consulte le manuel du téléphone. Avant cela, vérifie que tu connais le mot de passe de ton compte Google.</string>
+    <string name="news_text">Nouveau dans la v2.14 : l\'audit reconnaît d\'autres bibliothèques, par exemple les publicités vidéo de Google et la mesure du visionnage des vidéos. Cela fait 160 au total.\n\nQuand une app n\'a aucun traceur connu, je te rappelle ce que l\'audit ne voit pas : ce que l\'app collecte pour sa propre entreprise figure dans sa section « Sécurité des données » sur Google Play.\n\nLes apps avec un accès sensible accordé ont maintenant un bouton Retirer des autorisations. Il y a aussi un nouveau conseil pour préparer ton téléphone avant de le vendre.\n\nTu as une idée ou un conseil ? Écris-le dans un avis sur le store ou sur GitHub, où l\'on peut aussi en discuter.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorisation</item>
         <item quantity="many">%1$d autorisations</item>

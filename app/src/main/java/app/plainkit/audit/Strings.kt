@@ -672,6 +672,9 @@ class S(context: Context, val lang: Lang) {
     fun tooMany(n: Int, total: Int) =
         if (total > n) f(R.string.too_many_of, n, total) else f(R.string.too_many, n)
     val noTrackers = str(R.string.no_trackers)
+    val noTrackersOwnCode = str(R.string.no_trackers_own_code)
+    val waitForScan = str(R.string.wait_for_scan)
+    val revokePerms = str(R.string.revoke_perms)
     fun noTrackersButGranted(granted: String) = f(R.string.no_trackers_but_granted, kTo(granted))
     fun pending(text: String) = f(R.string.pending, kTo(text))
     fun adsUnwired(names: String) = f(R.string.ads_unwired, names)

@@ -486,7 +486,7 @@
     <string name="why_ok">没有已知跟踪器，也未授予敏感数据访问权限；或者该应用没有联网权限。</string>
     <string name="why_scale">顺序：%1$s › %2$s › %3$s › %4$s。以最严重的结果为准。</string>
     <string name="todo_title">你可以做什么</string>
-    <string name="todo_revoke">如果该应用不需要这些访问权限（%1$s）也能正常使用，请撤销：打开应用设置 → 权限。</string>
+    <string name="todo_revoke">如果该应用不需要这些访问权限（%1$s）也能正常使用，请撤销：撤销权限 → 权限。</string>
     <string name="todo_location">对于位置，通常选择“仅在使用该应用时允许”就够了；从 Android 12 起还可以关闭精确位置。</string>
     <string name="todo_ad_id">你无法从应用中移除广告库。如果手机提供删除广告 ID 的选项（设置 → Google → 广告），应用就更难在不同应用之间关联你的活动。</string>
     <string name="todo_caps">如果你没有有意为该应用开启无障碍服务或通知访问权限，并且不需要它们，请在手机设置中关闭。如果你怀疑有人在监视你，请先阅读手机检查中的“有人可能在监视我吗？”部分。</string>
@@ -648,7 +648,14 @@
     <string name="news_skip">跳过</string>
     <string name="news_robot_desc">plainkit. audit 机器人</string>
     <string name="news_hello">你好，我是 plainkit. audit 的机器人。每次更新后，我都会告诉你有哪些新内容。轻触屏幕继续。</string>
-    <string name="news_text">v2.13 的新内容：每条提示现在都会显示它依据的来源。还新增了一条关于二维码的提示。\n\n我修复了代码审查中发现的几个问题。例如，由另一个应用安装、而该应用随后自行卸载的应用，不会再被当作手机自带的应用。\n\n有想法或提示？可以写在应用商店的评价里，也可以发到 GitHub，在那里还能一起讨论。</string>
+    <string name="trk_google_ima">Google（美国）——在视频中播放并衡量广告（Interactive Media Ads）；据 Google 称，还会收集设备标识符。</string>
+    <string name="trk_npaw">NPAW（西班牙）——统计视频观看情况：你看了什么、看了多久、画质如何（Youbora）。</string>
+    <string name="no_trackers_own_code">跟踪器是其他公司的库。应用为自家公司收集的数据无法从代码中识别——请查看它在 Google Play 上的“数据安全”部分。</string>
+    <string name="wait_for_scan">请等待扫描完成。</string>
+    <string name="revoke_perms">撤销权限</string>
+    <string name="tip_28_t">出售手机前先恢复出厂设置</string>
+    <string name="tip_28_b">在出售、赠送或回收旧手机之前，先备份想保留的内容，并取出 SIM 卡和存储卡。然后恢复出厂设置；逐个删除照片和应用是不够的。在手机设置中搜索“恢复出厂”或“重置”（在搜索框中输入），或查看手机说明书。在此之前，确认你记得 Google 账号的密码。</string>
+    <string name="news_text">v2.14 的新内容：审计能识别更多库，例如 Google 的视频广告和视频观看统计。现在共 160 个。\n\n当应用没有已知的跟踪器时，我会提醒你审计看不到什么：应用为自家公司收集了哪些数据，请看它在 Google Play 上的“数据安全”部分。\n\n已获得敏感权限的应用现在有“撤销权限”按钮。还新增了一条关于出售手机前如何准备的提示。\n\n有想法或提示？可以写在应用商店的评价里，也可以发到 GitHub，在那里还能一起讨论。</string>
     <plurals name="summary_perms">
         <item quantity="other">%1$d 项权限</item>
     </plurals>

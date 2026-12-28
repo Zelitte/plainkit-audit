@@ -486,7 +486,7 @@
     <string name="why_ok">Sin rastreadores conocidos ni acceso concedido a datos sensibles, o la app no tiene acceso a internet.</string>
     <string name="why_scale">Orden: %1$s › %2$s › %3$s › %4$s. Decide el hallazgo más grave.</string>
     <string name="todo_title">QUÉ PUEDES HACER</string>
-    <string name="todo_revoke">Si la app no necesita este acceso (%1$s) para funcionar, quítaselo: Abrir ajustes de la app → Permisos.</string>
+    <string name="todo_revoke">Si la app no necesita este acceso (%1$s) para funcionar, quítaselo: Quitar permisos → Permisos.</string>
     <string name="todo_location">Para la ubicación, a menudo basta con «solo mientras se usa la app» y, desde Android 12, también puedes desactivar la ubicación precisa.</string>
     <string name="todo_ad_id">No puedes quitar la biblioteca de anuncios de la app. Si tu teléfono permite eliminar el ID de publicidad (Ajustes → Google → Anuncios), a las apps les costará más relacionar tu actividad entre ellas.</string>
     <string name="todo_caps">Si no activaste a sabiendas la accesibilidad o el acceso a notificaciones para esta app y no los necesitas, desactívalos en los ajustes del teléfono. Si sospechas que alguien te vigila, lee primero «¿Alguien podría espiarme?» en la revisión del teléfono.</string>
@@ -648,7 +648,14 @@
     <string name="news_skip">Omitir</string>
     <string name="news_robot_desc">Robot de plainkit. audit</string>
     <string name="news_hello">Hola, soy el robot de plainkit. audit. Después de cada actualización te cuento las novedades. Toca y sigo.</string>
-    <string name="news_text">Novedad en la v2.13: cada consejo indica ahora en qué fuente se basa. También hay un consejo nuevo sobre los códigos QR.\n\nHe corregido varios errores encontrados en una revisión del código. Por ejemplo, una app instalada por otra app que después se desinstaló ya no se considera una app que venía con el teléfono.\n\n¿Tienes una idea o un consejo? Escríbelo en una reseña en la tienda o en GitHub, donde también se puede debatir.</string>
+    <string name="trk_google_ima">Google (EE. UU.) — reproduce y mide anuncios en vídeos (Interactive Media Ads); según Google, también recopila identificadores del dispositivo.</string>
+    <string name="trk_npaw">NPAW (España) — mide cómo se ven los vídeos: qué ves, durante cuánto tiempo y con qué calidad (Youbora).</string>
+    <string name="no_trackers_own_code">Los rastreadores son bibliotecas de otras empresas. Lo que la app recopila para su propia empresa no se puede reconocer en el código: consulta su sección «Seguridad de los datos» en Google Play.</string>
+    <string name="wait_for_scan">Espera a que termine el análisis.</string>
+    <string name="revoke_perms">Quitar permisos</string>
+    <string name="tip_28_t">Restablece el estado de fábrica antes de vender el teléfono</string>
+    <string name="tip_28_b">Antes de vender, regalar o reciclar tu teléfono viejo, haz una copia de lo que quieras conservar y saca la SIM y la tarjeta de memoria. Después restablece el estado de fábrica; borrar fotos y apps una a una no basta. En los ajustes, busca «restablecer» (escríbelo en el cuadro de búsqueda) o consulta el manual del teléfono. Antes, comprueba que sabes la contraseña de tu cuenta de Google.</string>
+    <string name="news_text">Novedad en la v2.14: la auditoría reconoce más bibliotecas, por ejemplo los anuncios en vídeo de Google y la medición de cómo se ven los vídeos. Son 160 en total.\n\nCuando una app no tiene ningún rastreador conocido, te recordaré lo que la auditoría no ve: lo que la app recopila para su propia empresa aparece en su sección «Seguridad de los datos» en Google Play.\n\nLas apps con un acceso sensible concedido tienen ahora un botón Quitar permisos. También hay un consejo nuevo para preparar el teléfono antes de venderlo.\n\n¿Tienes una idea o un consejo? Escríbelo en una reseña en la tienda o en GitHub, donde también se puede debatir.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d permiso</item>
         <item quantity="many">%1$d permisos</item>

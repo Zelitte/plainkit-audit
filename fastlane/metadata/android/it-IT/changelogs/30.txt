@@ -1,0 +1,6 @@
+🛡️ Più librerie riconosciute e autorizzazioni da rimuovere più in fretta
+* L'audit riconosce 160 librerie, tra le nuove gli annunci video di Google e la misurazione della visione dei video
+* Per le app senza tracker noti, una spiegazione di cosa l'audit non vede
+* Pulsante Rimuovi autorizzazioni per le app con un accesso sensibile concesso
+* 💡 Nuovo consiglio prima di vendere il telefono
+* Correzioni per la rotazione dello schermo, l'esportazione CSV e la cancellazione delle analisi

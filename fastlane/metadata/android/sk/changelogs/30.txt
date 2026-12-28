@@ -1,0 +1,6 @@
+🛡️ Viac rozoznaných knižníc a rýchlejšie odobratie povolení
+* Audit rozozná 160 knižníc, nové sú napríklad reklamy vo videách od Googlu a meranie sledovania videa
+* Pri appke bez známych trackerov vysvetlenie, čo audit nevidí
+* Tlačidlo Odobrať povolenia pri appke s udeleným citlivým prístupom
+* 💡 Nový tip pred predajom telefónu
+* Opravy pri otočení telefónu, exporte CSV a mazaní skenov

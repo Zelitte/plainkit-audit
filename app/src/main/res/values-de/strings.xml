@@ -486,7 +486,7 @@
     <string name="why_ok">Keine bekannten Tracker und kein erteilter Zugriff auf sensible Daten, oder die App hat keinen Internetzugang.</string>
     <string name="why_scale">Reihenfolge: %1$s › %2$s › %3$s › %4$s. Der ernsteste Befund entscheidet.</string>
     <string name="todo_title">WAS DU TUN KANNST</string>
-    <string name="todo_revoke">Braucht die App diesen Zugriff (%1$s) nicht für ihre Aufgabe, entzieh ihn: App-Einstellungen öffnen → Berechtigungen.</string>
+    <string name="todo_revoke">Braucht die App diesen Zugriff (%1$s) nicht für ihre Aufgabe, entzieh ihn: Berechtigungen entziehen → Berechtigungen.</string>
     <string name="todo_location">Beim Standort reicht oft „nur während der Nutzung der App“, ab Android 12 kannst du auch den genauen Standort ausschalten.</string>
     <string name="todo_ad_id">Die Werbebibliothek kannst du nicht aus der App entfernen. Wenn dein Telefon das Löschen der Werbe-ID anbietet (Einstellungen → Google → Werbung), können Apps deine Aktivität schwerer appübergreifend verknüpfen.</string>
     <string name="todo_caps">Wenn du Bedienungshilfe oder Benachrichtigungszugriff für diese App nicht bewusst eingeschaltet hast und sie nicht brauchst, schalte sie in den Telefoneinstellungen aus. Wenn du vermutest, dass dich jemand überwacht, lies zuerst „Kann mich jemand überwachen?“ im Telefon-Check.</string>
@@ -648,7 +648,14 @@
     <string name="news_skip">Überspringen</string>
     <string name="news_robot_desc">Roboter von plainkit. audit</string>
     <string name="news_hello">Hallo, ich bin der Roboter von plainkit. audit. Nach jedem Update erzähle ich dir, was neu ist. Tippe, dann geht\'s weiter.</string>
-    <string name="news_text">Neu in v2.13: Bei jedem Tipp siehst du jetzt, auf welcher Quelle er beruht. Außerdem gibt es einen neuen Tipp zu QR-Codes.\n\nIch habe einige Fehler behoben, die bei einer Codeprüfung gefunden wurden. Zum Beispiel gilt eine App, die von einer anderen App installiert wurde, die sich danach selbst deinstalliert hat, nicht mehr als App, die mit dem Telefon kam.\n\nHast du eine Idee oder einen Tipp? Schreib ihn in eine Bewertung im Store oder auf GitHub, wo man auch darüber diskutieren kann.</string>
+    <string name="trk_google_ima">Google (USA) — spielt Werbung in Videos aus und misst sie (Interactive Media Ads); laut Google erfasst es auch Gerätekennungen.</string>
+    <string name="trk_npaw">NPAW (Spanien) — misst, wie Videos angesehen werden: was du schaust, wie lange und in welcher Qualität (Youbora).</string>
+    <string name="no_trackers_own_code">Tracker sind Bibliotheken fremder Firmen. Was die App für das eigene Unternehmen erhebt, lässt sich im Code nicht erkennen — sieh dir ihre „Datensicherheit“ bei Google Play an.</string>
+    <string name="wait_for_scan">Warte, bis der Scan fertig ist.</string>
+    <string name="revoke_perms">Berechtigungen entziehen</string>
+    <string name="tip_28_t">Setze dein Telefon vor dem Verkauf auf Werkseinstellungen zurück</string>
+    <string name="tip_28_b">Bevor du dein altes Telefon verkaufst, verschenkst oder entsorgst, sichere, was du behalten willst, und nimm SIM- und Speicherkarte heraus. Setze es dann auf Werkseinstellungen zurück; Fotos und Apps einzeln zu löschen reicht nicht. Suche in den Einstellungen nach „zurücksetzen“ (ins Suchfeld eingeben) oder sieh in der Anleitung des Telefons nach. Prüfe vorher, ob du das Passwort deines Google-Kontos kennst.</string>
+    <string name="news_text">Neu in v2.14: Der Audit kennt weitere Bibliotheken, zum Beispiel Videowerbung von Google und die Messung, wie Videos angesehen werden. Insgesamt sind es 160.\n\nWenn eine App keinen bekannten Tracker hat, erinnere ich dich daran, was der Audit nicht sieht: Was die App für das eigene Unternehmen erhebt, steht in ihrem Abschnitt „Datensicherheit“ bei Google Play.\n\nBei Apps mit erteiltem sensiblem Zugriff gibt es jetzt die Schaltfläche Berechtigungen entziehen. Außerdem gibt es einen neuen Tipp, wie du dein Telefon für den Verkauf vorbereitest.\n\nHast du eine Idee oder einen Tipp? Schreib ihn in eine Bewertung im Store oder auf GitHub, wo man auch darüber diskutieren kann.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d Berechtigung</item>
         <item quantity="other">%1$d Berechtigungen</item>

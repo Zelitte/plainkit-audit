@@ -486,7 +486,7 @@
     <string name="why_ok">Nessun tracker noto e nessun accesso concesso a dati sensibili, oppure l\'app non ha accesso a internet.</string>
     <string name="why_scale">Ordine: %1$s › %2$s › %3$s › %4$s. Decide il risultato più grave.</string>
     <string name="todo_title">COSA PUOI FARE</string>
-    <string name="todo_revoke">Se l\'app non ha bisogno di questo accesso (%1$s) per funzionare, toglilo: Apri impostazioni dell\'app → Autorizzazioni.</string>
+    <string name="todo_revoke">Se l\'app non ha bisogno di questo accesso (%1$s) per funzionare, toglilo: Rimuovi autorizzazioni → Autorizzazioni.</string>
     <string name="todo_location">Per la posizione spesso basta «solo mentre usi l\'app» e, da Android 12, puoi anche disattivare la posizione precisa.</string>
     <string name="todo_ad_id">Non puoi rimuovere la libreria pubblicitaria dall\'app. Se il telefono permette di eliminare l\'ID pubblicità (Impostazioni → Google → Annunci), per le app sarà più difficile collegare la tua attività tra un\'app e l\'altra.</string>
     <string name="todo_caps">Se non hai attivato consapevolmente l\'accessibilità o l\'accesso alle notifiche per questa app e non ti servono, disattivali nelle impostazioni del telefono. Se sospetti che qualcuno ti sorvegli, leggi prima «Qualcuno potrebbe spiarmi?» nel controllo del telefono.</string>
@@ -648,7 +648,14 @@
     <string name="news_skip">Salta</string>
     <string name="news_robot_desc">Robot di plainkit. audit</string>
     <string name="news_hello">Ciao, sono il robot di plainkit. audit. Dopo ogni aggiornamento ti racconto le novità. Tocca e continuo.</string>
-    <string name="news_text">Novità della v2.13: ogni consiglio ora indica su quale fonte si basa. C\'è anche un nuovo consiglio sui codici QR.\n\nHo corretto diversi errori trovati in una revisione del codice. Ad esempio, un\'app installata da un\'altra app che poi si è disinstallata non viene più considerata un\'app arrivata con il telefono.\n\nHai un\'idea o un consiglio? Scrivilo in una recensione nello store o su GitHub, dove se ne può anche discutere.</string>
+    <string name="trk_google_ima">Google (USA) — riproduce e misura gli annunci nei video (Interactive Media Ads); secondo Google raccoglie anche identificatori del dispositivo.</string>
+    <string name="trk_npaw">NPAW (Spagna) — misura la visione dei video: cosa guardi, per quanto tempo e con quale qualità (Youbora).</string>
+    <string name="no_trackers_own_code">I tracker sono librerie di altre aziende. Ciò che l\'app raccoglie per la propria azienda non si riconosce nel codice — guarda la sua sezione «Sicurezza dei dati» su Google Play.</string>
+    <string name="wait_for_scan">Aspetta che l\'analisi finisca.</string>
+    <string name="revoke_perms">Rimuovi autorizzazioni</string>
+    <string name="tip_28_t">Ripristina le impostazioni di fabbrica prima di vendere il telefono</string>
+    <string name="tip_28_b">Prima di vendere, regalare o riciclare il vecchio telefono, fai il backup di ciò che vuoi tenere e togli la SIM e la scheda di memoria. Poi ripristina le impostazioni di fabbrica; cancellare foto e app una alla volta non basta. Nelle impostazioni cerca «ripristina» (scrivilo nel campo di ricerca) o consulta il manuale del telefono. Prima verifica di conoscere la password del tuo account Google.</string>
+    <string name="news_text">Novità della v2.14: l\'audit riconosce altre librerie, ad esempio gli annunci video di Google e la misurazione della visione dei video. In totale sono 160.\n\nQuando un\'app non ha tracker noti, ti ricordo cosa l\'audit non vede: ciò che l\'app raccoglie per la propria azienda è indicato nella sua sezione «Sicurezza dei dati» su Google Play.\n\nLe app con un accesso sensibile concesso hanno ora il pulsante Rimuovi autorizzazioni. C\'è anche un nuovo consiglio per preparare il telefono prima di venderlo.\n\nHai un\'idea o un consiglio? Scrivila in una recensione nello store o su GitHub, dove se ne può anche discutere.</string>
     <plurals name="summary_perms">
         <item quantity="one">%1$d autorizzazione</item>
         <item quantity="many">%1$d autorizzazioni</item>
